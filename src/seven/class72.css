@@ -1,0 +1,141 @@
+.cls72 {
+  max-width: 1080px;
+  margin: 30px auto 70px;
+  padding: 0 24px;
+  color: #242827;
+  font:
+    18px/1.55 Arial,
+    sans-serif;
+}
+.cls72 :is(h1, h2) {
+  font:
+    bold 32px/1.2 Georgia,
+    serif;
+  margin: 14px 0;
+}
+.cls72 h1 {
+  font-size: 40px;
+  margin: 25px 0;
+}
+.cls72 .ask72 {
+  font-size: 40px;
+  margin: 30px 0;
+}
+.cls72 .read72 {
+  font-size: 26px;
+}
+.cls72 :is(b, small, a, label) {
+  font-weight: bold;
+  color: #792331;
+}
+.cls72 p {
+  margin: 14px 0;
+  color: #494d48;
+}
+.cls72 > p {
+  font-size: 15px;
+}
+.cls72 :is(.bar72, nav, .line72) {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.cls72 .bar72 {
+  font-size: 15px;
+  border-bottom: 1px solid #cdc4b5;
+  padding-bottom: 12px;
+}
+.bar72 span {
+  margin-right: auto;
+}
+.cls72 nav {
+  gap: 2px;
+  font-size: 16px;
+}
+.cls72 nav span {
+  flex: 1;
+  padding: 13px 10px;
+  text-align: center;
+  background: #eae5db;
+}
+.cls72 nav .now72 {
+  color: white;
+  background: #721928;
+}
+.cls72 section {
+  margin: 20px 0;
+  background: white;
+  padding: 30px 36px;
+  border: 1px solid #dfd8cb;
+  border-top: 4px solid #ae833e;
+  break-inside: avoid;
+}
+.cls72 button {
+  font: bold 16px Arial;
+  background: #781b2b;
+  color: white;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 22px;
+}
+.cls72 button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cls72 .line72 {
+  margin-top: 28px;
+  justify-content: space-between;
+}
+.cls72 :is(input, textarea) {
+  background: #faf9f5;
+  border: 1px solid #b8ae9c;
+  padding: 10px;
+  font: 18px/1.4 Arial;
+  color: #262622;
+  box-sizing: border-box;
+}
+.cls72 input {
+  width: 98px;
+}
+.cls72 textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 16px;
+}
+.cls72 article {
+  padding: 20px 0;
+  border-top: 1px solid #ddd;
+  break-inside: avoid;
+}
+.meter72 {
+  display: grid;
+  grid-template-columns: 142px 1fr 80px;
+  gap: 18px;
+  align-items: center;
+  margin: 8px 0;
+}
+.meter72 div {
+  height: 16px;
+  background: #eee;
+}
+@media print {
+  .mast7,
+  .foot7,
+  .cls72 button,
+  .cls72 nav,
+  .cls72 > p {
+    display: none !important;
+  }
+  .cls72 section {
+    border: none;
+    padding: 0;
+  }
+  .cls72 {
+    print-color-adjust: exact;
+  }
+  .cls72 textarea {
+    field-sizing: content;
+  }
+}

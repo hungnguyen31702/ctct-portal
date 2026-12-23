@@ -73,6 +73,7 @@ export interface Config {
     categories: Category;
     users: User;
     'van-ban': VanBan;
+    'chuyen-de': ChuyenDe;
     'cau-hoi': CauHoi;
     'de-thi': DeThi;
     'luot-thi': LuotThi;
@@ -100,6 +101,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'van-ban': VanBanSelect<false> | VanBanSelect<true>;
+    'chuyen-de': ChuyenDeSelect<false> | ChuyenDeSelect<true>;
     'cau-hoi': CauHoiSelect<false> | CauHoiSelect<true>;
     'de-thi': DeThiSelect<false> | DeThiSelect<true>;
     'luot-thi': LuotThiSelect<false> | LuotThiSelect<true>;
@@ -231,7 +233,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Lưu nháp rồi mở /nghiep-vu để gửi duyệt. Chỉ xuất bản tại màn hình duyệt.
+ * Lưu nháp rồi mở /admin/kiem-duyet để gửi duyệt. Chỉ xuất bản tại màn hình duyệt.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
@@ -429,12 +431,15 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Tài khoản gốc ID 1 luôn là quản trị viên. Chỉ quản trị viên được đổi vai trò.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
   name?: string | null;
+  ctRole?: ('editor' | 'reviewer' | 'admin') | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -789,7 +794,7 @@ export interface Form {
   createdAt: string;
 }
 /**
- * Lưu nháp rồi mở /nghiep-vu để gửi duyệt. Chỉ xuất bản tại màn hình duyệt.
+ * Lưu nháp rồi mở /admin/kiem-duyet để gửi duyệt. Chỉ xuất bản tại màn hình duyệt.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "van-ban".
@@ -824,6 +829,62 @@ export interface VanBan {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Lưu nháp rồi mở /admin/kiem-duyet để gửi duyệt. Chỉ xuất bản tại màn hình duyệt.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chuyen-de".
+ */
+export interface ChuyenDe {
+  id: number;
+  title: string;
+  subject: string;
+  goal: string;
+  /**
+   * Khi văn bản hoặc tệp thay đổi, chuyên đề sẽ tạm ẩn cho tới khi được rà soát và xuất bản lại.
+   */
+  source: number | VanBan;
+  slides: {
+    heading: string;
+    body: string;
+    minutes: number;
+    reference?: string | null;
+    cue?: number | null;
+    id?: string | null;
+  }[];
+  cover?: (number | null) | Media;
+  article?: (number | null) | Post;
+  /**
+   * Chọn âm thanh từ Media. Chỉ đặt mốc nghe khi có bản thu.
+   */
+  recording?: (number | null) | Media;
+  exam?: (number | null) | DeThi;
+  snapshot?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "de-thi".
+ */
+export interface DeThi {
+  id: number;
+  title: string;
+  questions: (number | CauHoi)[];
+  pass: number;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cau-hoi".
  */
@@ -836,19 +897,6 @@ export interface CauHoi {
   optC: string;
   optD: string;
   answer: 'A' | 'B' | 'C' | 'D';
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "de-thi".
- */
-export interface DeThi {
-  id: number;
-  title: string;
-  questions: (number | CauHoi)[];
-  pass: number;
-  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1097,6 +1145,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'van-ban';
         value: number | VanBan;
+      } | null)
+    | ({
+        relationTo: 'chuyen-de';
+        value: number | ChuyenDe;
       } | null)
     | ({
         relationTo: 'cau-hoi';
@@ -1462,6 +1514,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  ctRole?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1495,6 +1548,34 @@ export interface VanBanSelect<T extends boolean = true> {
   summary?: T;
   file?: T;
   identity?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chuyen-de_select".
+ */
+export interface ChuyenDeSelect<T extends boolean = true> {
+  title?: T;
+  subject?: T;
+  goal?: T;
+  source?: T;
+  slides?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        minutes?: T;
+        reference?: T;
+        cue?: T;
+        id?: T;
+      };
+  cover?: T;
+  article?: T;
+  recording?: T;
+  exam?: T;
+  snapshot?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

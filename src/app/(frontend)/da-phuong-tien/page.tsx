@@ -2,17 +2,16 @@ import { catalog, type Entry } from './catalog'
 import { Viewer } from './Viewer'
 import { portalLabel } from '@/ctct/portalLabel'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { Images, Radio, Video, ArrowLeft, Search, LayoutGrid, ArrowRight } from 'lucide-react'
 import './media.css'
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Đa phương tiện | Lữ đoàn 283' }
+export const metadata = { title: 'Ảnh và video | Lữ đoàn 283' }
 const path = '/da-phuong-tien'
 const filters = [
   ['all', 'Tất cả', LayoutGrid],
   ['anh', 'Album ảnh', Images],
   ['video', 'Video', Video],
-  ['radio', 'Truyền thanh', Radio],
 ] as const
 const names = { anh: 'Album ảnh', video: 'Video', radio: 'Truyền thanh' }
 const format = (d: string) => d.split('-').reverse().join('/')
@@ -23,10 +22,11 @@ export default async function Center({
 }) {
   const params = await searchParams
   const value = (k: string) => (typeof params[k] === 'string' ? params[k].trim() : '')
+  if (value('loai') === 'radio') redirect('/truyen-thanh')
   const kind = filters.find(([k]) => k === value('loai'))?.[0] || 'all'
   const q = value('q').slice(0, 100),
     year = /^\d{4}$/.test(value('nam')) ? value('nam') : ''
-  const all = await catalog()
+  const all = (await catalog()).filter((e) => e.kind !== 'radio')
   const pool = all.filter(
     (e) =>
       (!year || e.date.startsWith(year)) &&
@@ -54,7 +54,7 @@ export default async function Center({
         <div className="mx-line">
           <Link href={url(kind, page)}>
             <ArrowLeft />
-            Đa phương tiện
+            Ảnh và video
           </Link>
           <Link href={e.source}>
             Xem bài gốc <ArrowRight />
@@ -100,7 +100,7 @@ export default async function Center({
   return (
     <div className="ct-wrap mx">
       <div className="mx-line">
-        <h1>Đa phương tiện</h1>
+        <h1>Ảnh và video</h1>
         <Link href="/truyen-thanh">
           <Radio />
           Phòng nghe <ArrowRight />

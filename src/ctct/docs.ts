@@ -14,6 +14,19 @@ export function extension(m: Media) {
 }
 function extract(node: unknown): Media[] {
   if (!node || typeof node !== 'object') return []
+  if (
+    'type' in node &&
+    node.type === 'upload' &&
+    'relationTo' in node &&
+    node.relationTo === 'media' &&
+    'value' in node &&
+    typeof node.value === 'object' &&
+    node.value &&
+    'url' in node.value &&
+    node.value.url &&
+    extension(node.value as Media)
+  )
+    return [node.value as Media]
   if ('type' in node && node.type === 'block' && 'fields' in node) {
     const f = node.fields
     if (
@@ -52,7 +65,7 @@ export async function documents() {
       collection: 'posts',
       limit: 50,
       page,
-      depth: 1,
+      depth: 2,
       overrideAccess: false,
       draft: false,
       sort: '-id',
@@ -152,5 +165,17 @@ export async function documents() {
     }
     if (!batch.hasNextPage) break
   }
-  return docs.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
+  const formal = new Set(
+    docs.filter((d) => d.href.startsWith('/tai-lieu/')).flatMap((d) => d.files.map((f) => f.id)),
+  )
+  for (const d of docs)
+    if (d.href.startsWith('/posts/'))
+      d.files = d.files.filter((f) => {
+        if (formal.has(f.id)) return false
+        formal.add(f.id)
+        return true
+      })
+  return docs
+    .filter((d) => d.files.length)
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
 }

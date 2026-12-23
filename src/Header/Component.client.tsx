@@ -1,92 +1,70 @@
 'use client'
-import { RadioLink } from '@/ctct/radio/RadioLink'
-import { CMSLink } from '@/components/Link'
-import type { Header } from '@/payload-types'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, Search, X } from 'lucide-react'
-import { useState } from 'react'
-
-export function HeaderClient({ data }: { data: Header }) {
+import { Search, House, Radio, CalendarDays, Images } from 'lucide-react'
+const links = [
+  ['/', 'Trang chủ'],
+  ['/posts', 'Tin đơn vị'],
+  ['/diem-tin', 'Điểm tin tuần'],
+  ['/tai-lieu', 'Tài liệu'],
+  ['/truyen-thanh', 'Truyền thanh'],
+  ['/kiem-tra', 'Kiểm tra'],
+]
+export function HeaderClient({ day }: { day: string }) {
   const path = usePathname()
-  const pathname = path === '/home' ? '/' : path
-  const [open, toggle] = useState(false)
   return (
-    <header className="ct-header">
-      <div className="ct-wrap ct-top">
-        <Link href="/" className="ct-brand" onClick={() => toggle(false)}>
-          <i className="badge283" aria-hidden="true" />
-          <span>
-            <small>LỮ ĐOÀN PPK 283</small>
-            <b>CÔNG TÁC CHÍNH TRỊ</b>
-          </span>
+    <header className="mast7">
+      <div className="wrap7 top7">
+        <Link href="/" className="brand7">
+          <i />
+          <div>
+            <span>LỮ ĐOÀN PPK 283</span>
+            <b>
+              SỔ TAY SỐ <em>283</em>
+            </b>
+          </div>
         </Link>
-        <RadioLink />
-        <form className="ct-search" action="/search" method="get" role="search">
-          <input
-            type="search"
-            name="q"
-            maxLength={160}
-            aria-label="Từ khóa"
-            placeholder="Tìm kiếm bài viết…"
-          />
-          <button aria-label="Tìm kiếm" type="submit">
-            <Search size={21} />
-          </button>
-        </form>
+        {path !== '/tra-cuu' && (
+          <form action="/tra-cuu" role="search">
+            <Search size={20} />
+            <input
+              type="search"
+              name="q"
+              maxLength={150}
+              aria-label="Tra cứu toàn bộ"
+              placeholder="Tìm văn bản, bài viết, chuyên đề, bản thu…"
+              required
+            />
+            <button>Tìm kiếm</button>
+          </form>
+        )}
+        <time>
+          <CalendarDays size={17} />
+          {day}
+        </time>
       </div>
       <nav aria-label="Điều hướng chính">
-        <div className="ct-wrap">
-          <button
-            className="ct-toggle"
-            type="button"
-            aria-expanded={open}
-            aria-controls="ct-menu"
-            onClick={() => toggle(!open)}
-          >
-            {open ? <X /> : <Menu />} Chuyên mục
-          </button>
-          <div id="ct-menu" data-open={open} onClick={() => toggle(false)}>
-            {data?.navItems?.length ? (
-              data.navItems.map(({ link }, i) => {
-                const target = link.reference?.value
-                const href =
-                  link.type === 'reference' && target && typeof target === 'object'
-                    ? (link.reference?.relationTo === 'posts' ? '/posts/' : '/') + target.slug
-                    : link.url
-                const active =
-                  pathname === (href === '/home' ? '/' : href) ||
-                  (href === '/posts' && pathname.startsWith('/posts/'))
-                return (
-                  <CMSLink
-                    key={i}
-                    {...link}
-                    label={
-                      href === '/posts' &&
-                      ['tin tức', 'posts'].includes((link.label || '').trim().toLowerCase())
-                        ? 'Tin đơn vị'
-                        : link.label
-                    }
-                    appearance="inline"
-                    className={active ? 'ct-current' : ''}
-                  />
-                )
-              })
-            ) : (
-              <>
-                <Link href="/">Trang chủ</Link>
-                <Link href="/posts">Tin đơn vị</Link>
-              </>
-            )}
-            {!data?.navItems?.some(({ link }) => link.url === '/tai-lieu') && (
-              <Link className={pathname === '/tai-lieu' ? 'ct-current' : ''} href="/tai-lieu">
-                Kho tài liệu
-              </Link>
-            )}
-            <Link href="/kiem-tra" className={pathname === '/kiem-tra' ? 'ct-current' : ''}>
-              Kiểm tra
+        <div className="wrap7">
+          {[...links, ['/da-phuong-tien', 'Ảnh & video']].map(([url, t], i) => (
+            <Link
+              key={url}
+              href={url}
+              aria-current={
+                path === url || path.startsWith(url + '/') || (!i && path === '/home')
+                  ? 'page'
+                  : undefined
+              }
+            >
+              {!i ? (
+                <House size={17} />
+              ) : i === 4 ? (
+                <Radio size={18} />
+              ) : i === 6 ? (
+                <Images size={17} />
+              ) : null}
+              {t}
             </Link>
-          </div>
+          ))}
         </div>
       </nav>
     </header>

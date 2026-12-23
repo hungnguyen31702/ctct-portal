@@ -159,3 +159,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+.admin65{margin:22px auto;padding:24px clamp(18px,3vw,52px);background:#faf8f4;max-width:1600px}
+.admin65 button{border:0}.admin65 textarea{background:white;color:#222}
+.admin65 .metrics61{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.admin65 a:hover{text-decoration:underline}

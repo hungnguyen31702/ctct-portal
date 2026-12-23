@@ -1,14 +1,9 @@
-import React from 'react'
-
-const BeforeLogin: React.FC = () => {
+export default function Login() {
   return (
-    <div>
-      <p>
-        <b>Welcome to your dashboard!</b>
-        {' This is where site admins will log in to manage your website.'}
-      </p>
-    </div>
+    <header style={{ marginBottom: 24, textAlign: 'center' }}>
+      <strong>LỮ ĐOÀN PPK 283</strong>
+      <h2>Quản trị Sổ tay số</h2>
+      <p>Dùng tài khoản do đơn vị cấp.</p>
+    </header>
   )
 }
-
-export default BeforeLogin

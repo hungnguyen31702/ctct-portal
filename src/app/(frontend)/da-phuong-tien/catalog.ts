@@ -17,7 +17,7 @@ export type Entry = {
   items: Asset[]
   tags: string[]
 }
-function files(node: unknown): Media[] {
+export function files(node: unknown): Media[] {
   if (!node || typeof node !== 'object') return []
   if ('type' in node && node.type === 'block' && 'fields' in node) return files(node.fields)
   if (

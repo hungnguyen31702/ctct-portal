@@ -1,5 +1,5 @@
 import { portalLabel } from '../portalLabel'
-import { sections } from '../sections'
+
 import { labels } from './chapters'
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -18,6 +18,8 @@ function scriptText(node: unknown): string {
 }
 function clips(node: unknown): string[] {
   if (!node || typeof node !== 'object') return []
+  if ('type' in node && node.type === 'upload' && 'value' in node && isAudio(node.value))
+    return [node.value.url]
   if ('type' in node && node.type === 'block' && 'fields' in node) {
     const f = node.fields
     if (
@@ -60,9 +62,9 @@ function trackScripts(root: unknown, count: number) {
 }
 export async function getEpisodes(latest = false) {
   const payload = await getPayload({ config })
-  const ids = (await sections(payload)).byKey.radio
+
   const episodes: Episode[] = []
-  if (ids.length) {
+  {
     let page = 1
     while (true) {
       const result = await payload.find({
@@ -73,7 +75,7 @@ export async function getEpisodes(latest = false) {
         page,
         limit: latest ? 6 : 50,
         sort: ['-publishedAt', '-id'],
-        where: { and: [{ _status: { equals: 'published' } }, { categories: { in: ids } }] },
+        where: { _status: { equals: 'published' } },
         select: {
           title: true,
           slug: true,

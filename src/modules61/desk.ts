@@ -1,3 +1,4 @@
+import { resolve } from '@/seven/topic'
 import {
   getPayload,
   createLocalReq,
@@ -21,7 +22,8 @@ export function choices(previous: string, reviewer: boolean) {
   if (previous === 'Phê duyệt') return reviewer ? [3, 2] : []
   return [0]
 }
-export type Source = 'posts' | 'van-ban'
+export type Source = 'posts' | 'van-ban' | 'chuyen-de'
+export class ReviewFailure extends Error {}
 export async function decide(f: FormData, user: User) {
   const db = await getPayload({ config })
   const collection = f.get('collection'),
@@ -31,7 +33,7 @@ export async function decide(f: FormData, user: User) {
       .trim()
       .slice(0, 800)
   if (
-    !['posts', 'van-ban'].includes(String(collection)) ||
+    !['posts', 'van-ban', 'chuyen-de'].includes(String(collection)) ||
     !id ||
     !Number.isInteger(step) ||
     (step === 2 && !note)
@@ -42,6 +44,18 @@ export async function decide(f: FormData, user: User) {
   await initTransaction(req)
   try {
     const d = await db.findByID({ collection: source, id, draft: true, depth: 0, req })
+    if ('slides' in d && step !== 2) {
+      const links = await resolve(db, d, req)
+      if (
+        links.changed.length ||
+        !d.slides?.length ||
+        !d.goal ||
+        !d.subject ||
+        (!d.recording && d.slides.some((x) => x.cue != null))
+      ) {
+        throw new ReviewFailure(links.changed.length?'Nguồn thay đổi hoặc không còn khả dụng. Kiểm tra liên kết và lưu nháp lại.':!d.slides?.length||!d.goal||!d.subject?'Bổ sung trang chiếu, mục tiêu và chủ đề.':'Cần chọn bản thu hoặc bỏ mốc nghe.')
+      }
+    }
     const target = source + '-' + id
     const last = (
       await db.find({
@@ -57,10 +71,9 @@ export async function decide(f: FormData, user: User) {
       !d.title ||
       d._status !== 'draft' ||
       f.get('rev') !== d.updatedAt ||
-      !choices(prev || '', canReview(user.id)).includes(step)
+      !choices(prev || '', canReview(user)).includes(step)
     ) {
-      await killTransaction(req)
-      return false
+      throw new ReviewFailure(!d.title?'Thiếu tiêu đề.':d._status!=='draft'?'Bản này không còn là bản nháp.':f.get('rev')!==d.updatedAt?'Bản nháp đã thay đổi. Đóng tab chỉnh sửa và duyệt lại phiên bản mới.':!canReview(user)&&step!==0?'Tài khoản chưa có quyền duyệt.':'Trạng thái duyệt đã thay đổi. Kiểm tra lịch sử và tải lại trang.')
     }
     await db.create({
       collection: 'nhat-ky-duyet',
@@ -77,7 +90,8 @@ export async function decide(f: FormData, user: User) {
     })
     if (step === 3) {
       const { id: ignored, createdAt, updatedAt, ...body } = d
-      await db.update({
+      req.context.ct61 = publishPermit
+      const saved = await db.update({
         collection: source,
         id,
         req,
@@ -85,6 +99,7 @@ export async function decide(f: FormData, user: User) {
         data: { ...body, _status: 'published' },
         draft: false,
       })
+      if(saved._status!=='published') throw new ReviewFailure('Payload chưa trả về bản xuất bản. Kiểm tra phiên bản nháp.')
     }
     await commitTransaction(req)
     return true

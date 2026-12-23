@@ -1,4 +1,5 @@
-import { guard,modules61 } from './modules61/schema'
+import { Topic } from './seven/topic'
+import { guard,modules61,adminOnly,tools65 } from './modules61/schema'
 import { VanBan } from './collections/VanBan'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import sharp from 'sharp'
@@ -137,13 +138,15 @@ export default buildConfig({
     },
   },
   admin: {
+    avatar: "default",
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
       // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
+      beforeNavLinks:["@/modules61/Panel#Nav65"],
+      views:{dashboard:{Component:"@/components/BeforeDashboard"},review65:{Component:"@/modules61/Panel#Review65",path:"/kiem-duyet"},reports65:{Component:"@/modules61/Panel#Report65",path:"/bao-cao"}},
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -180,11 +183,11 @@ export default buildConfig({
     },
   }),
   // collections: [Pages, Posts, Media, Categories, Users],
-  collections: [...[...localizedCollections, VanBan].map(guard), ...modules61],
+  collections: [...[...localizedCollections, VanBan, Topic].map(guard), ...modules61],
   cors: [getServerSideURL()].filter(Boolean),
   // globals: [Header, Footer],
-  globals: localizedGlobals,
-  plugins,
+  globals: localizedGlobals.map(g=>({...g,access:{...g.access,update:adminOnly}})),
+  plugins:[...plugins,tools65],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

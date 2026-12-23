@@ -1,3 +1,4 @@
+import { chapters } from '@/ctct/radio/chapters'
 import { Station } from '@/ctct/radio/Station'
 import { getEpisodes } from '@/ctct/radio/episodes'
 import { directory, organize, themes } from '@/ctct/radio/directory'
@@ -10,17 +11,24 @@ export const metadata = { title: 'Truyền thanh nội bộ | Công tác chính 
 export default async function Radio({
   searchParams,
 }: {
-  searchParams: Promise<{ muc?: string; so?: string }>
+  searchParams: Promise<{ muc?: string; so?: string; giay?: string }>
 }) {
-  const { muc, so } = await searchParams
+  const { muc, so, giay } = await searchParams
   const entry = directory.find(([slug]) => slug === muc)
   if (muc && !entry) redirect('/truyen-thanh')
   const all = await getEpisodes()
   const index = organize(all)
   const selected = entry?.[0] || ''
-  const episodes = index.get(selected) ?? all
+  const base = index.get(selected) ?? all
   const counts = Object.fromEntries(Array.from(index, ([k, v]) => [k, v.length]))
-  const active = episodes.find((e) => e.id === so)
+  const active = base.find((e) => e.id === so)
+  const cue =
+    active?.single && giay ? chapters(active.script).find((c) => c.seconds === Number(giay)) : null
+  const episodes = cue
+    ? base.map((e) =>
+        e === active ? { ...e, cue: cue.seconds, stamp: cue.stamp, segment: cue.title } : e,
+      )
+    : base
   return (
     <>
       <div className="ct-wrap">
@@ -49,7 +57,7 @@ export default async function Radio({
       </div>
       {!!episodes.length && (
         <Station
-          key={selected + ':' + (active?.id || '')}
+          key={selected + ':' + (active?.id || '') + ':' + (giay || '')}
           episodes={episodes}
           initial={active?.id}
           channel={selected}
