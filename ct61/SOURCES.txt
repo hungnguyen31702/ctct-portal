@@ -1,0 +1,8 @@
+public/lang61.webp — Lăng Bác - NKS, NKSTTSSHNVN, CC BY-SA 4.0. Thu nhỏ, chuyển WebP và phủ màu bằng CSS. Ảnh chuyển đổi cùng giấy phép.
+https://commons.wikimedia.org/wiki/File:L%C4%83ng_B%C3%A1c_-_NKS.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+public/books61.webp — https://images.unsplash.com/photo-1507842217343-583bb7270b66
+public/mic61.webp — https://images.unsplash.com/photo-1478737270239-2f02b77fc618
+Unsplash License https://unsplash.com/license
+pdfjs-dist 5.4.624, Mozilla PDF.js (Apache 2.0, PDF-LICENSE)
+fflate 0.8.2, 101arrowz (MIT, LICENSE)

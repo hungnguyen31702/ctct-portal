@@ -1,0 +1,6 @@
+import type { Config } from 'payload';
+import type { SearchPluginConfig } from './types.js';
+export declare const searchPlugin: <ConfigTypes = unknown>(incomingPluginConfig: SearchPluginConfig<ConfigTypes>) => ((config: Config) => Config) & {
+    slug: string;
+};
+//# sourceMappingURL=index.d.ts.map

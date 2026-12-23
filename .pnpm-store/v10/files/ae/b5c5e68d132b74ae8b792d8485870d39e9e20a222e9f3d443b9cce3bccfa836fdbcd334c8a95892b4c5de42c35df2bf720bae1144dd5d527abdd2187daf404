@@ -1,0 +1,9 @@
+import type { JsonObject } from '../types/index.js';
+type MergeLocalizedStatusArgs = {
+    existingStatus: unknown;
+    localeCodes: string[];
+    status: string;
+};
+export declare const mergeLocalizedStatus: ({ existingStatus, localeCodes, status, }: MergeLocalizedStatusArgs) => JsonObject;
+export {};
+//# sourceMappingURL=mergeLocalizedStatus.d.ts.map

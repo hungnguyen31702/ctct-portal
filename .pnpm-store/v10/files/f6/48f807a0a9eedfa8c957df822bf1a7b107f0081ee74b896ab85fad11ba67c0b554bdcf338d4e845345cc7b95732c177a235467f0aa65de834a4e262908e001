@@ -1,0 +1,17 @@
+/**
+ * Resolves which tab a document's stored preferences ask for.
+ *
+ * An invalid preference leaves the tabs field free to choose its first visible tab.
+ */export const resolveRestoredTabIndex = ({
+  storedTabIndex,
+  tabCount
+}) => {
+  if (typeof storedTabIndex !== 'number' || !Number.isInteger(storedTabIndex)) {
+    return undefined;
+  }
+  if (storedTabIndex < 0 || storedTabIndex >= tabCount) {
+    return undefined;
+  }
+  return storedTabIndex;
+};
+//# sourceMappingURL=resolveRestoredTabIndex.js.map

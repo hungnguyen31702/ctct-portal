@@ -1,0 +1,305 @@
+.ct-header .ct-wrap,
+.ct-main .ct-wrap,
+.ct-main .container,
+.ct-foot .ct-wrap {
+  width: min(92%, 1320px);
+  max-width: 1320px;
+}
+.ct-main .ct-feature img,
+.ct-main .ct-photo img {
+  object-position: var(--ct-focus, 50% 38%);
+}
+.ct-main .ct-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-block: 36px;
+}
+.ct-main .ct-pair .my-16 {
+  margin-block: 0;
+}
+.ct-main .ct-pair .container {
+  width: 100%;
+}
+.ct-main .ct-home .ct-pair .ct-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.ct-pair .ct-grid > div + div {
+  border-top: 1px solid #dedfdb;
+  margin-top: 17px;
+  padding-top: 17px;
+}
+.ct-main .ct-home .ct-pair .ct-grid .ct-card {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.ct-main .ct-pair .ct-card > .p-4 {
+  padding: 0;
+}
+.ct-main .ct-pair h3 {
+  font-size: clamp(20px, 1.55vw, 23px);
+  margin: 0;
+}
+.ct-main .ct-pair .ct-card p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ct-gallery {
+  margin-block: 36px;
+}
+.ct-page > .ct-gallery:first-child {
+  margin-top: 0;
+}
+.ct-ghead,
+.ct-ghead button,
+.ct-vbar,
+.ct-vbar button,
+.ct-snapcopy > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ct-ghead {
+  justify-content: space-between;
+  border-bottom: 1px solid #dadbd7;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  color: var(--ct-red);
+}
+.ct-ghead h2 {
+  font:
+    700 20px/1.4 Arial,
+    sans-serif;
+  text-transform: uppercase;
+}
+.ct-ghead button {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.ct-ghead button:hover {
+  text-decoration: underline;
+}
+.ct-gpic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eee8de;
+}
+.ct-gpic picture,
+.ct-vframe picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.ct-gpic img {
+  object-fit: cover;
+  object-position: var(--ct-focus, center);
+  transition: transform 0.3s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-snapshot:hover img,
+  .ct-tiles button:hover img {
+    transform: scale(1.045);
+  }
+}
+.ct-snapshot {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  background: linear-gradient(110deg, #f6e7c8, #fffaf0);
+  text-align: left;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.ct-snapshot .ct-gpic {
+  min-height: 192px;
+  border-radius: 0;
+}
+.ct-snapcopy {
+  padding: 26px clamp(18px, 3vw, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+.ct-snapcopy > span {
+  color: var(--ct-red);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ct-snapcopy > span:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  font-size: 13px;
+}
+.ct-snapcopy > strong {
+  font: 700 clamp(21px, 1.85vw, 28px)/1.25 var(--ct-serif);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.ct-snapshot:hover .ct-snapcopy > span:last-child {
+  text-decoration: underline;
+}
+.ct-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ct-tiles .ct-gpic {
+  aspect-ratio: 1.6;
+  width: 100%;
+}
+.ct-tiles .ct-gpic > svg {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: white;
+  background: #102024ad;
+  padding: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.ct-tiles .ct-gpic > b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101b2085;
+  color: white;
+  font-size: 28px;
+}
+body:has(.ct-viewer[open]) {
+  overflow: hidden;
+}
+.ct-viewer[open] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 12px 20px;
+  border: 0;
+  background: #101619;
+  color: white;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.ct-vbar {
+  justify-content: flex-end;
+  gap: 16px;
+}
+.ct-vbar span {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ct-vbar button,
+.ct-vframe button {
+  border-radius: 24px;
+  background: #263136;
+  min-height: 44px;
+  padding: 10px;
+}
+.ct-vbar button:not(:last-child) {
+  padding-inline: 18px;
+}
+.ct-vframe {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.ct-vframe img {
+  object-fit: contain;
+}
+.ct-vframe button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #172126bf;
+  border: 1px solid #ffffff73;
+}
+.ct-vframe button:first-of-type {
+  left: 0;
+}
+.ct-vframe button:last-of-type {
+  right: 0;
+}
+.ct-viewer button:hover {
+  background: var(--ct-red);
+}
+.ct-viewer p {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 80ch;
+  max-height: 20vh;
+  overflow: auto;
+  padding: 8px 12px 14px;
+  font-size: 17px;
+}
+.ct-gallery button:focus-visible {
+  outline: 3px solid #dfa52e;
+  outline-offset: 2px;
+}
+@media (max-width: 930px) {
+  .ct-main .ct-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .ct-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .ct-gallery,
+  .ct-main .ct-pair {
+    margin-block: 28px;
+  }
+  .ct-main .ct-home .ct-pair .ct-grid .ct-card {
+    gap: 12px;
+  }
+  .ct-main .ct-home .ct-pair .ct-grid h3 {
+    font-size: 18px;
+  }
+  .ct-snapshot {
+    grid-template-columns: 1fr;
+  }
+  .ct-snapshot .ct-gpic {
+    min-height: 165px;
+  }
+  .ct-snapcopy {
+    padding: 16px;
+    gap: 9px;
+  }
+  .ct-ghead h2 {
+    font-size: 16px;
+  }
+  .ct-ghead button,
+  .ct-vbar {
+    font-size: 14px;
+  }
+  .ct-viewer[open] {
+    padding: 10px;
+  }
+  .ct-tiles .ct-gpic {
+    aspect-ratio: 1.26;
+  }
+  .ct-tiles .ct-gpic > svg {
+    bottom: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+  }
+}

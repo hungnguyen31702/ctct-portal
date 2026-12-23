@@ -1,0 +1,9 @@
+import { APIError } from './APIError.js';
+export class InvalidFieldRelationship extends APIError {
+    constructor(field, relationship){
+        super(`Field ${typeof field.label === 'string' ? field.label : field.name} has invalid relationship '${relationship}'.`);
+        this.name = 'InvalidFieldRelationship';
+    }
+}
+
+//# sourceMappingURL=InvalidFieldRelationship.js.map

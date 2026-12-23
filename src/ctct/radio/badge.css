@@ -1,0 +1,40 @@
+.ct-airlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    bold 16px Arial,
+    sans-serif;
+  color: #9e1420 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.ct-airlink:hover {
+  text-decoration: underline !important;
+}
+.ct-header .ct-airlink {
+  margin-left: auto;
+  padding: 10px 18px;
+  background: #fff4e5;
+  border-radius: 30px;
+  border: 1px solid #edd7b7;
+}
+.ct-clip {
+  background: #f9f6ee;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 768px;
+  border-left: 4px solid #a31720;
+  text-align: left;
+  font:
+    16px Arial,
+    sans-serif;
+}
+.ct-clip strong {
+  display: block;
+  margin: 12px 0;
+}
+.ct-clip audio {
+  width: 100%;
+  margin: 0;
+}

@@ -1,0 +1,1 @@
+{"version":3,"file":"defaultAdminPanelUserAccess.d.ts","sourceRoot":"","sources":["../../src/auth/defaultAdminPanelUserAccess.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,mBAAmB,CAAA;AAEvD,eAAO,MAAM,2BAA2B,gCAErC;IACD,GAAG,EAAE,cAAc,CAAA;CACpB,KAAG,OAA0E,CAAA"}

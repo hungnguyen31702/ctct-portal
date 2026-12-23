@@ -1,0 +1,436 @@
+'use client';
+
+import { jsx as _jsx } from "react/jsx-runtime";
+import { useModal } from '@faceless-ui/modal';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation.js';
+import { formatAdminURL } from 'payload/shared';
+import * as qs from 'qs-esm';
+import React, { createContext, use, useCallback, useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import { stayLoggedInModalSlug } from '../../elements/StayLoggedIn/index.js';
+import { useEffectEvent } from '../../hooks/useEffectEvent.js';
+import { useTranslation } from '../../providers/Translation/index.js';
+import { requests } from '../../utilities/api.js';
+import { useConfig } from '../Config/index.js';
+import { useRouteTransition } from '../RouteTransition/index.js';
+import { createAuthSessionRequests } from './authSessionRequests.js';
+import { TAB_SESSION_EVENT_TYPES } from './tabSessionSync/index.js';
+import { useTabSessionSync } from './tabSessionSync/useTabSessionSync.js';
+import { useAuthSessionTimers } from './useAuthSessionTimers.js';
+const Context = /*#__PURE__*/createContext({});
+export function AuthProvider({
+  children,
+  permissions: initialPermissions,
+  user: initialUser
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const route = `${pathname}?${searchParams.toString()}`;
+  const {
+    config
+  } = useConfig();
+  const {
+    admin: {
+      autoLogin,
+      autoRefresh,
+      routes: {
+        inactivity: logoutInactivityRoute,
+        login: loginRoute
+      },
+      user: userSlug
+    },
+    routes: {
+      admin: adminRoute,
+      api: apiRoute
+    }
+  } = config;
+  const {
+    i18n
+  } = useTranslation();
+  const {
+    closeAllModals,
+    openModal
+  } = useModal();
+  const {
+    startRouteTransition
+  } = useRouteTransition();
+  const [user, setUserInMemory] = useState(initialUser);
+  const [tokenInMemory, setTokenInMemory] = useState();
+  const [authSession, setAuthSession] = useState();
+  const [permissions, setPermissions] = useState(initialPermissions);
+  const [fetchedUserOnMount, setFetchedUserOnMount] = useState(false);
+  const [authRequests] = useState(createAuthSessionRequests);
+  const userRef = React.useRef(initialUser);
+  const isAuthenticated = Boolean(user);
+  const redirectToInactivityRoute = useCallback(() => {
+    const baseAdminRoute = formatAdminURL({
+      adminRoute,
+      path: ''
+    });
+    const {
+      hash,
+      pathname: pathname_0,
+      search
+    } = window.location;
+    const redirectParams = qs.stringify({
+      redirect: pathname_0.startsWith(baseAdminRoute) ? `${pathname_0}${search}${hash}` : undefined
+    }, {
+      addQueryPrefix: true
+    });
+    startRouteTransition(() => router.replace(formatAdminURL({
+      adminRoute,
+      path: `${logoutInactivityRoute}${redirectParams}`
+    })));
+    closeAllModals();
+  }, [router, adminRoute, logoutInactivityRoute, closeAllModals, startRouteTransition]);
+  const redirectToLoginRoute = useCallback(() => {
+    startRouteTransition(() => router.replace(formatAdminURL({
+      adminRoute,
+      path: loginRoute
+    })));
+    closeAllModals();
+  }, [adminRoute, closeAllModals, loginRoute, router, startRouteTransition]);
+  function onSessionActivity() {
+    setAuthSession(currentAuthSession => {
+      if (!currentAuthSession || currentAuthSession.activityRecorded) {
+        return currentAuthSession;
+      }
+      return {
+        ...currentAuthSession,
+        activityRecorded: true
+      };
+    });
+  }
+  function onSessionActivityRefresh() {
+    void refreshSession({
+      isActivityRefresh: true
+    });
+  }
+  function onSessionExpiration(expirationMs) {
+    const collection = userRef.current?.collection;
+    tabSessionSync.broadcast({
+      type: TAB_SESSION_EVENT_TYPES.EXPIRED,
+      expiredTokenAt: expirationMs
+    });
+    void logOutSession({
+      collection
+    }).then(redirectToInactivityRoute);
+  }
+  function onSessionReminder() {
+    if (autoRefresh) {
+      sessionTimers.scheduleRefresh();
+    } else {
+      openModal(stayLoggedInModalSlug);
+    }
+  }
+  const sessionTimers = useAuthSessionTimers({
+    isAuthenticated,
+    onActivity: onSessionActivity,
+    onActivityRefresh: onSessionActivityRefresh,
+    onExpire: onSessionExpiration,
+    onReminder: onSessionReminder
+  });
+  useEffect(() => {
+    sessionTimers.recordActivity('route');
+  }, [route, sessionTimers]);
+  const clearUserInMemory = useCallback(() => {
+    userRef.current = null;
+    setUserInMemory(null);
+    setTokenInMemory(undefined);
+    setAuthSession(undefined);
+    sessionTimers.clear();
+  }, [sessionTimers]);
+  const setLocalSession = useCallback(session => {
+    if (session?.user) {
+      const expirationMs_0 = typeof session.exp === 'number' && Number.isFinite(session.exp) ? session.exp * 1000 : undefined;
+      const nextSessionTiming = expirationMs_0 !== undefined ? sessionTimers.setExpiration(expirationMs_0) : undefined;
+      if (expirationMs_0 === undefined) {
+        sessionTimers.clear();
+        setAuthSession(undefined);
+      }
+      userRef.current = session.user;
+      setUserInMemory(session.user);
+      setTokenInMemory(session.token ?? session.refreshedToken);
+      if (nextSessionTiming) {
+        setAuthSession({
+          ...nextSessionTiming,
+          activityRecorded: false
+        });
+      }
+    } else {
+      clearUserInMemory();
+    }
+  }, [clearUserInMemory, sessionTimers]);
+  const setUser = useCallback(session_0 => {
+    authRequests.discardPendingResults();
+    setLocalSession(session_0);
+  }, [authRequests, setLocalSession]);
+  const tabSessionSync = useTabSessionSync({
+    getTokenExpirationMs: sessionTimers.getCurrentExpirationMs,
+    onSessionExpired: () => {
+      const collection_0 = userRef.current?.collection;
+      void logOutSession({
+        collection: collection_0
+      }).then(redirectToInactivityRoute);
+    },
+    onSessionLoggedOut: () => {
+      const collection_1 = userRef.current?.collection;
+      void logOutSession({
+        collection: collection_1
+      }).then(redirectToLoginRoute);
+    },
+    onSessionRefreshed: session_1 => {
+      if (!authRequests.isLoggingOut()) {
+        authRequests.discardPendingResults();
+        setLocalSession(session_1);
+      }
+    },
+    onTabSessionUnauthenticated: () => {
+      redirectToInactivityRoute();
+    },
+    reconcileSession: async options => {
+      const result = await fetchFullUserResult(options);
+      if (result.status === 'authenticated' && result.expirationMs !== undefined) {
+        return {
+          expirationMs: result.expirationMs,
+          status: result.status,
+          user: result.user
+        };
+      }
+      if (result.status === 'unauthenticated') {
+        return result;
+      }
+      return {
+        status: 'indeterminate'
+      };
+    }
+  });
+  const refreshSession = useCallback(({
+    isActivityRefresh
+  }) => {
+    return authRequests.refresh(async ({
+      acceptResult,
+      invalidateWhenIdle,
+      isResultStale
+    }) => {
+      if (isResultStale()) {
+        return null;
+      }
+      const handledExpiration = sessionTimers.getCurrentExpirationMs();
+      const handledUser = userRef.current;
+      try {
+        const refreshStartedAt = Date.now();
+        const request = await requests.post(formatAdminURL({
+          apiRoute,
+          path: `/${userSlug}/refresh-token${isActivityRefresh ? '?refresh' : ''}`
+        }), {
+          headers: {
+            'Accept-Language': i18n.language
+          }
+        });
+        if (isResultStale()) {
+          return null;
+        }
+        if (request.status === 200) {
+          const json = await request.json();
+          if (!acceptResult()) {
+            return null;
+          }
+          setLocalSession(json);
+          tabSessionSync.broadcast({
+            type: TAB_SESSION_EVENT_TYPES.REFRESHED,
+            refreshStartedAt,
+            session: json
+          });
+          return json.user;
+        }
+        if (handledUser) {
+          const invalidateSession = () => {
+            if (handledExpiration !== undefined) {
+              tabSessionSync.broadcast({
+                type: TAB_SESSION_EVENT_TYPES.EXPIRED,
+                expiredTokenAt: handledExpiration
+              });
+            }
+            setLocalSession(null);
+            redirectToInactivityRoute();
+          };
+          invalidateWhenIdle(invalidateSession);
+        }
+      } catch (e) {
+        toast.error(`Refreshing token failed: ${e.message}`);
+      }
+      return null;
+    });
+  }, [apiRoute, authRequests, tabSessionSync, i18n.language, redirectToInactivityRoute, sessionTimers, setLocalSession, userSlug]);
+  const refreshCookieAsync = useCallback(async () => {
+    return await refreshSession({
+      isActivityRefresh: false
+    });
+  }, [refreshSession]);
+  const logOutSession = useCallback(({
+    collection: collection_2
+  }) => {
+    return authRequests.logOut({
+      clearSession: () => {
+        authRequests.discardPendingResults();
+        setLocalSession(null);
+      },
+      request: async () => {
+        try {
+          if (collection_2) {
+            await requests.post(formatAdminURL({
+              apiRoute,
+              path: `/${collection_2}/logout`
+            }));
+          }
+        } catch (_) {
+          // Explicit logout always clears local state, even if server revocation fails.
+        }
+      }
+    });
+  }, [apiRoute, authRequests, setLocalSession]);
+  const logOut = useCallback(async () => {
+    const logoutEvent = {
+      type: TAB_SESSION_EVENT_TYPES.LOGGED_OUT
+    };
+    const logoutPublication = tabSessionSync.broadcast(logoutEvent);
+    const collection_3 = userRef.current?.collection;
+    await logOutSession({
+      collection: collection_3
+    });
+    if (logoutPublication?.type === TAB_SESSION_EVENT_TYPES.LOGGED_OUT) {
+      tabSessionSync.broadcastLogoutSettlement(logoutPublication);
+    }
+    return true;
+  }, [tabSessionSync, logOutSession]);
+  const refreshPermissions = useCallback(async ({
+    locale
+  } = {}) => {
+    const params = qs.stringify({
+      locale
+    }, {
+      addQueryPrefix: true
+    });
+    try {
+      const request_0 = await requests.get(formatAdminURL({
+        apiRoute,
+        path: `/access${params}`
+      }), {
+        headers: {
+          'Accept-Language': i18n.language
+        }
+      });
+      if (request_0.status === 200) {
+        const json_0 = await request_0.json();
+        setPermissions(json_0);
+      } else {
+        throw new Error(`Fetching permissions failed with status code ${request_0.status}`);
+      }
+    } catch (e_0) {
+      toast.error(`Refreshing permissions failed: ${e_0.message}`);
+    }
+  }, [apiRoute, i18n]);
+  const fetchFullUserResult = React.useCallback(({
+    isTabSessionEventStale
+  } = {}) => {
+    return authRequests.queue(async ({
+      acceptResult: acceptResult_0,
+      isResultStale: isResultStale_0
+    }) => {
+      const isResponseStale = () => isResultStale_0() || Boolean(isTabSessionEventStale?.());
+      if (isResponseStale()) {
+        return {
+          status: 'indeterminate'
+        };
+      }
+      try {
+        const request_1 = await requests.get(formatAdminURL({
+          apiRoute,
+          path: `/${userSlug}/me`
+        }), {
+          credentials: 'include',
+          headers: {
+            'Accept-Language': i18n.language
+          }
+        });
+        if (request_1.status !== 200) {
+          return {
+            status: 'indeterminate'
+          };
+        }
+        const json_1 = await request_1.json();
+        if (isResponseStale()) {
+          return {
+            status: 'indeterminate'
+          };
+        }
+        if (json_1?.user) {
+          if (!acceptResult_0()) {
+            return {
+              status: 'indeterminate'
+            };
+          }
+          setLocalSession(json_1);
+          return {
+            expirationMs: typeof json_1.exp === 'number' && Number.isFinite(json_1.exp) ? json_1.exp * 1000 : sessionTimers.getCurrentExpirationMs(),
+            status: 'authenticated',
+            user: json_1.user
+          };
+        }
+        setLocalSession(null);
+        return {
+          status: 'unauthenticated'
+        };
+      } catch (e_1) {
+        toast.error(`Fetching user failed: ${e_1.message}`);
+      }
+      return {
+        status: 'indeterminate'
+      };
+    });
+  }, [apiRoute, authRequests, i18n.language, sessionTimers, setLocalSession, userSlug]);
+  const fetchFullUser = React.useCallback(async () => {
+    const result_0 = await fetchFullUserResult();
+    return result_0.status === 'authenticated' ? result_0.user : null;
+  }, [fetchFullUserResult]);
+  const fetchFullUserEvent = useEffectEvent(fetchFullUser);
+  useEffect(() => {
+    async function fetchUserOnMount() {
+      await fetchFullUserEvent();
+      setFetchedUserOnMount(true);
+    }
+    void fetchUserOnMount();
+  }, []);
+  useEffect(() => {
+    if (!user && autoLogin && !autoLogin.prefillOnly) {
+      void fetchFullUserEvent();
+    }
+  }, [user, autoLogin]);
+  useEffect(() => () => {
+    authRequests.discardPendingResults();
+  }, [authRequests]);
+  if (!user && !fetchedUserOnMount) {
+    return null;
+  }
+  return /*#__PURE__*/_jsx(Context, {
+    value: {
+      authSession,
+      fetchFullUser,
+      logOut,
+      permissions,
+      refreshCookie: sessionTimers.scheduleRefresh,
+      refreshCookieAsync,
+      refreshPermissions,
+      setPermissions,
+      setUser,
+      token: tokenInMemory,
+      tokenExpirationMs: authSession?.expiresAt,
+      user
+    },
+    children: children
+  });
+}
+export const useAuth = () => use(Context);
+//# sourceMappingURL=index.js.map

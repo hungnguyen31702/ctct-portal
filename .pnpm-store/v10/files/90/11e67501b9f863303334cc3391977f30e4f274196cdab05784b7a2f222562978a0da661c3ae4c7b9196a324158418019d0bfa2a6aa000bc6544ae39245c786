@@ -1,0 +1,25 @@
+import type { DrizzleAdapter } from '../types.js';
+/**
+ * Returns `<name><suffix>` for a generated index or foreign key name, shortened only when
+ * Postgres would otherwise truncate it.
+ *
+ * Postgres keeps at most 63 characters of an identifier, so a longer name never matches what
+ * push reads back from the database and the constraint is dropped and re-added on every run.
+ *
+ * - Other adapters (SQLite, D1) have no such limit and always get the name unchanged.
+ * - Names that already fit are unchanged, so existing databases keep their current names.
+ * - Longer names are cut and end with a hash of the full name. The result depends only on
+ *   `name` and `suffix`, never on which other names exist in the config, so adding or
+ *   reordering fields doesn't rename constraints on other tables.
+ */
+export declare const fitIdentifierLength: ({ name, adapter, suffix, }: {
+    adapter: Pick<DrizzleAdapter, "name">;
+    name: string;
+    suffix: string;
+}) => string;
+/** Whether Postgres would truncate `identifier`. Always `false` for non-Postgres adapters. */
+export declare const exceedsIdentifierLength: ({ adapter, identifier, }: {
+    adapter: Pick<DrizzleAdapter, "name">;
+    identifier: string;
+}) => boolean;
+//# sourceMappingURL=fitIdentifierLength.d.ts.map

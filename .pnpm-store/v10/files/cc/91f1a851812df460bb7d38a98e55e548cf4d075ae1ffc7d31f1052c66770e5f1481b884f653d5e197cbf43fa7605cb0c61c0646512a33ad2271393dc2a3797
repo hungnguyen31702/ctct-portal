@@ -1,0 +1,71 @@
+export type DeepMergeArrayMergeOptions = {
+    cloneUnlessOtherwiseSpecified(value: object, options?: DeepMergeOptions): any;
+    isMergeableObject(value: object): boolean;
+};
+export type DeepMergeOptions = {
+    /**
+     * Merges two arrays. Defaults to concatenating `target` and `source`.
+     */
+    arrayMerge?: (target: any[], source: any[], options: ResolvedDeepMergeOptions) => any[];
+    /**
+     * When `false`, mergeable values are copied by reference instead of being deeply cloned.
+     * @default true
+     */
+    clone?: boolean;
+    /**
+     * Returns a custom merge function for a given key, or `undefined` to use the default merge.
+     */
+    customMerge?: (key: string, options?: DeepMergeOptions) => ((x: any, y: any) => any) | undefined;
+    /**
+     * Determines whether a value should be merged recursively or copied as-is.
+     */
+    isMergeableObject?(value: object): boolean;
+};
+type ResolvedDeepMergeOptions = {
+    arrayMerge: NonNullable<DeepMergeOptions['arrayMerge']>;
+    isMergeableObject: (value: unknown) => boolean;
+} & DeepMergeArrayMergeOptions & DeepMergeOptions;
+/**
+ * Fully-featured deepMerge. Returns a new object and does not mutate its arguments.
+ *
+ * Array handling: arrays are concatenated unless `arrayMerge` is provided.
+ *
+ * `__proto__` keys are never copied to the result, preventing prototype poisoning of the returned
+ * object when merging untrusted input (e.g. parsed JSON).
+ */
+export declare function deepMerge<T>(x: Partial<T>, y: Partial<T>, options?: DeepMergeOptions): T;
+export declare function deepMerge<T1, T2>(x: Partial<T1>, y: Partial<T2>, options?: DeepMergeOptions): T1 & T2;
+export declare namespace deepMerge {
+    var all: typeof deepMergeAll;
+}
+/**
+ * Keeps the `deepMerge.Options` / `deepMerge.ArrayMergeOptions` type references from the former
+ * `deepmerge` dependency working.
+ */
+export declare namespace deepMerge {
+    type ArrayMergeOptions = DeepMergeArrayMergeOptions;
+    type Options = DeepMergeOptions;
+}
+/**
+ * Deep-merges all objects in the array, from left to right.
+ */
+declare function deepMergeAll<T = object>(objects: Partial<T>[], options?: DeepMergeOptions): T;
+declare function deepMergeAll(objects: object[], options?: DeepMergeOptions): object;
+/**
+ * Fully-featured deepMerge.
+ *
+ * Array handling: Arrays in the target object are combined with the source object's arrays.
+ */
+export declare function deepMergeWithCombinedArrays<T extends object>(obj1: object, obj2: object, options?: DeepMergeOptions): T;
+/**
+ * Fully-featured deepMerge.
+ *
+ * Array handling: Arrays in the target object are replaced by the source object's arrays.
+ */
+export declare function deepMergeWithSourceArrays<T extends object>(obj1: object, obj2: object): T;
+/**
+ * Fully-featured deepMerge. Does not clone React components by default.
+ */
+export declare function deepMergeWithReactComponents<T extends object>(obj1: object, obj2: object): T;
+export {};
+//# sourceMappingURL=deepMerge.d.ts.map

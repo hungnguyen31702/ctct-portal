@@ -1,0 +1,8 @@
+import type { FlattenedBlock, FlattenedBlocksField } from 'payload';
+import type { DrizzleAdapter } from '../types.js';
+export declare const getBlockFromField: ({ adapter, blockType, field, }: {
+    adapter: DrizzleAdapter;
+    blockType: string;
+    field: FlattenedBlocksField;
+}) => FlattenedBlock | undefined;
+//# sourceMappingURL=getBlockFromField.d.ts.map

@@ -1,0 +1,71 @@
+'use client';
+
+import { c as _c } from "react/compiler-runtime";
+import { jsx as _jsx } from "react/jsx-runtime";
+import { getTranslation } from '@payloadcms/translations';
+import React from 'react';
+import { useConfig } from '../../../../providers/Config/index.js';
+import { useTranslation } from '../../../../providers/Translation/index.js';
+import { DatePickerField } from '../../../DatePicker/index.js';
+import { getDateFilterPickerValue, getDateFilterValue } from './getDateFilterValue.js';
+const baseClass = 'condition-value-date';
+export const DateFilter = t0 => {
+  const $ = _c(4);
+  const {
+    disabled,
+    field,
+    onChange,
+    operator,
+    value
+  } = t0;
+  const {
+    admin
+  } = field;
+  const {
+    date
+  } = admin || {};
+  const {
+    config: t1
+  } = useConfig();
+  const {
+    admin: t2
+  } = t1;
+  const {
+    dateFormat: dateFormatFromConfig
+  } = t2;
+  const {
+    i18n,
+    t
+  } = useTranslation();
+  const displayFormat = date?.displayFormat || dateFormatFromConfig;
+  let t3;
+  if ($[0] !== field || $[1] !== onChange || $[2] !== operator) {
+    t3 = date_0 => onChange(getDateFilterValue({
+      date: date_0,
+      field,
+      operator
+    }));
+    $[0] = field;
+    $[1] = onChange;
+    $[2] = operator;
+    $[3] = t3;
+  } else {
+    t3 = $[3];
+  }
+  return _jsx("div", {
+    className: baseClass,
+    children: _jsx(DatePickerField, {
+      ...date,
+      displayFormat,
+      onChange: t3,
+      placeholder: getTranslation(admin.placeholder, i18n) || t("general:enterAValue"),
+      readOnly: disabled,
+      value: getDateFilterPickerValue({
+        field,
+        operator,
+        value
+      })
+    })
+  });
+};
+//# sourceMappingURL=index.js.map

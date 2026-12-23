@@ -1,0 +1,4 @@
+export declare function registerJobClaim(data: object, ids: (number | string)[]): void;
+export declare function clearJobClaim(data: object): void;
+export declare function takeJobClaim(data: object): Set<number | string> | undefined;
+//# sourceMappingURL=jobClaim.d.ts.map

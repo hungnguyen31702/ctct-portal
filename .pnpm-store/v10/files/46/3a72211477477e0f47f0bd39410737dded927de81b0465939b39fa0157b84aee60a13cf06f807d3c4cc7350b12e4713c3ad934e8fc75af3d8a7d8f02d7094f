@@ -1,0 +1,6 @@
+import type { RequireDrizzleKit } from '../types.js';
+export declare const createRequireDrizzleKit: ({ from, }: {
+    /** Module URL of the adapter that owns the drizzle-kit dependency. */
+    from: string;
+}) => RequireDrizzleKit;
+//# sourceMappingURL=createRequireDrizzleKit.d.ts.map

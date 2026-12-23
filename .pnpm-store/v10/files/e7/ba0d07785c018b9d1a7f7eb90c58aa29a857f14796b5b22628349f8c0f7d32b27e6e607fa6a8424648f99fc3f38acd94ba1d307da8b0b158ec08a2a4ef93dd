@@ -1,0 +1,43 @@
+{
+  "name": "simple-wcswidth",
+  "version": "1.2.0",
+  "description": "JS/TS implementation of wcswidth(), based on Markus Kuhn's C code and extended for emoji",
+  "main": "dist/index.js",
+  "types": "index.d.ts",
+  "repository": "git@github.com:console-table-printer/simple-wcswidth.git",
+  "author": "Nahiyan Kamal <noyanayihan@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "setup": "yarn",
+    "build": "tsc",
+    "format": "prettier --write \"**/*.{json,ts,tsx,yml,js,jsx}\"",
+    "test": "jest --config jestconfig.json",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "wcwidth",
+    "wcswidth",
+    "console-width"
+  ],
+  "files": [
+    "dist",
+    "index.d.ts"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@types/jest": "^30.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.3",
+    "pretty-quick": "^4.2.2",
+    "semantic-release": "^26.0.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

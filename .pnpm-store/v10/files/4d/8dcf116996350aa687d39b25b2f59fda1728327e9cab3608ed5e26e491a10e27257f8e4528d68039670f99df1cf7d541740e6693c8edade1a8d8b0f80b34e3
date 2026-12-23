@@ -1,0 +1,6 @@
+export const getBlockFromField = ({ blockType, field, req })=>{
+    const block = (field.blockReferences ?? field.blocks).find((block)=>typeof block === 'string' ? block === blockType : block.slug === blockType);
+    return typeof block === 'string' ? req.payload.blocks[block] : block;
+};
+
+//# sourceMappingURL=getBlockFromField.js.map

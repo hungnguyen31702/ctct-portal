@@ -1,0 +1,4 @@
+import type { SerializedTableCellNode } from '@lexical/table';
+import type { NodeValidation } from '../../typesServer.js';
+export declare const tableCellValidation: NodeValidation<SerializedTableCellNode>;
+//# sourceMappingURL=validate.d.ts.map

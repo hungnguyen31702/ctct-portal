@@ -1,0 +1,8 @@
+import type { Locale } from 'payload';
+import React from 'react';
+/** Keeps the locale with the server-rendered page data, including cached history entries. */
+export declare const PageLocaleProvider: React.FC<{
+    children?: React.ReactNode;
+    locale?: Locale['code'];
+}>;
+//# sourceMappingURL=index.d.ts.map

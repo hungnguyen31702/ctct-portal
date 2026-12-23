@@ -1,0 +1,9 @@
+import { APIError } from './APIError.js';
+export class MissingFieldInputOptions extends APIError {
+    constructor(field){
+        super(`Field ${typeof field.label === 'string' ? field.label : field.name} is missing options.`);
+        this.name = 'MissingFieldInputOptions';
+    }
+}
+
+//# sourceMappingURL=MissingFieldInputOptions.js.map

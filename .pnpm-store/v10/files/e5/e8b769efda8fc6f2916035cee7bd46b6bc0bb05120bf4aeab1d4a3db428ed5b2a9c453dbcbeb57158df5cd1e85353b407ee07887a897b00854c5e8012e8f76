@@ -1,0 +1,20 @@
+import type { FlattenedBlocksField } from 'payload';
+import type { DrizzleAdapter } from '../../types.js';
+type Args = {
+    adapter: DrizzleAdapter;
+    baseTableName: string;
+    blocksToDelete: Set<string>;
+    field: FlattenedBlocksField;
+};
+/**
+ * Marks the tables of every block a blocks field allows for deletion, plus the tables of
+ * every blocks field nested inside those blocks (also through arrays, groups and tabs).
+ *
+ * All block rows reference the document through `_parent_id`, not the block that contains
+ * them. So nested rows must be cleared even when no block of the containing type is present
+ * in the new data, otherwise rows with a stale `_path` survive and are merged into whatever
+ * block later occupies that path on read.
+ */
+export declare const addBlockTablesToDelete: ({ adapter, baseTableName, blocksToDelete, field, }: Args) => void;
+export {};
+//# sourceMappingURL=addBlockTablesToDelete.d.ts.map

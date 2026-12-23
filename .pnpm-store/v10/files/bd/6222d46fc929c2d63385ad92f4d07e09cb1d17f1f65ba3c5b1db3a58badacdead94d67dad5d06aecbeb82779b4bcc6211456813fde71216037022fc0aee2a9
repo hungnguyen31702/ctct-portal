@@ -1,0 +1,138 @@
+import { isPlainObject } from './isPlainObject.js';
+const REACT_ELEMENT_TYPES = new Set([
+    Symbol.for('react.element'),
+    Symbol.for('react.transitional.element')
+]);
+export function deepMerge(target, source, options) {
+    // Copied rather than mutated, so that a reused options object is left untouched.
+    const resolvedOptions = {
+        ...options,
+        arrayMerge: options?.arrayMerge || defaultArrayMerge,
+        // Exposed on `options` so that custom `arrayMerge` implementations can use it.
+        cloneUnlessOtherwiseSpecified: cloneUnlessOtherwiseSpecified,
+        isMergeableObject: options?.isMergeableObject || isMergeableObject
+    };
+    const isSourceArray = Array.isArray(source);
+    const isTargetArray = Array.isArray(target);
+    if (isSourceArray !== isTargetArray) {
+        return cloneUnlessOtherwiseSpecified(source, resolvedOptions);
+    }
+    if (isSourceArray) {
+        return resolvedOptions.arrayMerge(target, source, resolvedOptions);
+    }
+    return mergeObject(target, source, resolvedOptions);
+}
+function deepMergeAll(objects, options) {
+    if (!Array.isArray(objects)) {
+        throw new Error('first argument should be an array');
+    }
+    return objects.reduce((previous, next)=>deepMerge(previous, next, options), {});
+}
+deepMerge.all = deepMergeAll;
+/**
+ * Fully-featured deepMerge.
+ *
+ * Array handling: Arrays in the target object are combined with the source object's arrays.
+ */ export function deepMergeWithCombinedArrays(obj1, obj2, options = {}) {
+    return deepMerge(obj1, obj2, {
+        arrayMerge: (target, source, options)=>{
+            const destination = target.slice();
+            source.forEach((item, index)=>{
+                if (typeof destination[index] === 'undefined') {
+                    destination[index] = options?.cloneUnlessOtherwiseSpecified(item, options);
+                } else if (options?.isMergeableObject(item)) {
+                    destination[index] = deepMerge(target[index], item, options);
+                } else if (target.indexOf(item) === -1) {
+                    destination.push(item);
+                }
+            });
+            return destination;
+        },
+        ...options
+    });
+}
+/**
+ * Fully-featured deepMerge.
+ *
+ * Array handling: Arrays in the target object are replaced by the source object's arrays.
+ */ export function deepMergeWithSourceArrays(obj1, obj2) {
+    return deepMerge(obj1, obj2, {
+        arrayMerge: (_, source)=>source
+    });
+}
+/**
+ * Fully-featured deepMerge. Does not clone React components by default.
+ */ export function deepMergeWithReactComponents(obj1, obj2) {
+    return deepMerge(obj1, obj2, {
+        isMergeableObject: isPlainObject
+    });
+}
+function isMergeableObject(value) {
+    if (!value || typeof value !== 'object') {
+        return false;
+    }
+    const stringTag = Object.prototype.toString.call(value);
+    if (stringTag === '[object RegExp]' || stringTag === '[object Date]') {
+        return false;
+    }
+    return !REACT_ELEMENT_TYPES.has(value.$$typeof);
+}
+function cloneUnlessOtherwiseSpecified(value, options) {
+    return options.clone !== false && options.isMergeableObject(value) ? deepMerge(Array.isArray(value) ? [] : {}, value, options) : value;
+}
+function defaultArrayMerge(target, source, options) {
+    return target.concat(source).map((element)=>cloneUnlessOtherwiseSpecified(element, options));
+}
+function getMergeFunction(key, options) {
+    if (!options.customMerge) {
+        return deepMerge;
+    }
+    const customMerge = options.customMerge(key, options);
+    return typeof customMerge === 'function' ? customMerge : deepMerge;
+}
+function getEnumerableOwnKeys(value) {
+    return [
+        ...Object.keys(value),
+        ...Object.getOwnPropertySymbols(value).filter((symbol)=>Object.prototype.propertyIsEnumerable.call(value, symbol))
+    ];
+}
+function isPropertyOnObject(object, property) {
+    try {
+        return property in object;
+    } catch  {
+        return false;
+    }
+}
+/**
+ * A key is unsafe to merge when it exists on the target but is inherited or non-enumerable, or when
+ * it is `__proto__`, which would replace the prototype of the returned object on assignment.
+ */ function isUnsafeKey(target, key) {
+    if (key === '__proto__') {
+        return true;
+    }
+    return isPropertyOnObject(target, key) && !(Object.prototype.hasOwnProperty.call(target, key) && Object.prototype.propertyIsEnumerable.call(target, key));
+}
+function mergeObject(target, source, options) {
+    const destination = {};
+    if (options.isMergeableObject(target)) {
+        for (const key of getEnumerableOwnKeys(target)){
+            if (key === '__proto__') {
+                continue;
+            }
+            destination[key] = cloneUnlessOtherwiseSpecified(target[key], options);
+        }
+    }
+    for (const key of getEnumerableOwnKeys(source)){
+        if (isUnsafeKey(target, key)) {
+            continue;
+        }
+        if (isPropertyOnObject(target, key) && options.isMergeableObject(source[key])) {
+            destination[key] = getMergeFunction(key, options)(target[key], source[key], options);
+        } else {
+            destination[key] = cloneUnlessOtherwiseSpecified(source[key], options);
+        }
+    }
+    return destination;
+}
+
+//# sourceMappingURL=deepMerge.js.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"getBlockFromField.d.ts","sourceRoot":"","sources":["../../src/fields/getBlockFromField.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,mBAAmB,CAAA;AACvD,OAAO,KAAK,EAAE,KAAK,EAAE,WAAW,EAAE,MAAM,mBAAmB,CAAA;AAE3D,eAAO,MAAM,iBAAiB,+BAI3B;IACD,SAAS,EAAE,MAAM,CAAA;IACjB,KAAK,EAAE,WAAW,CAAA;IAClB,GAAG,EAAE,cAAc,CAAA;CACpB,KAAG,KAAK,GAAG,SAMX,CAAA"}

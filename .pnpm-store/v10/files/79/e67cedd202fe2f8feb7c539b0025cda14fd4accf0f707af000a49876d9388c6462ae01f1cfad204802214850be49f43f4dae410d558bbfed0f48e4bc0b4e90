@@ -1,0 +1,10 @@
+import type { Where } from '../types/index.js';
+/**
+ * Copies the plain objects and arrays that make up a `where` query. Every other value, such as a
+ * `Date` or a MongoDB `ObjectId`, is kept by reference.
+ *
+ * Query validation rewrites the query it validates in place to apply access constraints, so
+ * operations validate and run a copy. This leaves the caller's object untouched and safe to reuse.
+ */
+export declare function cloneWhere<TWhere extends undefined | Where>(where: TWhere): TWhere;
+//# sourceMappingURL=cloneWhere.d.ts.map

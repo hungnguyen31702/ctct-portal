@@ -1,0 +1,3 @@
+import type { ServerFunction } from 'payload';
+export declare const baseServerFunctions: Record<string, ServerFunction<any, any>>;
+//# sourceMappingURL=registry.d.ts.map

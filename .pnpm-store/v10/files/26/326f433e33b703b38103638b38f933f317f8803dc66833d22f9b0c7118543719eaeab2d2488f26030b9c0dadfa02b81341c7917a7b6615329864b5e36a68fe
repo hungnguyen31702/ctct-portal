@@ -1,0 +1,21 @@
+import type { PayloadRequest } from '../types/index.js';
+import type { File, FileData, UploadConfig } from './types.js';
+type Args = {
+    data: Pick<FileData, 'filename' | 'url'>;
+    req: PayloadRequest;
+    uploadConfig: UploadConfig;
+};
+export declare const getExternalFile: ({ data, req, uploadConfig }: Args) => Promise<File>;
+/**
+ * Resolves a file URL to an absolute HTTP(S) URL. Relative URLs resolve against the configured
+ * request origin (returned as `baseOrigin`), falling back to the incoming request's host.
+ */
+export declare const resolveExternalFileURL: ({ req, url, }: {
+    req: PayloadRequest;
+    url: string;
+}) => {
+    baseOrigin?: string;
+    url: URL;
+};
+export {};
+//# sourceMappingURL=getExternalFile.d.ts.map

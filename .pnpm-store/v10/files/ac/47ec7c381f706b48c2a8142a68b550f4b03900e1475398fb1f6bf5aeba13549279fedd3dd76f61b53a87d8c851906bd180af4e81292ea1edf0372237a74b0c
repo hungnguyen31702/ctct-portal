@@ -1,0 +1,29 @@
+import type { CollectionConfig, Document, PayloadRequest } from 'payload';
+import type { NestedDocsPluginConfig } from '../types.js';
+type GetParentChainResult = {
+    /**
+     * True when one of the ancestors points back at the document the traversal started from
+     */
+    isCircularToSelf: boolean;
+    parents: Document[];
+};
+export declare const getDocumentID: ({ value }: {
+    value: unknown;
+}) => number | string | undefined;
+export declare const getParents: (req: PayloadRequest, pluginConfig: Pick<NestedDocsPluginConfig, "generateLabel" | "generateURL" | "overrideAccess" | "parentFieldSlug">, collection: CollectionConfig, doc: Record<string, unknown>, docs?: Array<Record<string, unknown>>) => Promise<Document[]>;
+/**
+ * Walks up the parent field from `doc` to the root, returning the ancestors ordered from the root
+ * down. Stops as soon as an ancestor repeats, so a circular hierarchy cannot make the traversal
+ * query the database forever. The plugin's parent `filterOptions` only rejects cycles in the
+ * locale being saved, so cycles can still reach the database through other locales, custom
+ * `filterOptions`, migrations or direct adapter writes.
+ */
+export declare const getParentChain: ({ collection, doc, docs, pluginConfig, req, }: {
+    collection: CollectionConfig;
+    doc: Record<string, unknown>;
+    docs?: Array<Record<string, unknown>>;
+    pluginConfig: Pick<NestedDocsPluginConfig, "overrideAccess" | "parentFieldSlug">;
+    req: PayloadRequest;
+}) => Promise<GetParentChainResult>;
+export {};
+//# sourceMappingURL=getParents.d.ts.map

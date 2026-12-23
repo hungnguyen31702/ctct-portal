@@ -1,0 +1,2 @@
+export declare const isValidID: (value: unknown, type: "number" | "ObjectID" | "text") => boolean;
+//# sourceMappingURL=isValidID.d.ts.map

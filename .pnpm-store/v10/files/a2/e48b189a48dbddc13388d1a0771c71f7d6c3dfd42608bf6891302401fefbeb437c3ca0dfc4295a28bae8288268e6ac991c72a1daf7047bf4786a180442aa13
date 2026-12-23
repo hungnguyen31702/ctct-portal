@@ -1,0 +1,14 @@
+import React from 'react';
+import type { Theme } from './shared.js';
+export { defaultTheme, type Theme } from './shared.js';
+export type ThemeContext = {
+    autoMode: boolean;
+    setTheme: (theme: Theme) => void;
+    theme: Theme;
+};
+export declare const ThemeProvider: React.FC<{
+    children?: React.ReactNode;
+    theme?: Theme;
+}>;
+export declare const useTheme: () => ThemeContext;
+//# sourceMappingURL=index.d.ts.map

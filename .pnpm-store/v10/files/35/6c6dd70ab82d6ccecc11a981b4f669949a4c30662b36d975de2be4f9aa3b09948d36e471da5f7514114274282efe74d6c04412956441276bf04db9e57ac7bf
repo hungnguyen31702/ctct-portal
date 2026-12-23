@@ -1,0 +1,13 @@
+export const pt = {
+    $schema: '../translation-schema.json',
+    'plugin-redirects': {
+        customUrl: 'URL Personalizada',
+        documentToRedirect: 'Documento para Redirecionar',
+        fromUrl: 'URL de Origem',
+        internalLink: 'Link Interno',
+        redirectType: 'Tipo de Redirecionamento',
+        toUrlType: 'Tipo de Destino'
+    }
+};
+
+//# sourceMappingURL=pt.js.map

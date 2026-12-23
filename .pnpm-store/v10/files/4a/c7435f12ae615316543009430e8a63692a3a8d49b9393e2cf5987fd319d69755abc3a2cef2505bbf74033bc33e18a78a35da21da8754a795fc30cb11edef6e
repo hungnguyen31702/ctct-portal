@@ -1,0 +1,9 @@
+import type { Theme } from '@payloadcms/ui';
+import React from 'react';
+type ResolveThemeOnClientProps = {
+    serverTheme: Theme;
+};
+/** Resolves the browser's preferred theme before first paint when the server cannot. */
+export declare const ResolveThemeOnClient: ({ serverTheme }: ResolveThemeOnClientProps) => React.JSX.Element;
+export {};
+//# sourceMappingURL=ResolveThemeOnClient.d.ts.map

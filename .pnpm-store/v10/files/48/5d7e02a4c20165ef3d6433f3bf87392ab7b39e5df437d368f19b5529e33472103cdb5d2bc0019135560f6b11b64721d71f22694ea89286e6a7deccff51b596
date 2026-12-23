@@ -1,0 +1,1 @@
+{"version":3,"file":"ResolveThemeOnClient.d.ts","sourceRoot":"","sources":["../../../src/layouts/Root/ResolveThemeOnClient.tsx"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,KAAK,EAAE,MAAM,gBAAgB,CAAA;AAE3C,OAAO,KAAK,MAAM,OAAO,CAAA;AAEzB,KAAK,yBAAyB,GAAG;IAC/B,WAAW,EAAE,KAAK,CAAA;CACnB,CAAA;AASD,wFAAwF;AACxF,eAAO,MAAM,oBAAoB,oBAAqB,yBAAyB,sBAqB9E,CAAA"}

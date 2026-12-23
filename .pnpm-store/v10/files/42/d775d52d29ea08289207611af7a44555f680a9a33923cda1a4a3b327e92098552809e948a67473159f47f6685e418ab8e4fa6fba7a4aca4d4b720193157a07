@@ -1,0 +1,6 @@
+import type { PayloadComponent } from '../../config/types.js';
+export type TelemetryWidgetType = 'collections' | 'custom';
+export declare const getTelemetryWidgetType: ({ component, }: {
+    component: PayloadComponent;
+}) => null | TelemetryWidgetType;
+//# sourceMappingURL=widgetType.d.ts.map

@@ -1,0 +1,9 @@
+import type { PayloadRequest } from 'payload';
+type AccessArgs = {
+    overrideAccess?: boolean;
+    req: PayloadRequest;
+};
+export declare const canOverrideBreadcrumbAccess: ({ overrideAccess, req }: AccessArgs) => boolean;
+export declare const getMaintenanceRequest: ({ overrideAccess, req }: AccessArgs) => PayloadRequest;
+export {};
+//# sourceMappingURL=breadcrumbAccess.d.ts.map

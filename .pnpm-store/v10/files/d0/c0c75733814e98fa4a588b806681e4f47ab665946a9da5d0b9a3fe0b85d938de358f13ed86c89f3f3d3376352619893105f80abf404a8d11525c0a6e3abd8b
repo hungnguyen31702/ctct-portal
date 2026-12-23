@@ -1,0 +1,1 @@
+{"version":3,"file":"widgetType.d.ts","sourceRoot":"","sources":["../../../src/utilities/telemetry/widgetType.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,gBAAgB,EAAE,MAAM,uBAAuB,CAAA;AAI7D,MAAM,MAAM,mBAAmB,GAAG,aAAa,GAAG,QAAQ,CAAA;AAE1D,eAAO,MAAM,sBAAsB,mBAEhC;IACD,SAAS,EAAE,gBAAgB,CAAA;CAC5B,KAAG,IAAI,GAAG,mBAQV,CAAA"}

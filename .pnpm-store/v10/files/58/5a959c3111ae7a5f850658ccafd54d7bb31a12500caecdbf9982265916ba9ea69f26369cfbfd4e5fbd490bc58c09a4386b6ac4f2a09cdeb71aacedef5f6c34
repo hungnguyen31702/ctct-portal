@@ -1,0 +1,5 @@
+/** Remove submitted top-level operators without traversing nested field values. */
+export declare const sanitizeUpdateData: <T extends Record<string, unknown>>({ data }: {
+    data: T;
+}) => T;
+//# sourceMappingURL=sanitizeUpdateData.d.ts.map

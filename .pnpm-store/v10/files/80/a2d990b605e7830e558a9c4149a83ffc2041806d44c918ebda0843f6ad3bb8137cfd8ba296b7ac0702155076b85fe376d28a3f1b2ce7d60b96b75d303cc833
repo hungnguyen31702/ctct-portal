@@ -1,0 +1,21 @@
+import { generateObjectIdHex } from '../../utilities/objectIdHex.js';
+export const baseIDField = {
+    name: 'id',
+    type: 'text',
+    admin: {
+        hidden: true
+    },
+    defaultValue: ()=>generateObjectIdHex(),
+    hooks: {
+        beforeChange: [
+            ({ value })=>value || generateObjectIdHex()
+        ],
+        // ID field values for arrays and blocks need to be unique when duplicating, as on postgres they are stored on the same table as primary keys.
+        beforeDuplicate: [
+            ()=>generateObjectIdHex()
+        ]
+    },
+    label: 'ID'
+};
+
+//# sourceMappingURL=baseIDField.js.map

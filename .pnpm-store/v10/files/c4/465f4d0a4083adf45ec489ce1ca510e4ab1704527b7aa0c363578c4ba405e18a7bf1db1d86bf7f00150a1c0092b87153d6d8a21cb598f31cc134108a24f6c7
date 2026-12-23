@@ -1,0 +1,10 @@
+import escapeHTML from 'escape-html';
+export const TabHTMLConverter = {
+  converter({
+    node
+  }) {
+    return escapeHTML(node.text);
+  },
+  nodeTypes: ['tab']
+};
+//# sourceMappingURL=tab.js.map

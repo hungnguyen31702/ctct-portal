@@ -1,0 +1,1 @@
+{"version":3,"file":"types.d.ts","sourceRoot":"","sources":["../../src/translations/types.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,QAAQ,EAAE,MAAM,0BAA0B,CAAA;AAExD,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,mBAAmB,CAAA;AAEvD,MAAM,MAAM,+BAA+B,GAAG,OAAO,cAAc,CAAA;AAEnE,MAAM,MAAM,cAAc,GAAG,QAAQ,CAAC,+BAA+B,CAAC,CAAA"}

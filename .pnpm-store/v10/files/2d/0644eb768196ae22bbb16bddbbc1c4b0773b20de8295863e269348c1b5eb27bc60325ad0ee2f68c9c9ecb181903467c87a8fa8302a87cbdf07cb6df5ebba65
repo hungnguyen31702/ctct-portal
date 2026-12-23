@@ -1,0 +1,9 @@
+import type { PayloadRequest } from '../types/index.js';
+/**
+ * Intentionally permissive: any authenticated user passes. Framework-owned collections must use
+ * `defaultAdminPanelUserAccess` instead, which also requires `config.admin.user`.
+ */
+export declare const defaultAccess: ({ req: { user } }: {
+    req: PayloadRequest;
+}) => boolean;
+//# sourceMappingURL=defaultAccess.d.ts.map

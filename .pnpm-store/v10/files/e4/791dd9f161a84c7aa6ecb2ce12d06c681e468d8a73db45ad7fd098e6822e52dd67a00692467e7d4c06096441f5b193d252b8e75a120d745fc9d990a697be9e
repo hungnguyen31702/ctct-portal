@@ -1,0 +1,11 @@
+export const mergeLocalizedStatus = ({ existingStatus, localeCodes, status })=>{
+    const localizedStatus = existingStatus && typeof existingStatus === 'object' && !Array.isArray(existingStatus) ? {
+        ...existingStatus
+    } : {};
+    for (const localeCode of localeCodes){
+        localizedStatus[localeCode] = status;
+    }
+    return localizedStatus;
+};
+
+//# sourceMappingURL=mergeLocalizedStatus.js.map

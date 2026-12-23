@@ -1,0 +1,107 @@
+'use client';
+
+import { c as _c } from "react/compiler-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { getTranslation } from '@payloadcms/translations';
+import React from 'react';
+import { FieldLabel } from '../../fields/FieldLabel/index.js';
+import { ChevronIcon } from '../../icons/Chevron/index.js';
+import { useListQuery } from '../../providers/ListQuery/index.js';
+import { useTranslation } from '../../providers/Translation/index.js';
+import './index.scss';
+const baseClass = 'sort-column';
+export const SortColumn = props => {
+  const $ = _c(13);
+  const {
+    name,
+    appearance,
+    disable: t0,
+    Label,
+    label
+  } = props;
+  const disable = t0 === undefined ? false : t0;
+  const {
+    handleSortChange,
+    query
+  } = useListQuery();
+  const {
+    i18n,
+    t
+  } = useTranslation();
+  const {
+    sort
+  } = query;
+  const t1 = label || (typeof Label === "string" ? Label : name);
+  let t2;
+  if ($[0] !== Label || $[1] !== appearance || $[2] !== disable || $[3] !== handleSortChange || $[4] !== i18n || $[5] !== label || $[6] !== name || $[7] !== sort || $[8] !== t || $[9] !== t1) {
+    const resolvedLabel = getTranslation(t1, i18n);
+    const desc = `-${name}`;
+    const asc = name;
+    const ascClasses = [`${baseClass}__asc`];
+    if (sort === asc) {
+      ascClasses.push(`${baseClass}--active`);
+    }
+    const descClasses = [`${baseClass}__desc`];
+    if (sort === desc) {
+      descClasses.push(`${baseClass}--active`);
+    }
+    const t3 = appearance && `${baseClass}--appearance-${appearance}`;
+    let t4;
+    if ($[11] !== t3) {
+      t4 = [baseClass, t3].filter(Boolean);
+      $[11] = t3;
+      $[12] = t4;
+    } else {
+      t4 = $[12];
+    }
+    t2 = _jsxs("div", {
+      className: t4.join(" "),
+      children: [_jsx("span", {
+        className: `${baseClass}__label`,
+        children: Label ?? _jsx(FieldLabel, {
+          hideLocale: true,
+          label,
+          unstyled: true
+        })
+      }), !disable && _jsxs("div", {
+        className: `${baseClass}__buttons`,
+        children: [_jsx("button", {
+          "aria-label": t("general:sortByLabelDirection", {
+            direction: t("general:ascending"),
+            label: resolvedLabel
+          }),
+          className: [...ascClasses, `${baseClass}__button`].filter(Boolean).join(" "),
+          onClick: () => void handleSortChange(asc),
+          type: "button",
+          children: _jsx(ChevronIcon, {
+            direction: "up"
+          })
+        }), _jsx("button", {
+          "aria-label": t("general:sortByLabelDirection", {
+            direction: t("general:descending"),
+            label: resolvedLabel
+          }),
+          className: [...descClasses, `${baseClass}__button`].filter(Boolean).join(" "),
+          onClick: () => void handleSortChange(desc),
+          type: "button",
+          children: _jsx(ChevronIcon, {})
+        })]
+      })]
+    });
+    $[0] = Label;
+    $[1] = appearance;
+    $[2] = disable;
+    $[3] = handleSortChange;
+    $[4] = i18n;
+    $[5] = label;
+    $[6] = name;
+    $[7] = sort;
+    $[8] = t;
+    $[9] = t1;
+    $[10] = t2;
+  } else {
+    t2 = $[10];
+  }
+  return t2;
+};
+//# sourceMappingURL=index.js.map

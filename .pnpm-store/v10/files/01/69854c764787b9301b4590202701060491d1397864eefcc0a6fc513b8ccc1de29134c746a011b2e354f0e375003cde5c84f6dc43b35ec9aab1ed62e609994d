@@ -1,0 +1,18 @@
+import type { Theme } from '@payloadcms/ui';
+import type { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies.js';
+import type { SanitizedConfig } from 'payload';
+type GetRequestThemeArgs = {
+    config: SanitizedConfig;
+    cookies: Map<string, string> | ReadonlyRequestCookies;
+    headers: Request['headers'];
+};
+export type RequestThemeSource = 'config' | 'cookie' | 'default' | 'header';
+export type RequestThemeResult = {
+    /** The request's resolved theme. */
+    theme: Theme;
+    /** The input used to resolve the theme. */
+    themeSource: RequestThemeSource;
+};
+export declare const getRequestTheme: ({ config, cookies, headers, }: GetRequestThemeArgs) => RequestThemeResult;
+export {};
+//# sourceMappingURL=getRequestTheme.d.ts.map

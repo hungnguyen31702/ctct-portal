@@ -1,0 +1,10 @@
+/**
+ * Isomorphic, dependency-free helpers for generating and validating
+ * 24-character hex strings in MongoDB ObjectId layout.
+ *
+ * Layout: 4-byte timestamp + 5-byte per-process random + 3-byte counter.
+ */
+export declare const generateObjectIdHex: () => string;
+export declare const getObjectIdHex: (value: unknown) => string | undefined;
+export declare const isValidObjectIdHex: (value: unknown) => boolean;
+//# sourceMappingURL=objectIdHex.d.ts.map

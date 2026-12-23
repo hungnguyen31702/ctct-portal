@@ -1,0 +1,5 @@
+import type { PayloadRequest } from '../types/index.js';
+export declare const defaultAdminPanelUserAccess: ({ req: { payload, user }, }: {
+    req: PayloadRequest;
+}) => boolean;
+//# sourceMappingURL=defaultAdminPanelUserAccess.d.ts.map

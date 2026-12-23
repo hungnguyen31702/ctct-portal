@@ -1,0 +1,6 @@
+import type { PayloadRequest } from 'payload';
+export declare function isFirstUserFormStateRequest({ args, req, }: {
+    args: Record<string, unknown>;
+    req: PayloadRequest;
+}): boolean;
+//# sourceMappingURL=isFirstUserFormStateRequest.d.ts.map

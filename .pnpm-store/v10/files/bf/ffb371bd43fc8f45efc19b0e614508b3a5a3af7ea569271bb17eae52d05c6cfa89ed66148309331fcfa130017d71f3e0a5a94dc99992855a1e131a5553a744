@@ -1,0 +1,12 @@
+import type { Field } from '../../fields/config/types.js';
+import type { SanitizedConfig } from '../../index.js';
+import type { JsonObject } from '../../types/index.js';
+type HasNonLocalizedDataChangedArgs = {
+    after: JsonObject;
+    before: JsonObject;
+    configBlockReferences: SanitizedConfig['blocks'];
+    fields: Field[];
+};
+export declare const hasNonLocalizedDataChanged: ({ after, before, configBlockReferences, fields, }: HasNonLocalizedDataChangedArgs) => boolean;
+export {};
+//# sourceMappingURL=hasNonLocalizedDataChanged.d.ts.map

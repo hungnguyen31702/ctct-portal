@@ -1,0 +1,18 @@
+import { canOverrideBreadcrumbAccess } from '../utilities/breadcrumbAccess.js';
+import { populateBreadcrumbs } from '../utilities/populateBreadcrumbs.js';
+export const populateBreadcrumbsBeforeChange = (pluginConfig)=>async ({ collection, data, originalDoc, overrideAccess, req })=>populateBreadcrumbs({
+            breadcrumbsFieldName: pluginConfig.breadcrumbsFieldSlug,
+            collection,
+            data,
+            generateLabel: pluginConfig.generateLabel,
+            generateURL: pluginConfig.generateURL,
+            originalDoc,
+            overrideAccess: canOverrideBreadcrumbAccess({
+                overrideAccess: pluginConfig.overrideAccess || overrideAccess,
+                req
+            }),
+            parentFieldName: pluginConfig.parentFieldSlug,
+            req
+        });
+
+//# sourceMappingURL=populateBreadcrumbsBeforeChange.js.map

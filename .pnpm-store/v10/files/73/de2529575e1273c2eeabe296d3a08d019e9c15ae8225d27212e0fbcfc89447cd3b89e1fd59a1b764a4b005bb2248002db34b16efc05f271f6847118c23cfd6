@@ -1,0 +1,27 @@
+import type { SanitizedConfig } from '../config/types.js';
+import type { DateFieldClient, FlattenedField } from '../fields/config/types.js';
+import type { Operator } from '../types/constants.js';
+export type DateOnlyConstraint = {
+    operator: 'greater_than_equal' | 'less_than';
+    value: Date;
+};
+export type DateOnlyComparison = {
+    constraints: DateOnlyConstraint[];
+    isNegated: boolean;
+};
+export declare const isDateOnlyFilter: ({ field, operator, }: {
+    field: DateFieldClient | FlattenedField;
+    operator: Operator;
+}) => boolean;
+export declare const isDateOnlyFilterValue: (value: unknown) => boolean;
+/**
+ * Converts a date-only filter value into timestamp constraints in the field's configured timezone.
+ * Timestamp values and unsupported operators retain their existing comparison behavior.
+ */
+export declare const getDateOnlyComparison: ({ config, field, operator, value, }: {
+    config: SanitizedConfig;
+    field: FlattenedField;
+    operator: Operator;
+    value: unknown;
+}) => DateOnlyComparison | undefined;
+//# sourceMappingURL=getDateOnlyComparison.d.ts.map

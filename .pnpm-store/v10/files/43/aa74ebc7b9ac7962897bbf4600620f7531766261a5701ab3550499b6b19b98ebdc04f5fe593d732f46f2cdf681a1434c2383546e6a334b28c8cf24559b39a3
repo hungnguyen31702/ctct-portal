@@ -1,0 +1,22 @@
+import type { SanitizedCollectionConfig } from '../collections/config/types.js';
+import type { JsonObject, PayloadRequest } from '../types/index.js';
+type RemoveUnreadableFieldsArgs = {
+    collection: SanitizedCollectionConfig;
+    /**
+     * The source document with all locales. Values the user cannot read are removed from it.
+     */
+    doc: JsonObject;
+    draft: boolean;
+    req: PayloadRequest;
+};
+/**
+ * Removes every value the user cannot read from a document that is about to be duplicated.
+ *
+ * A copy of the source is read the same way as a `locale: 'all'` read, without field hooks, so
+ * nested values such as rich text sub-fields are filtered by the same read access rules.
+ * Only values that read removes are removed from `doc`. Values it adds or transforms are ignored,
+ * except in lists whose rows can't be paired with the readable rows.
+ */
+export declare const removeUnreadableFields: ({ collection, doc, draft, req, }: RemoveUnreadableFieldsArgs) => Promise<JsonObject>;
+export {};
+//# sourceMappingURL=removeUnreadableFields.d.ts.map

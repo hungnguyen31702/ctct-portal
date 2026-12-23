@@ -1,0 +1,8 @@
+import type { PayloadRequest } from '../types/index.js';
+import type { Block, BlocksField } from './config/types.js';
+export declare const getBlockFromField: ({ blockType, field, req, }: {
+    blockType: string;
+    field: BlocksField;
+    req: PayloadRequest;
+}) => Block | undefined;
+//# sourceMappingURL=getBlockFromField.d.ts.map

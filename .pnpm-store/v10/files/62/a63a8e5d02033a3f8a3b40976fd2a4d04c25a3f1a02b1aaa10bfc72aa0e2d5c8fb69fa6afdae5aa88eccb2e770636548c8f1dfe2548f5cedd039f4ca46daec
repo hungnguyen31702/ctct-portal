@@ -1,0 +1,133 @@
+'use client';
+
+import { c as _c } from "react/compiler-runtime";
+import { jsx as _jsx } from "react/jsx-runtime";
+import React, { createContext, use, useCallback, useEffect, useMemo } from 'react';
+import { findLocaleFromCode } from '../../utilities/findLocaleFromCode.js';
+import { useConfig } from '../Config/index.js';
+import { LocaleContext, LocaleSyncContext, useLocale, useLocaleLoading } from '../Locale/index.js';
+import { ServerFunctionsProvider, useServerFunctions } from '../ServerFunctions/index.js';
+// Only the outermost rendered-locale scope owns the shared page loading state.
+const PageLocaleScopeContext = /*#__PURE__*/createContext(false);
+/** Keeps the locale with the server-rendered page data, including cached history entries. */
+export const PageLocaleProvider = t0 => {
+  const $ = _c(27);
+  const {
+    children,
+    locale: renderedLocaleCode
+  } = t0;
+  const {
+    config: t1
+  } = useConfig();
+  const {
+    localization
+  } = t1;
+  const syncLocale = use(LocaleSyncContext);
+  const hasParentScope = use(PageLocaleScopeContext);
+  const contextLocale = useLocale();
+  const {
+    serverFunction
+  } = useServerFunctions();
+  const {
+    setLocaleIsLoading
+  } = useLocaleLoading();
+  let t2;
+  if ($[0] !== localization || $[1] !== renderedLocaleCode) {
+    t2 = localization && renderedLocaleCode ? findLocaleFromCode(localization, renderedLocaleCode) : null;
+    $[0] = localization;
+    $[1] = renderedLocaleCode;
+    $[2] = t2;
+  } else {
+    t2 = $[2];
+  }
+  const renderedLocale = t2;
+  const locale = renderedLocale ?? contextLocale;
+  let t3;
+  if ($[3] !== locale?.code || $[4] !== serverFunction) {
+    t3 = args => serverFunction({
+      ...args,
+      locale: args.locale ?? locale?.code
+    });
+    $[3] = locale?.code;
+    $[4] = serverFunction;
+    $[5] = t3;
+  } else {
+    t3 = $[5];
+  }
+  locale?.code;
+  const scopedServerFunction = t3;
+  let t4;
+  if ($[6] !== hasParentScope || $[7] !== setLocaleIsLoading) {
+    t4 = () => {
+      if (!hasParentScope) {
+        setLocaleIsLoading(false);
+      }
+    };
+    $[6] = hasParentScope;
+    $[7] = setLocaleIsLoading;
+    $[8] = t4;
+  } else {
+    t4 = $[8];
+  }
+  let t5;
+  if ($[9] !== hasParentScope || $[10] !== renderedLocaleCode || $[11] !== setLocaleIsLoading) {
+    t5 = [hasParentScope, renderedLocaleCode, setLocaleIsLoading];
+    $[9] = hasParentScope;
+    $[10] = renderedLocaleCode;
+    $[11] = setLocaleIsLoading;
+    $[12] = t5;
+  } else {
+    t5 = $[12];
+  }
+  useEffect(t4, t5);
+  let t6;
+  if ($[13] !== contextLocale?.code || $[14] !== hasParentScope || $[15] !== renderedLocale || $[16] !== syncLocale) {
+    t6 = () => {
+      if (!hasParentScope && renderedLocale?.code && renderedLocale.code !== contextLocale?.code) {
+        syncLocale(renderedLocale.code);
+      }
+    };
+    $[13] = contextLocale?.code;
+    $[14] = hasParentScope;
+    $[15] = renderedLocale;
+    $[16] = syncLocale;
+    $[17] = t6;
+  } else {
+    t6 = $[17];
+  }
+  const t7 = contextLocale?.code;
+  const t8 = renderedLocale?.code;
+  let t9;
+  if ($[18] !== hasParentScope || $[19] !== syncLocale || $[20] !== t7 || $[21] !== t8) {
+    t9 = [t7, hasParentScope, t8, syncLocale];
+    $[18] = hasParentScope;
+    $[19] = syncLocale;
+    $[20] = t7;
+    $[21] = t8;
+    $[22] = t9;
+  } else {
+    t9 = $[22];
+  }
+  useEffect(t6, t9);
+  let t10;
+  if ($[23] !== children || $[24] !== locale || $[25] !== scopedServerFunction) {
+    t10 = _jsx(PageLocaleScopeContext, {
+      value: true,
+      children: _jsx(LocaleContext, {
+        value: locale,
+        children: _jsx(ServerFunctionsProvider, {
+          serverFunction: scopedServerFunction,
+          children
+        })
+      })
+    });
+    $[23] = children;
+    $[24] = locale;
+    $[25] = scopedServerFunction;
+    $[26] = t10;
+  } else {
+    t10 = $[26];
+  }
+  return t10;
+};
+//# sourceMappingURL=index.js.map

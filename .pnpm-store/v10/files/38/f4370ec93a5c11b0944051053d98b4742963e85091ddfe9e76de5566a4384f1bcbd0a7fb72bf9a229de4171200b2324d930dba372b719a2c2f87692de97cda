@@ -1,0 +1,1 @@
+{"version":3,"file":"breadcrumbAccess.d.ts","sourceRoot":"","sources":["../../src/utilities/breadcrumbAccess.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,SAAS,CAAA;AAI7C,KAAK,UAAU,GAAG;IAChB,cAAc,CAAC,EAAE,OAAO,CAAA;IACxB,GAAG,EAAE,cAAc,CAAA;CACpB,CAAA;AAED,eAAO,MAAM,2BAA2B,4BAAqC,UAAU,KAAG,OAC7B,CAAA;AAI7D,eAAO,MAAM,qBAAqB,4BAA6B,UAAU,KAAG,cAQ3E,CAAA"}

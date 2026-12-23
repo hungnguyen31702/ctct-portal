@@ -1,0 +1,15 @@
+import type { TypeWithID } from '../../../collections/config/types.js';
+import type { SanitizedConfig } from '../../../config/types.js';
+type Doc = Record<string, unknown> & TypeWithID;
+type AuthenticationResult = {
+    doc: Doc;
+    shouldUpdatePasswordHash: boolean;
+};
+type Args = {
+    doc: Doc;
+    password: string;
+    passwordHashIterations: SanitizedConfig['auth']['passwordHashIterations'];
+};
+export declare const authenticateLocalStrategy: ({ doc, password, passwordHashIterations, }: Args) => Promise<AuthenticationResult | null>;
+export {};
+//# sourceMappingURL=authenticate.d.ts.map

@@ -1,0 +1,21 @@
+import type { ClientComponentProps } from 'payload';
+import React from 'react';
+import { TabsProvider } from './provider.js';
+import './index.scss';
+export { TabsProvider };
+/**
+ * Reads or sets the tab a `tabs` field shows, by tab name or index. Works before the field mounts.
+ * Saves the tab to the document's preferences unless `saveToPreferences` is `false`.
+ */
+export declare const useTabsField: ({ path }: {
+    path: string;
+}) => {
+    activeTab: string | number;
+    setActiveTab: (tab: number | string, { saveToPreferences }?: {
+        saveToPreferences?: boolean;
+    }) => void;
+};
+export declare const TabsField: React.FC<import("payload").FieldPaths & {
+    readonly field: Omit<import("payload").TabsFieldClient, "type"> & Partial<Pick<import("payload").TabsFieldClient, "type">>;
+} & Omit<ClientComponentProps, "customComponents" | "field">>;
+//# sourceMappingURL=index.d.ts.map

@@ -1,0 +1,12 @@
+import type { DateFieldClient, Operator } from 'payload';
+export declare const getDateFilterValue: ({ date, field, operator, }: {
+    date: Date | null;
+    field: DateFieldClient;
+    operator: Operator;
+}) => Date | null | string;
+export declare const getDateFilterPickerValue: ({ field, operator, value, }: {
+    field: DateFieldClient;
+    operator: Operator;
+    value: Date | string;
+}) => Date | string;
+//# sourceMappingURL=getDateFilterValue.d.ts.map

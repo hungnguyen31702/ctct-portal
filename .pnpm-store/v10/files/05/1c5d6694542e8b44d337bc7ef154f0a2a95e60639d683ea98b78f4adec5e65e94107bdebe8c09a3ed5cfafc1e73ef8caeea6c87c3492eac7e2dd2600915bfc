@@ -1,0 +1,9 @@
+import { APIError } from './APIError.js';
+export class DuplicateGlobal extends APIError {
+    constructor(config){
+        super(`Global label "${typeof config.label === 'string' ? config.label : config.slug}" is already in use`);
+        this.name = 'DuplicateGlobal';
+    }
+}
+
+//# sourceMappingURL=DuplicateGlobal.js.map

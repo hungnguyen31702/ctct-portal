@@ -1,0 +1,4 @@
+import type { FindArgs, PaginatedDocs, TypeWithID } from 'payload';
+import type { BasePostgresAdapter } from './types.js';
+export declare function findDocumentLocks<T = TypeWithID>(this: BasePostgresAdapter, args: FindArgs): Promise<PaginatedDocs<T>>;
+//# sourceMappingURL=findDocumentLocks.d.ts.map

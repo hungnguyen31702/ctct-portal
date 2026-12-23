@@ -1,0 +1,15 @@
+export const tableCellValidation = ({
+  node
+}) => {
+  if (!Number.isInteger(node.headerState)) {
+    return 'Table cell headerState must be an integer.';
+  }
+  for (const spanKey of ['colSpan', 'rowSpan']) {
+    const span = node[spanKey];
+    if (span !== undefined && span !== null && !Number.isInteger(span)) {
+      return `Table cell ${spanKey} must be an integer.`;
+    }
+  }
+  return true;
+};
+//# sourceMappingURL=validate.js.map

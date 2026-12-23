@@ -1,0 +1,223 @@
+.paper283 > header,
+.spread283 aside > header,
+.spread283 aside > header a,
+.choose283,
+.meta283,
+.meta283 time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paper283 > header,
+.spread283 aside > header {
+  justify-content: space-between;
+}
+.paper283 > header {
+  padding-bottom: 15px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #c3d4e4;
+  position: relative;
+}
+.paper283 > header:after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  width: 68px;
+  background: #de222d;
+}
+.ct-main .paper283 h1 {
+  font:
+    bold 33px/1.2 Arial,
+    sans-serif;
+  color: #092f59;
+  margin: 0;
+}
+.choose283 {
+  position: relative;
+  color: #164b7a;
+  background: white;
+  border: 1px solid #c5d6e6;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font: bold 14px Arial;
+}
+.choose283:focus-within,
+.choose283:hover {
+  outline: 2px solid #84bcea;
+}
+.choose283 select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.spread283 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(325px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.spread283 section,
+.spread283 aside {
+  min-width: 0;
+}
+.spread283 aside {
+  background: white;
+  border: 1px solid #dbe5ee;
+  border-radius: 9px;
+  padding: 20px 22px 4px;
+}
+.spread283 aside > header {
+  padding-bottom: 14px;
+  border-bottom: 2px solid #104b87;
+}
+.ct-main .spread283 aside h2 {
+  margin: 0;
+  color: #0a3766;
+  font: bold 20px Arial;
+}
+.spread283 aside > header a {
+  font: 600 14px Arial;
+  color: #0962a3;
+}
+.spread283 .story283 {
+  display: grid;
+  gap: 16px;
+  text-decoration: none;
+  color: #112b45;
+}
+.spread283 .brief {
+  padding: 18px 0;
+  grid-template-columns: 31% 1fr;
+  align-items: start;
+  gap: 14px;
+}
+.story283 + .story283 {
+  border-top: 1px solid #dae4ec;
+}
+.picture283 {
+  position: relative;
+  aspect-ratio: 1.5;
+  background: #e1eefa url(/ctct.svg) center/auto 52% no-repeat;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.picture283 img {
+  object-fit: cover;
+  object-position: var(--ct-focus, 50% 35%);
+  transition: transform 0.35s;
+}
+.story283:hover img {
+  transform: scale(1.035);
+}
+.ct-main .story283 h3 {
+  font: bold 17px/1.36 Arial;
+  color: inherit;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.ct-main .story283:hover h3 {
+  color: #075fa4;
+}
+.meta283 {
+  font: 14px Arial;
+  color: #58728b;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.meta283 strong {
+  color: #095f9d;
+  font-size: 13px;
+}
+.spread283 .major .picture283 {
+  aspect-ratio: 1.98;
+  border-radius: 8px;
+}
+.ct-main .major h3 {
+  font:
+    bold clamp(26px, 2.15vw, 34px)/1.24 Georgia,
+    'Times New Roman',
+    serif;
+}
+.spread283 .minor {
+  grid-template-columns: 31% 1fr;
+  gap: 23px;
+  padding-top: 23px;
+  margin-top: 23px;
+}
+.ct-main .minor h3 {
+  font-size: 21px;
+}
+.ct-main .story283 p {
+  margin: 10px 0 0;
+  color: #485d70;
+  font: 17px/1.55 Arial;
+}
+.spread283.wide283 {
+  display: block;
+  max-width: 960px;
+  margin: auto;
+}
+@media (max-width: 950px) {
+  .spread283 {
+    grid-template-columns: 1fr;
+  }
+  .spread283 .brief {
+    grid-template-columns: 130px 1fr;
+  }
+}
+@media (max-width: 550px) {
+  .paper283 > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .spread283 .minor {
+    grid-template-columns: 1fr;
+  }
+}
+.spread283 .major.upright283 {
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+}
+.spread283 .upright283 .picture283 {
+  aspect-ratio: 4/5;
+  background: #e4edf6;
+}
+.spread283 .upright283 .picture283 img {
+  object-fit: contain;
+}
+.spread283 .upright283:hover img {
+  transform: none;
+}
+.spread283 .brief.upright283 .picture283 {
+  aspect-ratio: 1/1;
+}
+.spread283 .major.upright283 h3 {
+  font-size: clamp(24px, 2vw, 31px);
+}
+@media (max-width: 650px) {
+  .spread283 .major.upright283 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listen283,
+.listen283 a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.listen283 a {
+  gap: 7px;
+  font: 600 14px Arial;
+  color: #07528f;
+}
+.listen283 a:hover {
+  text-decoration: underline;
+}

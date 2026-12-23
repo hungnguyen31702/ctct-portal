@@ -1,0 +1,57 @@
+import { status as httpStatus } from 'http-status';
+import { APIError } from '../errors/index.js';
+export const buildAllLocalesPublicationHookDoc = ({ doc, docWithLocales, status })=>{
+    if (status && typeof docWithLocales._status === 'object' && docWithLocales._status !== null) {
+        return {
+            ...doc,
+            _status: {
+                ...docWithLocales._status
+            }
+        };
+    }
+    return doc;
+};
+export const getAllLocalesPublicationStatus = ({ hasLocalizedStatus, publishAllLocales, unpublishAllLocales })=>{
+    if (!hasLocalizedStatus) {
+        return undefined;
+    }
+    if (unpublishAllLocales) {
+        return 'draft';
+    }
+    if (publishAllLocales) {
+        return 'published';
+    }
+    return undefined;
+};
+export const canApplyAllLocalesStatusChange = ({ canUpdateStatus, requestedStatus, statusAfterDocumentHooks, statusAfterFieldHooks })=>{
+    return Boolean(requestedStatus && canUpdateStatus && statusAfterDocumentHooks === requestedStatus && statusAfterFieldHooks === requestedStatus);
+};
+export const normalizeAllLocalesPublicationStatus = ({ data, status })=>{
+    if (!status) {
+        return undefined;
+    }
+    const intent = {
+        hadStatus: Object.prototype.hasOwnProperty.call(data, '_status'),
+        previousStatus: data._status,
+        status
+    };
+    data._status = status;
+    return intent;
+};
+export const reconcileAllLocalesPublicationStatus = ({ data, intent, status })=>{
+    if (intent && intent.status !== status && data._status === intent.status) {
+        if (intent.hadStatus) {
+            data._status = intent.previousStatus;
+        } else {
+            delete data._status;
+        }
+    }
+    return status && data._status === status ? status : undefined;
+};
+export const validateAllLocalesPublicationFlags = ({ publishAllLocales, unpublishAllLocales })=>{
+    if (publishAllLocales && unpublishAllLocales) {
+        throw new APIError('publishAllLocales and unpublishAllLocales cannot both be true.', httpStatus.BAD_REQUEST);
+    }
+};
+
+//# sourceMappingURL=allLocalesPublicationStatus.js.map

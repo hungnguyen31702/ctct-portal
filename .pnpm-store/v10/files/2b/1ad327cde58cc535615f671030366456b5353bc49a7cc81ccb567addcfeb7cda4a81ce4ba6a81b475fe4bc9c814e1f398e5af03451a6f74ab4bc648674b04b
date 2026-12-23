@@ -1,0 +1,45 @@
+import type { LexicalEditor } from 'lexical';
+import type { SlashMenuGroup, SlashMenuItem } from './LexicalTypeaheadMenuPlugin/types.js';
+type DynamicGroupFn = (args: {
+    editor: LexicalEditor;
+    queryString: string;
+}) => SlashMenuGroup[];
+/**
+ * Filters configured slash-menu groups by `filterItem`, merges `dynamicGroups`
+ * results, then drops groups that ended up without items.
+ * Keeps configured group order and labels through the merge so a dynamic group
+ * with a matching key can refill a group whose static items were all filtered out.
+ * When `queryString` is `null` (menu closed), dynamic groups are not resolved.
+ * An empty string (bare `/`) skips item filtering.
+ */
+export declare function resolveSlashMenuGroups({ dynamicGroupFns, editor, filterItem, groups, queryString, }: {
+    dynamicGroupFns: DynamicGroupFn[];
+    editor: LexicalEditor;
+    filterItem?: (item: SlashMenuItem) => boolean;
+    groups: SlashMenuGroup[];
+    queryString: null | string;
+}): SlashMenuGroup[];
+/**
+ * Invokes slash-menu `dynamicGroups` callbacks when the menu is open and merges
+ * their results into `groups`. When `queryString` is `null` (menu closed),
+ * returns `groups` unchanged without calling any callbacks. An empty string
+ * (bare `/`) still invokes each callback with `queryString: ''`. A callback that
+ * throws is logged and skipped so the other groups still render.
+ */
+export declare function applyDynamicGroups({ dynamicGroupFns, editor, groups, queryString, }: {
+    dynamicGroupFns: DynamicGroupFn[];
+    editor: LexicalEditor;
+    groups: SlashMenuGroup[];
+    queryString: null | string;
+}): SlashMenuGroup[];
+/**
+ * Merges slash-menu dynamic groups into the current groups list.
+ * Does not mutate the input arrays or group/item objects.
+ * Existing groups keep their position; new groups are appended.
+ */
+export declare function mergeDynamicGroups({ dynamicGroups, groups, }: {
+    dynamicGroups: SlashMenuGroup[];
+    groups: SlashMenuGroup[];
+}): SlashMenuGroup[];
+export {};
+//# sourceMappingURL=mergeDynamicGroups.d.ts.map

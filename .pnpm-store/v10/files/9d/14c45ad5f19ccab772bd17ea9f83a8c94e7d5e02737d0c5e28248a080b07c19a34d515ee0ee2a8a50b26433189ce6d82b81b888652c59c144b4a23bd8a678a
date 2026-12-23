@@ -1,0 +1,1 @@
+{"version":3,"file":"isFirstUserFormStateRequest.d.ts","sourceRoot":"","sources":["../../src/serverFunctions/isFirstUserFormStateRequest.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,SAAS,CAAA;AAE7C,wBAAgB,2BAA2B,CAAC,EAC1C,IAAI,EACJ,GAAG,GACJ,EAAE;IACD,IAAI,EAAE,MAAM,CAAC,MAAM,EAAE,OAAO,CAAC,CAAA;IAC7B,GAAG,EAAE,cAAc,CAAA;CACpB,GAAG,OAAO,CAoBV"}

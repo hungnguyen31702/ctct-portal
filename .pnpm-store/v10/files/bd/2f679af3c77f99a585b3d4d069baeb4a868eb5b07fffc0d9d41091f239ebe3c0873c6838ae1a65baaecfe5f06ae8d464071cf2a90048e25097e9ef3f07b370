@@ -1,0 +1,9 @@
+import type { Config } from 'payload';
+import type { FormBuilderPluginConfig } from './types.js';
+export { fields } from './collections/Forms/fields.js';
+export { translations as formBuilderTranslations } from './translations/index.js';
+export { getPaymentTotal } from './utilities/getPaymentTotal.js';
+export declare const formBuilderPlugin: (incomingFormConfig: FormBuilderPluginConfig) => ((config: Config) => Config) & {
+    slug: string;
+};
+//# sourceMappingURL=index.d.ts.map

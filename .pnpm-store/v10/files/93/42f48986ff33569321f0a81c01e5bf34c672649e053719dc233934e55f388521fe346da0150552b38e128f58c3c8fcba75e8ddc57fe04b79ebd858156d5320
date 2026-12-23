@@ -1,0 +1,18 @@
+import nodeModule from 'node:module';
+export const createRequireDrizzleKit = ({ from })=>()=>{
+        // Use the default import to preserve Node's loader instead of Webpack's createRequire transform.
+        const require = nodeModule.createRequire(from);
+        // Postgres snapshot generation and upgrading must remain synchronous in 3.x.
+        const { generateDrizzleJson, generateMigration, pushSchema, upPgSnapshot } = require('drizzle-kit/api');
+        return {
+            generateDrizzleJson,
+            generateMigration,
+            pushSchema,
+            upSnapshot: upPgSnapshot
+        };
+    };
+export const requireDrizzleKit = createRequireDrizzleKit({
+    from: import.meta.url
+});
+
+//# sourceMappingURL=requireDrizzleKit.js.map

@@ -1,0 +1,5 @@
+import type { Block } from 'payload';
+export declare const fields: {
+    [key: string]: ((arg?: any) => Block) | Block;
+};
+//# sourceMappingURL=fields.d.ts.map

@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../src/translations/types.ts"],"sourcesContent":["import type { Language } from '@payloadcms/translations'\n\nimport type { enTranslations } from './languages/en.js'\n\nexport type PluginDefaultTranslationsObject = typeof enTranslations\n\nexport type PluginLanguage = Language<PluginDefaultTranslationsObject>\n"],"names":[],"mappings":"AAMA,WAAsE"}

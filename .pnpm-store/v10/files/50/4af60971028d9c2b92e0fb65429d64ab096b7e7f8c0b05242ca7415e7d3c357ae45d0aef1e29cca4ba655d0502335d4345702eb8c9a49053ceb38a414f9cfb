@@ -1,0 +1,419 @@
+import { ensureUsernameOrEmail } from '../../../auth/ensureUsernameOrEmail.js';
+import { removeExpiredSessions } from '../../../auth/sessions.js';
+import { generatePasswordSaltHash } from '../../../auth/strategies/local/generatePasswordSaltHash.js';
+import { afterChange } from '../../../fields/hooks/afterChange/index.js';
+import { afterRead } from '../../../fields/hooks/afterRead/index.js';
+import { beforeChange } from '../../../fields/hooks/beforeChange/index.js';
+import { beforeValidate } from '../../../fields/hooks/beforeValidate/index.js';
+import { deepCopyObjectSimple, getLatestCollectionVersion, saveVersion } from '../../../index.js';
+import { deleteAssociatedFiles } from '../../../uploads/deleteAssociatedFiles.js';
+import { uploadFiles } from '../../../uploads/uploadFiles.js';
+import { checkDocumentLockStatus } from '../../../utilities/checkDocumentLockStatus.js';
+import { getTopLevelFieldNames } from '../../../utilities/getTopLevelFieldNames.js';
+import { hasDraftsEnabled, hasDraftValidationEnabled, hasLocalizeStatusEnabled } from '../../../utilities/getVersionsConfig.js';
+import { mergeLocalizedData } from '../../../utilities/mergeLocalizedData.js';
+import { buildAllLocalesPublicationHookDoc, canApplyAllLocalesStatusChange, getAllLocalesPublicationStatus, validateAllLocalesPublicationFlags } from '../../../versions/allLocalesPublicationStatus.js';
+import { resolveLocalizedStatus } from '../../../versions/resolveLocalizedStatus.js';
+/**
+ * This function is used to update a document in the DB and return the result.
+ *
+ * It runs the following hooks in order:
+ * - beforeValidate - Fields
+ * - beforeValidate - Collection
+ * - beforeChange - Collection
+ * - beforeChange - Fields
+ * - afterRead - Fields
+ * - afterRead - Collection
+ * - afterChange - Fields
+ * - afterChange - Collection
+ */ export const updateDocument = async ({ id, autosave, collectionConfig, config, data, depth, docWithLocales, draftArg, fallbackLocale, filesToUpload, jobClaim, locale, overrideAccess, overrideLock, payload, populate, publishAllLocales: publishAllLocalesArg, publishSpecificLocale, req, select, showHiddenFields, unpublishAllLocales: unpublishAllLocalesArg })=>{
+    validateAllLocalesPublicationFlags({
+        publishAllLocales: publishAllLocalesArg,
+        unpublishAllLocales: unpublishAllLocalesArg
+    });
+    const publishAllLocales = !draftArg && (publishAllLocalesArg ?? !hasLocalizeStatusEnabled(collectionConfig));
+    const unpublishAllLocales = typeof unpublishAllLocalesArg === 'string' ? unpublishAllLocalesArg === 'true' : !!unpublishAllLocalesArg;
+    const allLocalesPublicationStatus = getAllLocalesPublicationStatus({
+        hasLocalizedStatus: Boolean(config.localization && hasLocalizeStatusEnabled(collectionConfig)),
+        publishAllLocales,
+        unpublishAllLocales
+    });
+    const isSavingDraft = Boolean(draftArg && hasDraftsEnabled(collectionConfig)) && data._status !== 'published' && !publishAllLocales;
+    if (allLocalesPublicationStatus || isSavingDraft) {
+        data._status = allLocalesPublicationStatus ?? 'draft';
+    }
+    // /////////////////////////////////////
+    // Handle potentially locked documents
+    // /////////////////////////////////////
+    await checkDocumentLockStatus({
+        id,
+        collectionSlug: collectionConfig.slug,
+        lockErrorMessage: `Document with ID ${id} is currently locked by another user and cannot be updated.`,
+        overrideLock,
+        req
+    });
+    const originalDoc = await afterRead({
+        collection: collectionConfig,
+        context: req.context,
+        depth: 0,
+        doc: deepCopyObjectSimple(docWithLocales),
+        draft: draftArg,
+        fallbackLocale: id ? null : fallbackLocale,
+        global: null,
+        locale,
+        overrideAccess: true,
+        req,
+        showHiddenFields: true
+    });
+    const isRestoringDraftFromTrash = Boolean(originalDoc?.deletedAt) && data?._status !== 'published';
+    const shouldLimitValidationToSubmittedFields = collectionConfig.trash && (Boolean(data?.deletedAt) || isRestoringDraftFromTrash) || unpublishAllLocales;
+    const submittedTopLevelFieldNames = shouldLimitValidationToSubmittedFields ? getTopLevelFieldNames(data) : undefined;
+    if (collectionConfig.auth) {
+        ensureUsernameOrEmail({
+            authOptions: collectionConfig.auth,
+            collectionSlug: collectionConfig.slug,
+            data,
+            operation: 'update',
+            originalDoc,
+            req
+        });
+    }
+    // /////////////////////////////////////
+    // Delete any associated files
+    // /////////////////////////////////////
+    // When saving a draft on a document whose latest version is published, the file
+    // referenced by docWithLocales is still actively used by the published main document.
+    // Deleting it here would break the published document's file even though no publish
+    // is happening. Only skip deletion in this case; when the latest version is already a
+    // draft, it is safe to delete the old draft file as it is being replaced.
+    const isDraftOverPublished = isSavingDraft && docWithLocales._status === 'published';
+    if (!isDraftOverPublished) {
+        await deleteAssociatedFiles({
+            collectionConfig,
+            config,
+            doc: docWithLocales,
+            files: filesToUpload,
+            overrideDelete: false,
+            req
+        });
+    }
+    // /////////////////////////////////////
+    // beforeValidate - Fields
+    // /////////////////////////////////////
+    let statusFieldAccess = false;
+    const publicationFieldPolicyDoc = buildAllLocalesPublicationHookDoc({
+        doc: originalDoc,
+        docWithLocales,
+        status: allLocalesPublicationStatus
+    });
+    data = await beforeValidate({
+        id,
+        collection: collectionConfig,
+        context: req.context,
+        data,
+        doc: originalDoc,
+        docForHooks: publicationFieldPolicyDoc,
+        global: null,
+        onFieldAccess: ({ accessResult, path })=>{
+            if (path === '_status') {
+                statusFieldAccess = accessResult;
+            }
+        },
+        operation: 'update',
+        overrideAccess,
+        req
+    });
+    const password = data?.password;
+    const shouldSavePassword = Boolean(password && collectionConfig.auth && (!collectionConfig.auth.disableLocalStrategy || typeof collectionConfig.auth.disableLocalStrategy === 'object' && collectionConfig.auth.disableLocalStrategy.enableFields) && !isSavingDraft);
+    const publicationStatusIsAuthorized = statusFieldAccess && data._status === allLocalesPublicationStatus;
+    const publicationHookDoc = buildAllLocalesPublicationHookDoc({
+        doc: originalDoc,
+        docWithLocales,
+        status: publicationStatusIsAuthorized ? allLocalesPublicationStatus : undefined
+    });
+    // /////////////////////////////////////
+    // beforeValidate - Collection
+    // /////////////////////////////////////
+    if (collectionConfig.hooks?.beforeValidate?.length) {
+        for (const hook of collectionConfig.hooks.beforeValidate){
+            data = await hook({
+                collection: collectionConfig,
+                context: req.context,
+                data,
+                operation: 'update',
+                originalDoc: publicationHookDoc,
+                req
+            }) || data;
+        }
+    }
+    // /////////////////////////////////////
+    // Write files to local storage
+    // /////////////////////////////////////
+    if (!collectionConfig.upload.disableLocalStorage) {
+        await uploadFiles(payload, filesToUpload, req);
+    }
+    // /////////////////////////////////////
+    // beforeChange - Collection
+    // /////////////////////////////////////
+    if (collectionConfig.hooks?.beforeChange?.length) {
+        for (const hook of collectionConfig.hooks.beforeChange){
+            data = await hook({
+                collection: collectionConfig,
+                context: req.context,
+                data,
+                operation: 'update',
+                originalDoc: publicationHookDoc,
+                overrideAccess,
+                req
+            }) || data;
+        }
+    }
+    const publicationData = {
+        ...data
+    };
+    // /////////////////////////////////////
+    // beforeChange - Fields
+    // /////////////////////////////////////
+    const beforeChangeArgs = {
+        id,
+        collection: collectionConfig,
+        context: req.context,
+        data: {
+            ...data,
+            id
+        },
+        doc: publicationHookDoc,
+        docWithLocales,
+        fieldsToValidate: submittedTopLevelFieldNames,
+        global: null,
+        operation: 'update',
+        overrideAccess,
+        req,
+        // only skip validation for drafts when draft validation is false
+        skipValidation: isSavingDraft && !hasDraftValidationEnabled(collectionConfig)
+    };
+    // /////////////////////////////////////
+    // Handle Localized Data Merging
+    // /////////////////////////////////////
+    let statusFieldValue;
+    let result = await beforeChange({
+        ...beforeChangeArgs,
+        onDataProcessed: (processedData)=>{
+            statusFieldValue = processedData._status;
+        }
+    });
+    const shouldApplyAllLocalesStatusChange = canApplyAllLocalesStatusChange({
+        canUpdateStatus: statusFieldAccess,
+        requestedStatus: allLocalesPublicationStatus,
+        statusAfterDocumentHooks: publicationData._status,
+        statusAfterFieldHooks: statusFieldValue
+    });
+    const shouldUnpublishAllLocales = unpublishAllLocales && (!hasLocalizeStatusEnabled(collectionConfig) || shouldApplyAllLocalesStatusChange);
+    if (allLocalesPublicationStatus && !shouldApplyAllLocalesStatusChange && typeof statusFieldValue === 'undefined' && typeof docWithLocales._status === 'object' && docWithLocales._status !== null) {
+        // Keep the current locale statuses when the all-locale change cannot be applied.
+        result._status = {
+            ...docWithLocales._status
+        };
+    }
+    let snapshotToSave;
+    const localization = config.localization && hasLocalizeStatusEnabled(collectionConfig) ? config.localization : undefined;
+    if (localization) {
+        result._status = await resolveLocalizedStatus({
+            configBlockReferences: config.blocks,
+            existingDoc: docWithLocales,
+            fields: collectionConfig.fields,
+            isSavingDraft,
+            locale,
+            localization,
+            req,
+            result,
+            shouldApplyAllLocalesStatusChange,
+            statusFieldAccess,
+            unpublishAllLocales
+        });
+    }
+    if (config.localization && collectionConfig.versions) {
+        let snapshotData;
+        let currentDoc;
+        if (hasLocalizeStatusEnabled(collectionConfig)) {
+            if (!shouldApplyAllLocalesStatusChange && !isSavingDraft && locale !== 'all') {
+                // Fetch every locale so publishing one does not overwrite the others.
+                currentDoc = await payload.db.findOne({
+                    collection: collectionConfig.slug,
+                    locale: 'all',
+                    req,
+                    where: {
+                        id: {
+                            equals: id
+                        }
+                    }
+                });
+                snapshotData = result;
+            }
+        } else if (publishSpecificLocale) {
+            // previous way of publishing a single locale
+            currentDoc = await getLatestCollectionVersion({
+                id,
+                config: collectionConfig,
+                payload,
+                published: true,
+                query: {
+                    collection: collectionConfig.slug,
+                    locale: 'all',
+                    req,
+                    where: {
+                        id: {
+                            equals: id
+                        }
+                    }
+                },
+                req
+            });
+            snapshotData = {
+                ...result,
+                _status: 'draft'
+            };
+        }
+        if (snapshotData) {
+            snapshotToSave = deepCopyObjectSimple(snapshotData || {});
+            result = mergeLocalizedData({
+                configBlockReferences: config.blocks,
+                dataWithLocales: result || {},
+                docWithLocales: currentDoc || {},
+                fields: collectionConfig.fields,
+                localesToUpdate: [
+                    locale
+                ]
+            });
+        }
+    }
+    const dataToUpdate = {
+        ...result
+    };
+    const claimProcessing = result.processing;
+    // Keep the reservation until the runner has finished every hook. A hook may
+    // veto execution, but persisting false here would let another runner acquire
+    // the job before this operation finishes its failure cleanup.
+    if (jobClaim) {
+        dataToUpdate.processing = true;
+    }
+    // /////////////////////////////////////
+    // Handle potential password update
+    // /////////////////////////////////////
+    if (shouldSavePassword && typeof password === 'string') {
+        const { hash, salt } = await generatePasswordSaltHash({
+            collection: collectionConfig,
+            password,
+            req
+        });
+        dataToUpdate.salt = salt;
+        dataToUpdate.hash = hash;
+        delete dataToUpdate.password;
+        delete data.password;
+        if (collectionConfig.auth?.useSessions) {
+            const currentSid = req.user?.collection === collectionConfig.slug && String(req.user.id) === String(id) ? req.user._sid : undefined;
+            const existingSessions = removeExpiredSessions(docWithLocales.sessions ?? []);
+            dataToUpdate.sessions = currentSid ? existingSessions.filter((session)=>session.id === currentSid) : [];
+        }
+    }
+    // /////////////////////////////////////
+    // Update
+    // /////////////////////////////////////
+    if (!isSavingDraft) {
+        // Ensure updatedAt date is always updated
+        dataToUpdate.updatedAt = new Date().toISOString();
+        result = await req.payload.db.updateOne({
+            id,
+            collection: collectionConfig.slug,
+            data: dataToUpdate,
+            locale,
+            req
+        });
+    }
+    if (jobClaim) {
+        result.processing = claimProcessing;
+    }
+    // /////////////////////////////////////
+    // Create version
+    // /////////////////////////////////////
+    if (collectionConfig.versions) {
+        result = await saveVersion({
+            id,
+            autosave,
+            collection: collectionConfig,
+            docWithLocales: result,
+            draft: isSavingDraft,
+            operation: 'update',
+            payload,
+            publishSpecificLocale,
+            req,
+            snapshot: snapshotToSave,
+            unpublish: shouldUnpublishAllLocales
+        });
+    }
+    // /////////////////////////////////////
+    // afterRead - Fields
+    // /////////////////////////////////////
+    result = await afterRead({
+        collection: collectionConfig,
+        context: req.context,
+        depth,
+        doc: result,
+        draft: draftArg,
+        fallbackLocale,
+        global: null,
+        locale,
+        overrideAccess,
+        populate,
+        req,
+        select,
+        showHiddenFields
+    });
+    // /////////////////////////////////////
+    // afterRead - Collection
+    // /////////////////////////////////////
+    if (collectionConfig.hooks?.afterRead?.length) {
+        for (const hook of collectionConfig.hooks.afterRead){
+            result = await hook({
+                collection: collectionConfig,
+                context: req.context,
+                doc: result,
+                overrideAccess,
+                req
+            }) || result;
+        }
+    }
+    // /////////////////////////////////////
+    // afterChange - Fields
+    // /////////////////////////////////////
+    result = await afterChange({
+        collection: collectionConfig,
+        context: req.context,
+        data,
+        doc: result,
+        global: null,
+        operation: 'update',
+        previousDoc: originalDoc,
+        req
+    });
+    // /////////////////////////////////////
+    // afterChange - Collection
+    // /////////////////////////////////////
+    if (collectionConfig.hooks?.afterChange?.length) {
+        for (const hook of collectionConfig.hooks.afterChange){
+            result = await hook({
+                collection: collectionConfig,
+                context: req.context,
+                data,
+                doc: result,
+                operation: 'update',
+                overrideAccess,
+                previousDoc: originalDoc,
+                req
+            }) || result;
+        }
+    }
+    return result;
+};
+
+//# sourceMappingURL=update.js.map
