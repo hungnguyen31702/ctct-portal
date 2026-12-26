@@ -38,14 +38,18 @@ export function HeaderClient({ day }: { day: string }) {
             <button>Tìm kiếm</button>
           </form>
         )}
-        <time>
+        <div style={{ display: 'grid', gap: 4, fontWeight: 700, color: '#781b2b', fontSize: 15 }}>
+          <a href="/thao-truong-so">Thao trường số</a>
+          <a href="/dan-van">Dấu chân Bộ đội Cụ Hồ</a>
+        </div>
+        <time style={{ display: 'none' }}>
           <CalendarDays size={17} />
           {day}
         </time>
       </div>
       <nav aria-label="Điều hướng chính">
         <div className="wrap7">
-          {[...links, ['/da-phuong-tien', 'Ảnh & video']].map(([url, t], i) => (
+          {[...links, ['/da-phuong-tien', 'Hành trình 283']].map(([url, t], i) => (
             <Link
               key={url}
               href={url}

@@ -12,6 +12,7 @@ export type Entry = {
   source: string
   info: string
   date: string
+  eventDate?: boolean
   stamp: string
   cover?: Asset
   items: Asset[]
@@ -69,16 +70,18 @@ export async function catalog() {
     const videos = media.filter((m) => m.mimeType?.startsWith('video/')).map(asset)
     const sound = media.filter(isAudio).map(asset)
     const when = info.match(/^Ngày sự kiện\s*:\s*(\d{2})\/(\d{2})\/(\d{4})\s*[-–—.]?\s*/i)
-    let date = day(stamp)
+    let date = day(stamp),
+      eventDate = false
     if (when) {
       const iso = when[3] + '-' + when[2] + '-' + when[1]
       if (Number.isFinite(Date.parse(iso)) && new Date(iso).toISOString().slice(0, 10) === iso) {
         date = iso
+        eventDate = true
         info = info.slice(when[0].length)
       }
     }
-    const base = { title, source, stamp, info, date, tags, cover: photos[0] }
-    if (photos.length >= 2 || (album && photos.length))
+    const base = { eventDate, title, source, stamp, info, date, tags, cover: photos[0] }
+    if (photos.length >= 2 || ((album || eventDate) && photos.length))
       result.push({ ...base, id: 'anh-' + id, kind: 'anh', items: photos })
     if (videos.length) result.push({ ...base, id: 'video-' + id, kind: 'video', items: videos })
     if (air && sound.length)
