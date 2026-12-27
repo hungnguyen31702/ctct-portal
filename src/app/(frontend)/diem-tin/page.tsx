@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import { feed, pretty, day8 } from '@/seven/feed8'
 import Print from '@/seven/Print8'
 import '@/seven/news8.css'
@@ -61,7 +62,7 @@ export default async function Week({ searchParams }: { searchParams: Promise<{ n
           <div>
             <small>{x.tags.join(' · ')}</small>
             <h3>
-              <a href={x.href}>{x.title}</a>
+              <a href={x.href}><Label text={x.title}/></a>
             </h3>
             {x.summary !== x.title && <p>{x.summary}</p>}
             <div className="links8">

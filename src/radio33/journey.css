@@ -1,0 +1,182 @@
+.arc28 .eras33 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0 30px;
+}
+.eras33 a {
+  font-size: 14px;
+  padding: 8px 13px;
+  border-radius: 7px;
+  background: #f3ecdd;
+  border: 1px solid #dfd3bc;
+}
+.eras33 a[aria-current] {
+  background: #781718;
+  color: white;
+}
+.eras33 a span {
+  opacity: 0.75;
+  margin-left: 6px;
+}
+.eras33 b {
+  margin-left: auto;
+  color: #815d24;
+  font-size: 14px;
+}
+.arc28 .journey33 {
+  display: block;
+}
+.arc28 .axis33 > div {
+  position: relative;
+}
+.arc28 .axis33 > div:has(article):before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(#eadcbb, #b89146 9%, #c2a263 90%, transparent);
+}
+.arc28 .axis33 article {
+  position: relative;
+  border: 0;
+  width: 50%;
+  padding: 0 35px 12px 0;
+}
+.arc28 .axis33 article:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 12px 35px;
+}
+.arc28 .axis33 .date28 {
+  font-size: 12px;
+  margin: 0 0 7px;
+  gap: 8px;
+}
+.arc28 .axis33 .date28 time {
+  font: bold 16px inter32;
+  color: #895c19;
+}
+.axis33 .date28:before,
+.tiles32 .year33 {
+  display: none;
+}
+.arc28 .axis33 article:before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ba9041;
+  box-shadow:
+    0 0 0 4px #faf9f5,
+    0 0 0 5px #e5d8ba;
+  top: 46%;
+  right: -9px;
+}
+.axis33 article:nth-child(even):before {
+  left: -7px;
+}
+.arc28 .axis33 .year33 {
+  position: absolute;
+  left: calc(100% + 38px);
+  top: 46%;
+  transform: translateY(-40%);
+  color: #dfcdab;
+  font: 700 clamp(48px, 6vw, 86px)/1 lora32;
+  letter-spacing: -0.04em;
+}
+.arc28 .axis33 article:nth-child(even) .year33 {
+  left: auto;
+  right: calc(100% + 38px);
+}
+.arc28 .axis33 .event28 {
+  align-items: center;
+  grid-template-columns: 39% 1fr;
+  gap: 16px;
+  background: #fffdf8;
+  border-color: #e5d6bb;
+  box-shadow: 0 6px 18px #5b3c1210;
+}
+.arc28 .axis33 .image28 {
+  aspect-ratio: 1.4;
+  border-radius: 7px;
+}
+.arc28 .axis33 .event28 h2 {
+  font-size: 20px;
+  line-height: 1.32;
+}
+.arc28 .axis33 .event28 p {
+  font-size: 14px;
+  line-height: 1.52;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 7px 0;
+}
+.axis33 .actions28 {
+  margin: 9px 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.axis33 .actions28 a {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.album33 {
+  border-top: 1px solid #dccca9;
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.album33 h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.album33 h2 a {
+  font: 600 14px inter32;
+  color: #861b13;
+}
+.album33 > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.album33 > div > div {
+  position: relative;
+}
+.album33 > div > div > img {
+  width: 100%;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.album33 > div a {
+  font: 600 12px inter32;
+  color: #885b27;
+}
+@media (max-width: 930px) {
+  .arc28 .axis33 article,
+  .arc28 .axis33 article:nth-child(even) {
+    margin: 0;
+    width: 100%;
+    padding: 12px 0;
+  }
+  .axis33 .year33,
+  .arc28 .axis33 article:before,
+  .axis33 > div:before {
+    display: none;
+  }
+  .album33 > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.arc28 .axis33 article .year33 {
+  width: max-content;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import type { Metadata } from 'next'
 
 import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
@@ -87,7 +88,7 @@ export default async function Post({ params: paramsPromise }: Args) {
       <Reader key={post.id} preview={preview}>
         <div className="print283">LỮ ĐOÀN PPK 283 · CÔNG TÁC CHÍNH TRỊ</div>
         {preview && <strong>BẢN XEM TRƯỚC</strong>}
-        <h1>{post.title}</h1>
+        <h1><Label text={post.title}/></h1>
         <div className="byline283">
           {post.publishedAt && (
             <time dateTime={post.publishedAt}>

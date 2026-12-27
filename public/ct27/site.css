@@ -1,3 +1,4 @@
+@import url('/ui32/fonts.css');
 * {
   box-sizing: border-box;
 }
@@ -339,5 +340,174 @@ body.embed main {
   }
   .pair {
     print-color-adjust: exact;
+  }
+}
+body {
+  font-family: inter32, Arial, sans-serif;
+  background: #faf9f5;
+  font-size: 15px;
+  color: #262323;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: lora32, serif;
+}
+body.embed main {
+  width: 100%;
+  padding: 30px 2px;
+}
+main > .line h1 {
+  margin-right: auto;
+  font-size: 32px;
+}
+button,
+select,
+input,
+.btn,
+.box,
+.atlas {
+  border-radius: 7px;
+}
+.map32 {
+  position: relative;
+}
+.map32 .line {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  flex-direction: column-reverse;
+  align-items: end;
+  gap: 5px;
+  margin: 0;
+}
+.map32 button {
+  padding: 5px 10px;
+  background: white;
+  color: #351a16;
+  box-shadow: 0 2px 6px #432d1626;
+}
+.atlas svg {
+  height: auto;
+  aspect-ratio: 4/3;
+}
+.list {
+  overflow: visible;
+  max-height: none;
+}
+.list button {
+  font-size: 13px;
+}
+.qr {
+  width: 140px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.qr img {
+  margin: auto;
+  max-width: 100%;
+}
+.qr span {
+  display: block;
+}
+.box {
+  display: flow-root;
+}
+#info .box h2 {
+  font-size: 24px;
+}
+#info p {
+  margin: 7px 0 15px;
+}
+.sim32 aside {
+  float: right;
+  color: #754512;
+  background: #fff1ce;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border: 1px solid #f1d391;
+  font-size: 13px;
+}
+.sim32 > p {
+  max-width: 670px;
+}
+.sim32 nav {
+  width: 100%;
+  gap: 10px;
+  margin: 12px 0;
+}
+.sim32 button {
+  font-size: 14px;
+}
+.sim32 [aria-pressed='true'],
+.sim32 .btn {
+  background: #821c16;
+  color: white;
+  border-color: #821c16;
+}
+#cards32 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+#cards32 article {
+  border: 1px solid #e4dacc;
+  border-top: 5px solid #deb675;
+  background: white;
+  padding: 21px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  box-shadow: 0 3px 10px #46291309;
+  margin: 0;
+  transition: 0.2s;
+}
+#cards32 article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px #46291316;
+}
+#cards32 article > div {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+#cards32 small {
+  background: #fff0d0;
+  color: #784415;
+  padding: 4px 9px;
+  border-radius: 12px;
+  letter-spacing: 0;
+}
+#cards32 h2 {
+  font-size: 21px;
+  margin: 15px 0 8px;
+}
+#cards32 p {
+  margin: 0 0 20px;
+}
+#cards32 span {
+  margin-top: auto;
+  font-size: 12px;
+  color: #635850;
+}
+#cards32 a {
+  margin-top: 14px;
+}
+@media (max-width: 880px) {
+  #cards32 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sim32 aside {
+    float: none;
+  }
+}
+@media print {
+  .map32 .hideprint {
+    display: none;
   }
 }

@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import { searchFiles } from '@/modules61/extract'
 import { documents, extension } from '@/ctct/docs'
 import { portalLabel } from '@/ctct/portalLabel'
@@ -118,7 +119,7 @@ export default async function Library({
                 .join('   ·   ')}
             </small>
             <h2>
-              <Link href={d.href}>{d.title}</Link>
+              <Link href={d.href}><Label text={d.title}/></Link>
             </h2>
             <p>{[d.code, d.agency].filter(Boolean).join(' — ')}</p>
             {d.snippet && (
@@ -134,7 +135,7 @@ export default async function Library({
             )}
             {d.files.map((m) => (
               <div key={m.id} className="libfile">
-                <span>{m.filename}</span>
+                <span>{m.filename} {m.filesize?' · '+Math.ceil(m.filesize/1024)+' KB':''}</span>
                 {extension(m) === 'PDF' && (
                   <a href={m.url!} target="_blank" rel="noopener noreferrer">
                     Mở PDF ↗

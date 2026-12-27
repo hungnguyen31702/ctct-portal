@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s0",
+    "kind": "sim",
+    "title": "Mâu thuẫn trong sinh hoạt",
+    "demo": true,
+    "body": "Hai nhóm đều cho rằng phần việc chung được chia thiếu công bằng.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "s1",
+    "kind": "sim",
+    "title": "Điều hành nhiều ý kiến trái chiều",
+    "demo": true,
+    "body": "Một người nói quá lâu, ba người khác liên tục ngắt lời.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "s2",
+    "kind": "sim",
+    "title": "Thay đổi hoạt động văn hóa",
+    "demo": true,
+    "body": "Trời mưa, sân giao lưu không thể sử dụng.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "s3",
+    "kind": "sim",
+    "title": "Thông tin chưa kiểm chứng",
+    "demo": true,
+    "body": "Có ảnh chụp một thông báo thiếu nguồn trong nhóm chung.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "s4",
+    "kind": "sim",
+    "title": "Rút kinh nghiệm hoạt động tập thể",
+    "demo": true,
+    "body": "Báo cáo chỉ nêu ưu điểm, nhóm tổ chức nói còn vướng mắc.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "s5",
+    "kind": "sim",
+    "title": "Trao đổi với địa phương",
+    "demo": true,
+    "body": "Địa phương cho biết giờ mở cửa sân chơi chưa phù hợp.",
+    "place": "",
+    "type": ""
+  },
+  {
+    "id": "m0",
+    "kind": "map",
+    "title": "Sân chơi bên nhà văn hóa",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Thanh Hóa",
+    "type": "Sân chơi"
+  },
+  {
+    "id": "m1",
+    "kind": "map",
+    "title": "Sửa lối đi chung",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Nghệ An",
+    "type": "Đường nông thôn"
+  },
+  {
+    "id": "m2",
+    "kind": "map",
+    "title": "Chỉnh trang góc sinh hoạt",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Hà Tĩnh",
+    "type": "Gia đình chính sách"
+  },
+  {
+    "id": "m3",
+    "kind": "map",
+    "title": "Ngày làm sạch khu dân cư",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Quảng Trị",
+    "type": "Môi trường"
+  },
+  {
+    "id": "m4",
+    "kind": "map",
+    "title": "Giao lưu văn nghệ",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Huế",
+    "type": "Văn hóa"
+  },
+  {
+    "id": "m5",
+    "kind": "map",
+    "title": "Góc đọc sách",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Thanh Hóa",
+    "type": "Trường học"
+  },
+  {
+    "id": "m6",
+    "kind": "map",
+    "title": "Dọn vệ sinh sau mưa lớn",
+    "demo": true,
+    "body": "Ví dụ minh họa cách lưu hồ sơ công việc đã hoàn thành.",
+    "place": "Nghệ An",
+    "type": "Khắc phục thiên tai"
+  }
+]

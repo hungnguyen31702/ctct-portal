@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { cookies } from 'next/headers'
@@ -59,7 +60,7 @@ export default async function Quiz({
           <strong>
             {r.percent}% · {r.passed ? 'Đạt' : 'Chưa đạt'}
           </strong>{' '}
-          {r.title} — Đúng {r.correct}/{r.total} câu
+          <Label text={r.title}/> — Đúng {r.correct}/{r.total} câu
         </div>
       )}
       <div className="columns61">
@@ -93,7 +94,7 @@ export default async function Quiz({
             docs.map((e) => (
               <Link className="exam61" key={e.id} href={'/kiem-tra?de=' + e.id}>
                 <div>
-                  <h3>{e.title}</h3>
+                  <h3><Label text={e.title}/></h3>
                   {questions(e).length} câu hỏi · Đạt từ {e.pass}%
                 </div>
                 <b>Làm bài →</b>
@@ -109,7 +110,7 @@ export default async function Quiz({
           <p>50 lượt gần nhất · Dùng chung trình duyệt sẽ thấy chung kết quả.</p>
           {history.map((h) => (
             <article key={h.id}>
-              <b>{h.title}</b>
+              <b><Label text={h.title}/></b>
               <p>
                 {new Date(h.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}
               </p>

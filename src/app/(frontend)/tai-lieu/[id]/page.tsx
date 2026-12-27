@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -34,7 +35,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
         <strong>
           <FileText size={18} /> {d.kind}
         </strong>
-        <h1>{d.title}</h1>
+        <h1><Label text={d.title}/></h1>
       </header>
       <dl>
         {[

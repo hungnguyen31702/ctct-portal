@@ -1,0 +1,286 @@
+body .r33.air {
+  max-width: 1320px;
+}
+.studio33 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.83fr) minmax(325px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.r33 .air-deck {
+  grid-template-columns: 25% minmax(0, 1fr);
+  background: linear-gradient(127deg, #911f28, #4d0e14);
+  box-shadow: 0 5px 17px #4b292126;
+}
+.r33 .ds-cover {
+  position: relative;
+  background-size: cover;
+}
+.r33 .ds-cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.r33 .ds-body {
+  min-width: 0;
+  padding: 24px;
+}
+.r33 .ds-body h2 {
+  color: #fff;
+  font-size: 24px;
+  margin: 15px 0;
+}
+.status33,
+.keys33,
+.marks33,
+.script33 > div,
+.studio33 aside button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.status33 {
+  font-size: 12px;
+  justify-content: space-between;
+}
+.status33 b {
+  color: #ffda94;
+  border: 1px solid #ffffff52;
+  border-radius: 24px;
+  padding: 5px 9px;
+}
+.marks33 {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.marks33 button,
+.script33 > div button {
+  background: #ffffff20;
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.marks33 [aria-pressed='true'],
+.keys33 .switch33 {
+  background: #ffda8d;
+  color: #641719;
+}
+.studio33 canvas,
+.mini33 canvas {
+  width: 100%;
+  height: 42px;
+  display: block;
+}
+.studio33 .seek33,
+.mini33 input {
+  width: 100%;
+  accent-color: #ffd57f;
+  cursor: pointer;
+}
+.keys33 {
+  font-size: 12px;
+  color: #fff;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  gap: 7px;
+}
+.keys33 button {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 31px;
+  cursor: pointer;
+  color: inherit;
+}
+.keys33 button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.keys33 button svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.keys33 button.switch33 {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #66191c;
+}
+.keys33 label {
+  white-space: nowrap;
+  cursor: pointer;
+}
+.keys33 input {
+  accent-color: #ffda8d;
+  vertical-align: middle;
+}
+.keys33 input[type='range'] {
+  width: 68px;
+}
+.keys33 select {
+  background: #671317;
+  border: 1px solid #ffffff61;
+  color: white;
+  padding: 5px;
+  font-size: 12px;
+}
+.keys33 label:first-of-type {
+  margin-left: auto;
+}
+.studio33 aside,
+.script33 {
+  background: linear-gradient(130deg, #f5efdf, #fffefa);
+  border-radius: 12px;
+  border: 1px solid #e0d2b9;
+  padding: 19px;
+  color: #3a271d;
+}
+.studio33 aside h3,
+.script33 > button {
+  font: 700 16px lora32;
+  color: #731712;
+  text-transform: uppercase;
+}
+.studio33 aside label,
+.studio33 aside small,
+.studio33 aside p {
+  font-size: 13px;
+}
+.studio33 aside select {
+  background: white;
+  padding: 7px;
+  margin-left: 8px;
+  border: 1px solid #d6c7b3;
+}
+.studio33 aside > div {
+  margin-top: 14px;
+  max-height: 510px;
+  overflow: auto;
+}
+.studio33 aside button {
+  width: 100%;
+  text-align: left;
+  background: #f5eddbcc;
+  border: 1px solid #e6dbca;
+  margin-bottom: 7px;
+  padding: 12px 10px;
+  font-size: 13px;
+}
+.studio33 aside button[aria-current='true'] {
+  background: linear-gradient(120deg, #821810, #a73b22);
+  color: white;
+}
+.studio33 aside button b,
+.studio33 aside button small {
+  white-space: nowrap;
+}
+.studio33 aside button small {
+  margin-left: auto;
+}
+.studio33 aside img,
+.r33 .air-row img,
+.dock33 img {
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.script33 {
+  margin-top: 18px;
+  background: #fffdf8;
+}
+.script33 p {
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.script33 > div {
+  margin-top: 10px;
+  align-items: start;
+  padding: 9px;
+}
+.script33 > div button {
+  background: #f8e5bb;
+}
+.script33 > div[data-now='true'] {
+  background: #fbf1dc;
+  border-left: 3px solid #a43924;
+}
+.dock33 .wrap7 {
+  width: 97%;
+  height: auto;
+  min-height: 66px;
+  padding: 8px 0;
+  gap: 14px;
+}
+.dock33 .keys33 {
+  margin: 0;
+}
+.dock33 a {
+  display: block;
+  flex: 1;
+  min-width: 145px;
+  font-size: 12px;
+}
+.dock33 a b {
+  color: #ffdb95;
+}
+.dock33 a span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini33 {
+  flex: 1;
+}
+.mini33 canvas {
+  height: 26px;
+}
+.mini33 input {
+  display: block;
+}
+body:has(.dock33) {
+  padding-bottom: 85px;
+}
+@media (max-width: 1120px) {
+  .mini33,
+  .dock33 img {
+    display: none;
+  }
+  .studio33 {
+    grid-template-columns: 1fr;
+  }
+  .dock33 .keys33 {
+    max-width: 65%;
+  }
+  body:has(.dock33) {
+    padding-bottom: 135px;
+  }
+}
+.dock32.dock33 a:first-child {
+  background: none;
+  color: white;
+  padding: 0;
+}
+.dock33 a b {
+  display: block;
+  white-space: nowrap;
+}
+.script33 > div button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.studio33 aside button b {
+  font-variant-numeric: tabular-nums;
+}
+.dock33 .keys33 .switch33 {
+  background: #ffde99;
+}
+.marks33 {
+  max-height: 85px;
+  overflow: auto;
+}

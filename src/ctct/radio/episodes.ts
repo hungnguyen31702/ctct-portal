@@ -1,3 +1,4 @@
+import { files } from '@/app/(frontend)/da-phuong-tien/catalog'
 import { portalLabel } from '../portalLabel'
 
 import { labels } from './chapters'
@@ -82,11 +83,19 @@ export async function getEpisodes(latest = false) {
           publishedAt: true,
           createdAt: true,
           content: true,
+          heroImage: true,
           categories: true,
         },
       })
       for (const p of result.docs) {
         const tracks = clips(p.content?.root)
+        const images = files(p.content?.root).flatMap((m) =>
+          m.mimeType?.startsWith('image/') && m.url ? [m.url] : [],
+        )
+        const cover =
+          typeof p.heroImage === 'object' && p.heroImage?.mimeType?.startsWith('image/')
+            ? p.heroImage.url
+            : null
         const topics = (p.categories || []).flatMap((c) =>
           c &&
           typeof c === 'object' &&
@@ -101,6 +110,7 @@ export async function getEpisodes(latest = false) {
         tracks.forEach((src, i) => {
           const script = split?.[i] ?? common
           episodes.push({
+            images: images.length ? images : cover ? [cover] : [],
             id: p.id + '-' + i,
             src,
             title: p.title + (tracks.length > 1 ? ' • Phần ' + (i + 1) : ''),

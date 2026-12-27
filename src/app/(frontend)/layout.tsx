@@ -1,3 +1,4 @@
+import { Player } from '@/radio33/Player'
 import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
@@ -26,11 +27,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="/ctct.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body>
-        <Providers>
+        <Providers><Player>
           <Header />
           <main className="ct-main">{children}</main>
           <Footer />
-        </Providers>
+        </Player></Providers>
       </body>
     </html>
   )

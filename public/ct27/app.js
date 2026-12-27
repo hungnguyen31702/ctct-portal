@@ -1,8 +1,17 @@
 'use strict'
 const $ = (id) => document.getElementById(id),
   app = $('app'),
-  esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
-const date = (v) => new Date(v).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+  esc = (v) =>
+    String(v ?? '')
+      .normalize('NFC')
+      .replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
+const date = (v) =>
+  new Date(v).toLocaleDateString('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  })
 const today = () => new Date(Date.now() + 25200000).toISOString().slice(0, 10)
 const areas = {
   'Thanh Hóa': [105.78, 19.8],
@@ -209,25 +218,55 @@ async function load() {
   if (admin) return desk()
   if (tab === 'map') return atlas(id)
   if (tab === 'sim' && get(id)?.kind === 'sim') return begin(get(id))
+  const sims = items.filter((x) => x.kind === 'sim')
+  const category = (d) =>
+    /địa phương|dân vận/i.test(d.title)
+      ? 'Dân vận'
+      : /thông tin|pháp luật/i.test(d.title)
+        ? 'Thông tin và pháp luật'
+        : /sinh hoạt|hoạt động|văn hóa/i.test(d.title)
+          ? 'Sinh hoạt tập thể'
+          : 'Giao tiếp'
+  const tags = ['', ...new Set(sims.map(category))]
   app.innerHTML =
-    '<small>THỰC HÀNH NGHIỆP VỤ　/　283</small><h1>Thao trường số</h1><p>Chọn tình huống và thử các cách xử lý. Cán bộ hướng dẫn mở chế độ tập thể từ Payload Admin.</p>' +
-    items
-      .filter((x) => x.kind === 'sim')
+    '<div class="sim32"><small>THỰC HÀNH NGHIỆP VỤ　/　283</small><aside>Chế độ giả lập · Không ghi nhận thành tích đơn vị</aside><h1>Thao trường số</h1><p>Chọn tình huống để thử cách xử lý. Cán bộ hướng dẫn có thể mở thảo luận tập thể từ bảng điều phối.</p><nav id="tags32"></nav><div id="cards32"></div></div>'
+  function filter(t) {
+    $('tags32').innerHTML = tags
       .map(
-        (d) =>
-          '<article>' +
-          mark(d) +
-          '<h2>' +
+        (v) =>
+          '<button aria-pressed="' +
+          (v === t) +
+          '">' +
+          esc(v || 'Tất cả tình huống (' + sims.length + ')') +
+          '</button>',
+      )
+      .join('')
+    Array.from($('tags32').children).forEach((b, i) => (b.onclick = () => filter(tags[i])))
+    $('cards32').innerHTML = sims
+      .filter((d) => !t || category(d) === t)
+      .map((d) => {
+        const seconds = d.nodes.reduce((a, n) => a + (n.options.length ? n.seconds || 90 : 0), 0)
+        return (
+          '<article><div><small>Giả lập</small> ' +
+          d.nodes.length +
+          ' diễn biến</div><h2>' +
           esc(d.title) +
           '</h2><p>' +
           esc(d.nodes[0].body) +
-          '</p><a class="btn" href="#sim/' +
+          '</p><span>≈ ' +
+          Math.max(1, Math.ceil(seconds / 60)) +
+          ' phút lựa chọn · ' +
+          (d.nodes.length > 5 ? 'Nâng cao' : 'Cơ bản') +
+          ' · ' +
+          category(d) +
+          '</span><a class="btn" href="#sim/' +
           d.id +
-          '">Thực hành →</a>　' +
-          d.nodes.length +
-          ' diễn biến</article>',
-      )
+          '">Thực hành →</a></article>'
+        )
+      })
       .join('')
+  }
+  filter('')
 }
 window.onhashchange = load
 function due(d, m) {
@@ -270,7 +309,7 @@ function atlas(id) {
     '<small>HÀNH TRÌNH DÂN VẬN　/　283</small><div class="line"><h1>Dấu chân Bộ đội Cụ Hồ</h1>' +
     btn('Trình chiếu', 'play()') +
     btn('Toàn màn hình', 'full()') +
-    btn('In hồ sơ', 'print()') +
+    btn('In hồ sơ / PDF', 'print()') +
     '</div><div class="line hideprint"><input id="q" placeholder="Tìm địa phương, hoạt động"><select id="yr">' +
     opts([
       'Mọi năm',
@@ -287,11 +326,7 @@ function atlas(id) {
     opts(['Mọi địa bàn', ...Object.keys(areas)]) +
     '</select><select id="status">' +
     opts(['Tất cả hồ sơ', 'Cần theo dõi', 'Chỉ thực tế', 'Chỉ giả lập']) +
-    '</select></div><div class="grid"><div><div class="atlas" id="geo"></div><div class="line hideprint">' +
-    btn('Toàn quốc', 'zoom=0;draw()') +
-    btn('−', 'zoom=Math.max(0,zoom-1);draw()') +
-    btn('+', 'zoom=Math.min(3,zoom+1);draw()') +
-    '</div><p class="foot">Natural Earth · Sơ đồ nền khái quát, không dùng xác định biên giới hoặc chủ quyền. Dấu quy ước theo tỉnh, không phải vị trí công trình.</p><div class="list" id="timeline"></div></div><div id="info"></div></div>'
+    '</select></div><div class="grid geoGrid"><div><div class="map33"><div class="tools33 hideprint"><select aria-label="Lớp bản đồ" id="layer33"><option>Nội bộ</option><option>Bản đồ đường</option><option>Vệ tinh</option><option>Địa hình</option></select><button id="all33">Toàn quốc</button><button id="local33">Khu vực</button><button id="expand33">Phóng rộng</button></div><div id="geo" aria-label="Bản đồ hoạt động dân vận"></div><div class="legend33" id="legend33"></div><small id="coords33"></small></div><div role="status" id="msg33"></div><p class="foot">Ghim đại diện theo tỉnh. Nét đứt nối các địa bàn, không biểu thị lộ trình. Nền khái quát, không dùng để xác định địa giới hoặc chủ quyền.</p><div class="list" id="timeline"></div></div><div id="info"></div></div>'
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
   function filter() {
     group = data
@@ -324,15 +359,16 @@ function play() {
   }, 9000)
 }
 function draw() {
+  if(window.L && window.draw33) return draw33()
   const point = (p) => [(areas[p][0] - 101) * 30, (24 - areas[p][1]) * 32]
   const [x, y] = point(get(focusId)?.place || 'Hà Tĩnh'),
     v =
       zoom === 0
         ? '0 0 300 515'
         : zoom === 1
-          ? '60 80 180 250'
+          ? '48 115 192 144'
           : [x - 70 / zoom, y - 90 / zoom, 140 / zoom, 180 / zoom].join(' ')
-  const size = [11, 6, 3, 2][zoom]
+  const size = [8, 5, 3, 2][zoom]
   $('geo').innerHTML =
     '<svg viewBox="' +
     v +
@@ -355,7 +391,9 @@ function draw() {
           size / 10 +
           ')" onclick="pick(\'' +
           d.id +
-          '\')"><circle r="9" fill="' +
+          '\')"><title>' +
+          esc(p + ' · ' + a.length + ' hồ sơ') +
+          '</title><circle r="9" fill="' +
           colors[k] +
           '" stroke="white" stroke-width="' +
           (d.id === focusId ? 3 : 1) +
@@ -365,7 +403,7 @@ function draw() {
           (i % 2 ? 12 : -12) +
           '" y="4" text-anchor="' +
           (i % 2 ? 'start' : 'end') +
-          '" font-size="11" font-weight="bold" fill="#172e2b">' +
+          '" font-size="11" stroke="#fff" stroke-width="3" paint-order="stroke" font-weight="bold" fill="#172e2b">' +
           p +
           ' · ' +
           a.length +
@@ -392,7 +430,7 @@ function pick(id) {
   $('timeline').innerHTML = group
     .map((d) =>
       btn(
-        d.date + ' · ' + d.place + ' · ' + d.title + (d.demo ? ' (mẫu)' : ''),
+        date(d.date) + ' · ' + d.place + ' · ' + d.title + (d.demo ? ' (mẫu)' : ''),
         "pick('" + d.id + "')",
         id === d.id ? 'active' : '',
       ),
@@ -404,7 +442,7 @@ function pick(id) {
     return
   }
   const im = (u, n) => (u ? '<img src="' + esc(u) + '">' : illustration(n))
-  const link = location.origin + location.pathname + '#map/' + id
+  const link = location.origin + '/dan-van?id=' + encodeURIComponent(id)
   const qr = qrcode(0, 'M')
   qr.addData(link)
   qr.make()
@@ -478,7 +516,7 @@ function pick(id) {
       .join('') +
     '<div class="qr">' +
     qr.createImgTag(3, 12) +
-    '</div><b>Phản hồi địa phương</b><p>' +
+    '<span>Quét để mở hồ sơ trên mạng nội bộ</span></div><b>Phản hồi địa phương</b><p>' +
     esc(d.feedback || 'Chưa có') +
     '</p><b>Kinh nghiệm</b><p>' +
     esc(d.lesson) +
@@ -1129,13 +1167,13 @@ async function store() {
   await commitChange({ op: 'store', id: edit.id, rev: edit.rev, data: d, origin: edit.origin })
 }
 async function commitChange(data) {
-  if(app.inert)return
-  app.inert=true
+  if (app.inert) return
+  app.inert = true
   try {
-    await api('',data)
+    await api('', data)
     await load()
   } finally {
-    app.inert=false
+    app.inert = false
   }
 }
 async function act(id, op) {

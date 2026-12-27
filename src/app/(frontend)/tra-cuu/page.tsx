@@ -1,3 +1,5 @@
+import { Label } from '@/edition32/Label'
+import { resources } from '@/edition32'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { live } from '@/seven/data'
@@ -18,8 +20,10 @@ const kinds = [
   'Tài liệu',
   'Tin bài',
   'Truyền thanh',
-  'Ảnh & video',
+  'Hành trình 283',
   'Đề kiểm tra',
+  'Thao trường số',
+  'Dấu chân Bộ đội Cụ Hồ',
 ]
 async function find(q: string) {
   const db = await getPayload({ config })
@@ -105,6 +109,17 @@ async function find(q: string) {
       )
   for (const e of exams.docs)
     if (hit(e.title)) add(6, e.title, '/kiem-tra?de=' + e.id, e.questions.length + ' câu hỏi')
+  for (const x of resources()) {
+    const sim = x.kind === 'sim',
+      note = [x.place, x.type, x.body, x.nodes?.[0]?.body].filter(Boolean).join(' · ')
+    if (hit([x.title, note, sim ? 'thao trường số' : 'dân vận dấu chân bộ đội cụ hồ'].join(' ')))
+      add(
+        sim ? 7 : 8,
+        (x.demo ? '[MẪU 283] ' : '') + x.title,
+        (sim ? '/thao-truong-so' : '/dan-van') + '?id=' + encodeURIComponent(x.id),
+        note,
+      )
+  }
   return { rows: rows.sort((a, b) => b.score - a.score), failed: found.some((d) => d.failed) }
 }
 export default async function Lookup({
@@ -143,6 +158,18 @@ export default async function Lookup({
         </Link>{' '}
         · <Link href={'/search?q=' + encodeURIComponent(q)}>Lọc tin bài ↗</Link>
       </p>
+      {!list.length && (
+        <section className="hint32">
+          <Search />
+          <b>{key ? 'Thử từ khóa khác' : 'Gợi ý tra cứu'}</b>
+          {['Dân vận', 'Góc đọc sách', 'Mâu thuẫn', 'Pháp luật'].map((t) => (
+            <Link key={t} href={'/tra-cuu?q=' + encodeURIComponent(t)}>
+              {t}
+            </Link>
+          ))}
+          <Link href="/tai-lieu">Tài liệu mới →</Link>
+        </section>
+      )}
       {key && (
         <>
           <div className="pills7">
@@ -162,7 +189,9 @@ export default async function Lookup({
             <Link key={r.href} className="row7" href={r.href} prefetch={false}>
               <div>
                 <small>{kinds[r.kind]}</small>
-                <h3>{r.title}</h3>
+                <h3>
+                  <Label text={r.title} />
+                </h3>
                 <p>{r.note}</p>
               </div>
               <ArrowUpRight />

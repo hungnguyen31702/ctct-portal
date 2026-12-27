@@ -1,135 +1,153 @@
 import { feed, pretty } from './feed8'
+import { News, Topics, Count } from '@/edition32/News'
+import { Label } from '@/edition32/Label'
+import { resources } from '@/edition32'
 import type { ArchiveBlock } from '@/payload-types'
 import { documents, extension } from '@/ctct/docs'
-import { BookOpen, FileText, ArrowRight } from 'lucide-react'
+import { portalLabel } from '@/ctct/portalLabel'
+import { Target, MapPin, PenLine, Film, FileText, Download } from 'lucide-react'
+import Link from 'next/link'
 import './news8.css'
-import '@/journey28/home.css'
 export async function Home({ selected }: { selected?: ArchiveBlock['selectedDocs'] }) {
   const [all, docs] = await Promise.all([feed(), documents()])
-  const pins = (selected || []).flatMap((d) =>
-    typeof d.value === 'object' && d.value ? [d.value.id] : [d.value],
+  const pins = (selected || []).map((d) =>
+    typeof d.value === 'object' && d.value ? d.value.id : d.value,
   )
-  const pool = all.filter((x) => !x.audio && !x.doc)
-  const lead =
-    pins.map((id) => pool.find((p) => p.id === id)).find(Boolean) ||
-    pool.find((x) => x.unit && x.image) ||
-    pool.find((x) => x.image) ||
-    pool[0]
-  const rest = pool.filter((x) => x !== lead).slice(0, 4)
-  const gallery = all.filter((x) => x.image && (x.video || x.album)).slice(0, 3)
-  const topics = [
-    ['giao-duc-chinh-tri', 'Giáo dục chính trị'],
-    ['phap-luat', 'Phổ biến pháp luật'],
-    ['guong-dien-hinh', 'Gương điển hình'],
-  ]
+  const pool = all
+    .filter((x) => !x.audio && !x.doc)
+    .map((x) => {
+      const t = portalLabel(x.title),
+        tags = portalLabel(x.tags.join(' '))
+      const slug = tags.includes('phap luat')
+        ? 'phap-luat'
+        : tags.includes('giao duc chinh tri')
+          ? 'giao-duc-chinh-tri'
+          : /guong|nguoi tot/.test(tags)
+            ? 'guong-dien-hinh'
+            : ''
+      const tag = /hoi thi|cuoc thi/.test(t)
+        ? 'Hội thi'
+        : /dan van|ba con|cung dia phuong|nong thon/.test(t)
+          ? 'Dân vận'
+          : /van hoa|the thao|van nghe/.test(t)
+            ? 'Văn hóa · Thể thao'
+            : /thi dua/.test(t)
+              ? 'Thi đua'
+              : x.tags.find((v) => !/^tin /i.test(v)) || 'Hoạt động'
+      return {
+        slug,
+        tag,
+        date: pretty(x.date),
+        href: x.href,
+        title: x.title,
+        image: x.image || null,
+        rank: pins.includes(x.id) ? 100 : (x.image ? 4 : 0) + (x.unit ? 2 : 0),
+      }
+    })
+  const items = resources().filter((x) => !x.demo)
   return (
-    <div className="wrap7 seven home7">
-      <div className={rest.length ? 'split7' : 'split7 compact28'}>
-        <a
-          className="lead7"
-          href={lead?.href || '/diem-tin'}
-          style={
-            lead?.image
-              ? {
-                  backgroundImage:
-                    'linear-gradient(0deg,#130d0af7,rgba(19,13,10,.46) 60%,transparent),url(' +
-                    JSON.stringify(lead.image) +
-                    ')',
-                }
-              : { background: 'linear-gradient(118deg,#361419,#701d27 78%,#862d2d)' }
-          }
-        >
-          <div className="tag7">
-            {lead?.tags[0] || 'Lữ đoàn PPK 283'}　 {lead && pretty(lead.date)}
-          </div>
-          <h1>{lead?.title || 'Điểm tin tuần'}</h1>
-          <strong>
-            {lead ? 'Đọc tin' : 'Mở điểm tin'} <ArrowRight size={17} />
-          </strong>
-        </a>
-        <section className="press7">
-          <header>
-            <h2>{rest.length ? 'Tin mới' : 'Khám phá'}</h2>
-            <a href="/posts?muc=tat-ca">Tất cả tin →</a>
-          </header>
-          {!rest.length && (
-            <>
-              <a className="story7" href="/da-phuong-tien">
-                <small>ẢNH VÀ VIDEO</small>
-                <b>Hành trình 283 →</b>
-              </a>
-              <a className="story7" href="/dan-van">
-                <small>DÂN VẬN</small>
-                <b>Dấu chân Bộ đội Cụ Hồ →</b>
-              </a>
-              <a className="story7" href="/thao-truong-so">
-                <small>THỰC HÀNH</small>
-                <b>Thao trường số →</b>
-              </a>
-            </>
+    <div className="wrap7 home32">
+      <News pool={[...pool].sort((a, b) => b.rank - a.rank).slice(0, 6)} />
+      <h2>Các phân hệ trọng tâm</h2>
+      <div className="quick32">
+        {(
+          [
+            [
+              '/thao-truong-so',
+              Target,
+              'Thao trường số',
+              'Thực hành xử lý tình huống',
+              'Vào thực hành',
+            ],
+            [
+              '/dan-van',
+              MapPin,
+              'Dấu chân Bộ đội Cụ Hồ',
+              'Hồ sơ dân vận và theo dõi sau bàn giao',
+              'Xem bản đồ',
+            ],
+            [
+              '/kiem-tra',
+              PenLine,
+              'Kiểm tra nhận thức',
+              'Đề kiểm tra và lịch sử làm bài',
+              'Làm bài kiểm tra',
+            ],
+            [
+              '/da-phuong-tien',
+              Film,
+              'Hành trình 283',
+              'Tư liệu ảnh, phim và các dấu mốc',
+              'Xem tư liệu',
+            ],
+          ] as const
+        ).map(([url, Icon, t, p, a]) => (
+          <Link key={url} href={url}>
+            <strong>
+              <Icon />
+              {t}
+            </strong>
+            <p>{p}</p>
+            <b>{a}　→</b>
+          </Link>
+        ))}
+      </div>
+      <div className="bottom32">
+        <Topics
+          data={['giao-duc-chinh-tri', 'phap-luat', 'guong-dien-hinh'].flatMap((slug) =>
+            pool.filter((x) => x.slug === slug).slice(0, 3),
           )}
-          {rest.map((x) => (
-            <a className="story7" key={x.id} href={x.href}>
-              <small>
-                {x.tags[0]} <time>{pretty(x.date)}</time>
-              </small>
-              <b>{x.title}</b>
-            </a>
-          ))}
-          <a className="digest8" href="/diem-tin">
-            <BookOpen /> Điểm tin tuần <ArrowRight />
-          </a>
+        />
+        <section>
+          <h2>
+            Tài liệu & văn bản mới<Link href="/tai-lieu">Kho tài liệu →</Link>
+          </h2>
+          {docs.slice(0, 4).map((d) => {
+            const f = d.files[0]
+            return (
+              <div className="doc32" key={d.href}>
+                <FileText />
+                <Link href={d.href}>
+                  <b>
+                    <Label text={d.title} />
+                  </b>
+                  <small>
+                    {[
+                      extension(f),
+                      d.code,
+                      d.subject,
+                      pretty(d.date),
+                      f.filesize ? Math.ceil(f.filesize / 1024) + ' KB' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </small>
+                </Link>
+                <a
+                  title="Tải tệp"
+                  aria-label={'Tải ' + d.title}
+                  href={f.url!}
+                  download={f.filename || true}
+                >
+                  <Download />
+                </a>
+              </div>
+            )
+          })}
+          {!docs.length && <p>Chưa có tài liệu được xuất bản.</p>}
         </section>
       </div>
-      <nav className="short7">
-        <b>Chủ điểm</b>
-        {topics.map(([slug, t]) => (
-          <a key={slug} href={'/posts?muc=' + slug}>
-            {t}
-          </a>
+      <div className="stats32">
+        {[
+          [pool.length, 'Tin bài'],
+          [docs.length, 'Tài liệu'],
+          [items.filter((x) => x.kind === 'sim').length, 'Tình huống ngoài bộ mẫu'],
+          [items.filter((x) => x.kind === 'map').length, 'Hồ sơ dân vận thực tế'],
+        ].map(([v, t]) => (
+          <div key={t}>
+            <Count n={Number(v)} /> {t}
+          </div>
         ))}
-        <a href="/tra-cuu">Tra cứu toàn bộ →</a>
-      </nav>
-      <div className="split7">
-        {gallery.length > 0 && (
-          <section>
-            <header>
-              <h2>Tư liệu mới đăng</h2>
-              <a href="/da-phuong-tien">Hành trình 283 →</a>
-            </header>
-            <div className="gallery8">
-              {gallery.map((x) => (
-                <a key={x.id} href={'/da-phuong-tien?xem=' + (x.video ? 'video-' : 'anh-') + x.id}>
-                  <img src={x.image!} alt="" />
-                  <small>
-                    {x.video ? 'Video' : 'Album'} · {pretty(x.date)}
-                  </small>
-                  <h3>{x.title}</h3>
-                </a>
-              ))}
-            </div>
-            {!gallery.length && <a href="/da-phuong-tien">Xem dòng thời gian →</a>}
-          </section>
-        )}
-        <section style={!gallery.length ? { gridColumn: '1/-1' } : undefined}>
-          <header>
-            <h2>Tài liệu mới</h2>
-            <a href="/tai-lieu">Mở kho →</a>
-          </header>
-          {docs.slice(0, 4).map((d) => (
-            <a href={d.href} key={d.href} className="row7">
-              <span className="file7">
-                <FileText />
-                {extension(d.files[0])}
-              </span>
-              <div>
-                <h3>{d.title}</h3>
-                <p>{[d.code, d.subject].filter(Boolean).join(' · ')}</p>
-              </div>
-            </a>
-          ))}
-          {!docs.length && <p>Chưa có tệp đã xuất bản.</p>}
-        </section>
       </div>
     </div>
   )

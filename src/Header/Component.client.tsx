@@ -1,76 +1,157 @@
 'use client'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Search, House, Radio, CalendarDays, Images } from 'lucide-react'
-const links = [
-  ['/', 'Trang chủ'],
-  ['/posts', 'Tin đơn vị'],
-  ['/diem-tin', 'Điểm tin tuần'],
-  ['/tai-lieu', 'Tài liệu'],
-  ['/truyen-thanh', 'Truyền thanh'],
-  ['/kiem-tra', 'Kiểm tra'],
-]
+import { usePathname, useRouter } from 'next/navigation'
+import { useState, useEffect, useRef } from 'react'
+import {
+  Search,
+  House,
+  Radio,
+  CalendarDays,
+  Film,
+  BookOpen,
+  Newspaper,
+  Target,
+  MapPin,
+  PenLine,
+  X,
+  Clock3,
+  UserRound,
+  Bell,
+} from 'lucide-react'
+import '@/edition32/ui.css'
+const nav = [
+  ['/', 'Trang chủ', House],
+  ['/posts', 'Tin đơn vị', Newspaper],
+  ['/diem-tin', 'Điểm tin tuần', CalendarDays],
+  ['/tai-lieu', 'Tài liệu & văn bản', BookOpen],
+  ['/truyen-thanh', 'Truyền thanh 283', Radio],
+  ['/thao-truong-so', 'Thao trường số', Target],
+  ['/dan-van', 'Dấu chân Bộ đội Cụ Hồ', MapPin],
+  ['/kiem-tra', 'Kiểm tra nhận thức', PenLine],
+  ['/da-phuong-tien', 'Hành trình 283', Film],
+] as const
 export function HeaderClient({ day }: { day: string }) {
-  const path = usePathname()
+  const router = useRouter(),
+    path = usePathname(),
+    dialog = useRef<HTMLDialogElement>(null),
+    [now, set] = useState<Date>(),
+    [user, login] = useState('')
+  useEffect(() => {
+    const tick = () => set(new Date())
+    tick()
+    const id = setInterval(tick, 15000)
+    fetch('/api/users/me?depth=0', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => login(d.user?.name || (d.user ? 'Tài khoản' : '')))
+      .catch(() => {})
+    function key(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        dialog.current?.showModal()
+      }
+    }
+    window.addEventListener('keydown', key)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener('keydown', key)
+    }
+  }, [])
+  useEffect(() => {
+    dialog.current?.close()
+  }, [path])
+  const opt = { timeZone: 'Asia/Ho_Chi_Minh' }
   return (
-    <header className="mast7">
-      <div className="wrap7 top7">
-        <Link href="/" className="brand7">
-          <i />
+    <header className="mast32" id="dau-trang">
+      <div className="unit32">
+        <div className="wrap7">
+          <b>LỮ ĐOÀN PHÒNG KHÔNG 283　·　QUÂN KHU 4</b>
+          <span>
+            <CalendarDays />
+            {now
+              ? now.toLocaleDateString('vi-VN', {
+                  ...opt,
+                  weekday: 'long',
+                  day: '2-digit',
+                  month: '2-digit',
+                  year: 'numeric',
+                })
+              : day}
+            <Clock3 />
+            {now?.toLocaleTimeString('vi-VN', { ...opt, hour: '2-digit', minute: '2-digit' })}
+            　|　Lưu hành nội bộ
+          </span>
+        </div>
+      </div>
+      <div className="wrap7 logo32">
+        <Link href="/">
+          <img src="/ctct.svg" alt="" />
           <div>
-            <span>LỮ ĐOÀN PPK 283</span>
-            <b>
-              SỔ TAY SỐ <em>283</em>
-            </b>
+            <small>LỮ ĐOÀN PPK 283</small>
+            <b>SỔ TAY SỐ 283</b>Thông tin và công tác chính trị nội bộ
           </div>
         </Link>
-        {path !== '/tra-cuu' && (
-          <form action="/tra-cuu" role="search">
-            <Search size={20} />
-            <input
-              type="search"
-              name="q"
-              maxLength={150}
-              aria-label="Tra cứu toàn bộ"
-              placeholder="Tìm văn bản, bài viết, chuyên đề, bản thu…"
-              required
-            />
-            <button>Tìm kiếm</button>
-          </form>
-        )}
-        <div style={{ display: 'grid', gap: 4, fontWeight: 700, color: '#781b2b', fontSize: 15 }}>
-          <a href="/thao-truong-so">Thao trường số</a>
-          <a href="/dan-van">Dấu chân Bộ đội Cụ Hồ</a>
+        <button className="trigger32" onClick={() => dialog.current?.showModal()}>
+          <Search />
+          Tìm văn bản, tin bài, bản thu… <kbd>Ctrl K</kbd>
+          <b>Tìm kiếm</b>
+        </button>
+        <div>
+          <Link href={user ? '/admin/account' : '/admin/login'}>
+            <UserRound />
+            {user || 'Đăng nhập'}
+          </Link>
+          <Link href="/diem-tin" title="Xem điểm tin tuần" aria-label="Xem điểm tin tuần">
+            <Bell />
+          </Link>
         </div>
-        <time style={{ display: 'none' }}>
-          <CalendarDays size={17} />
-          {day}
-        </time>
       </div>
       <nav aria-label="Điều hướng chính">
         <div className="wrap7">
-          {[...links, ['/da-phuong-tien', 'Hành trình 283']].map(([url, t], i) => (
+          {nav.map(([url, title, Icon]) => (
             <Link
-              key={url}
+              prefetch={false}
               href={url}
+              key={url}
               aria-current={
-                path === url || path.startsWith(url + '/') || (!i && path === '/home')
+                path === url || path.startsWith(url + '/') || (url === '/' && path === '/home')
                   ? 'page'
                   : undefined
               }
             >
-              {!i ? (
-                <House size={17} />
-              ) : i === 4 ? (
-                <Radio size={18} />
-              ) : i === 6 ? (
-                <Images size={17} />
-              ) : null}
-              {t}
+              <Icon />
+              {title}
             </Link>
           ))}
         </div>
       </nav>
+      <dialog ref={dialog} aria-label="Tìm kiếm toàn hệ thống">
+        <button onClick={() => dialog.current?.close()} aria-label="Đóng">
+          <X />
+        </button>
+        <h2>Tra cứu toàn hệ thống</h2>
+        <form
+          action="/tra-cuu"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const q = new FormData(e.currentTarget).get('q')
+            dialog.current?.close()
+            router.push('/tra-cuu?q=' + encodeURIComponent(String(q)))
+          }}
+        >
+          <input
+            autoFocus
+            required
+            name="q"
+            placeholder="Từ khóa hoặc số hiệu…"
+            aria-label="Nội dung cần tìm"
+            maxLength={150}
+          />
+          <button>Tìm kiếm</button>
+        </form>
+        <Link href="/tai-lieu" onClick={() => dialog.current?.close()}>
+          Lọc văn bản theo thời gian và chủ đề →
+        </Link>
+      </dialog>
     </header>
   )
 }

@@ -1,3 +1,6 @@
+import '@/radio33/journey.css'
+import { Zoom } from '@/edition32/Zoom'
+import { Label } from '@/edition32/Label'
 import Show from '@/journey28/Show'
 import { catalog, type Entry } from './catalog'
 import { Viewer } from './Viewer'
@@ -20,9 +23,13 @@ export default async function Archive({
   const p = await searchParams
   const param = (k: string) => (typeof p[k] === 'string' ? p[k].trim() : '')
   const kind = param('loai'),
-    year = /^\d{4}$/.test(param('nam')) ? param('nam') : '',
+    year = /^(?:\d{4}|1965-1975|1976-1989|1990-2015|2016-9999)$/.test(param('nam'))
+      ? param('nam')
+      : '',
     q = param('q').slice(0, 100),
-    newest = param('thu') === 'moi'
+    grid = param('kieu') === 'luoi',
+    topic = param('chu-de'),
+    newest = param('thu') !== 'cu'
   if (kind === 'radio') redirect('/truyen-thanh')
   const entries = (await catalog()).filter((e) => e.kind !== 'radio')
   const grouped = new Map<string, Entry[]>()
@@ -32,9 +39,12 @@ export default async function Archive({
   }
   const all = Array.from(grouped.values())
   if (!newest) all.reverse()
-  const years = Array.from(new Set(all.map(([e]) => e.date.slice(0, 4)))).sort()
+  const years = Array.from(new Set(all.map(([e]) => e.date.slice(0, 4))))
+    .sort()
+    .reverse()
   const pool = all.filter(
     (es) =>
+      (!topic || es.some((e) => e.tags.includes(topic))) &&
       (!['anh', 'video'].includes(kind) || es.some((e) => e.kind === kind)) &&
       portalLabel(
         es
@@ -47,7 +57,17 @@ export default async function Archive({
           .join(' '),
       ).includes(portalLabel(q)),
   )
-  const events = pool.filter(([e]) => e.date.startsWith(year))
+  const periods = ['1965-1975', '1976-1989', '1990-2015', '2016-9999']
+  const inside = (date: string, range: string) => {
+    const [a, b] = range.split('-')
+    return b ? date.slice(0, 4) >= a && date.slice(0, 4) <= b : date.startsWith(a)
+  }
+  const events = pool.filter(([e]) => inside(e.date, year))
+  const photos33 = events
+    .flatMap((es, n) =>
+      es.filter((e) => e.kind === 'anh').flatMap((e) => e.items.map((it) => ({ it, e, n }))),
+    )
+    .slice(0, 6)
   const count = Math.max(1, Math.ceil(events.length / 10)),
     page = Math.min(count, Math.max(1, parseInt(param('trang')) || 1))
   function href(v: Record<string, string | number> = {}) {
@@ -56,7 +76,9 @@ export default async function Archive({
       nam: year,
       q,
       loai: kind,
-      thu: newest ? 'moi' : '',
+      thu: newest ? 'moi' : 'cu',
+      kieu: grid ? 'luoi' : '',
+      'chu-de': topic,
       ...v,
     }))
       if (val) a.set(k, String(val))
@@ -78,7 +100,9 @@ export default async function Archive({
         <small>
           {e.eventDate ? 'Ngày sự kiện' : 'Ngày đăng'} · {display(e.date)}
         </small>
-        <h1>{e.title}</h1>
+        <h1>
+          <Label text={e.title} />
+        </h1>
         <div className="actions28">
           {grouped.get(key(e))!.map((x) => (
             <a
@@ -109,8 +133,11 @@ export default async function Archive({
           <h1>Hành trình 283</h1>
         </div>
         <div className="head28">
-          <a href="/dan-van">
-            Dấu chân Bộ đội Cụ Hồ <ArrowRight size={17} />
+          <a aria-current={!grid ? 'page' : undefined} href={href({ kieu: '' })}>
+            ☰　Dòng thời gian
+          </a>
+          <a aria-current={grid ? 'page' : undefined} href={href({ kieu: 'luoi' })}>
+            ⊞　Lưới ảnh
           </a>
           {events.length > 0 && (
             <Show
@@ -145,31 +172,41 @@ export default async function Archive({
           <option value="anh">Có ảnh</option>
           <option value="video">Có video</option>
         </select>
-        <select aria-label="Thứ tự" name="thu" defaultValue={newest ? 'moi' : ''}>
-          <option value="">Cũ đến mới</option>
+        <input name="kieu" type="hidden" value={grid ? 'luoi' : ''} />
+        <select aria-label="Chủ đề" name="chu-de" defaultValue={topic}>
+          <option value="">Tất cả chủ đề</option>
+          {Array.from(new Set(entries.flatMap((x) => x.tags))).map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+        <select aria-label="Thứ tự" name="thu" defaultValue={newest ? 'moi' : 'cu'}>
+          <option value="cu">Cũ đến mới</option>
           <option value="moi">Mới đến cũ</option>
         </select>
-        <input type="hidden" name="nam" value={year} />
+        <select name="nam" aria-label="Năm hoặc giai đoạn" defaultValue={year}>
+          <option value="">Mọi năm</option>
+          {periods.map((y) => (
+            <option key={y} value={y}>
+              {y.replace('9999', 'nay')}
+            </option>
+          ))}
+          {years.map((y) => (
+            <option key={y}>{y}</option>
+          ))}
+        </select>
         <button>Lọc tư liệu</button>
-        {(q || year || kind || newest) && <a href={base}>Đặt lại</a>}
+        {(q || year || kind || !newest || topic) && <a href={base}>Đặt lại</a>}
       </form>
-      <div className="layout28">
-        <aside>
-          <nav aria-label="Các năm">
-            <strong>
-              <Clock3 size={16} /> Dòng thời gian
-            </strong>
-            <a aria-current={!year ? 'page' : undefined} href={href({ nam: '' })}>
-              Tất cả <span>{pool.length}</span>
-            </a>
-            {years.map((y) => (
-              <a key={y} aria-current={year === y ? 'page' : undefined} href={href({ nam: y })}>
-                {y}
-                <span>{pool.filter(([e]) => e.date.startsWith(y)).length}</span>
-              </a>
-            ))}
-          </nav>
-        </aside>
+      <nav className="eras33" aria-label="Giai đoạn">
+        {['', ...periods].map((y) => (
+          <a key={y} href={href({ nam: y })} aria-current={year === y ? 'page' : undefined}>
+            {y.replace('9999', 'nay').replace('-', ' – ') || 'Tất cả'}{' '}
+            <span>{pool.filter(([e]) => inside(e.date, y)).length}</span>
+          </a>
+        ))}
+        <b>{events.length} mốc tư liệu</b>
+      </nav>
+      <div className={'layout28 journey33 ' + (grid ? 'tiles32' : 'axis33')}>
         <div>
           {events.slice((page - 1) * 10, page * 10).map((es, i) => {
             const e = pick(es),
@@ -177,6 +214,9 @@ export default async function Archive({
               url = href({ xem: e.id, trang: page })
             return (
               <article id={'moc-' + key(e)} key={e.id}>
+                <strong className="year33" aria-hidden="true">
+                  {e.date.slice(0, 4)}
+                </strong>
                 <div className="date28">
                   <time dateTime={e.date}>{display(e.date)}</time>{' '}
                   {e.eventDate ? 'Sự kiện' : 'Ngày đăng'}
@@ -199,6 +239,9 @@ export default async function Archive({
                         {e.kind === 'video' ? <Film size={17} /> : <Images size={17} />} {label(e)}
                       </span>
                     </a>
+                    {photos.length > 0 && e.kind === 'anh' && (
+                      <Zoom photos={photos.map((x) => x.src)} title={e.title} />
+                    )}
                     {photos.length > 1 && (
                       <div className="strip28">
                         {photos.slice(1, 5).map((m) => (
@@ -211,7 +254,9 @@ export default async function Archive({
                   </div>
                   <div>
                     <h2>
-                      <a href={url}>{e.title}</a>
+                      <a href={url}>
+                        <Label text={e.title} />
+                      </a>
                     </h2>
                     {e.info && e.info !== e.title && <p>{e.info}</p>}
                     <div className="actions28">
@@ -245,6 +290,22 @@ export default async function Archive({
           )}
         </div>
       </div>
+      {!grid && photos33.length > 0 && (
+        <section className="album33">
+          <h2>
+            Ảnh truyền thống <a href={href({ kieu: 'luoi', loai: 'anh' })}>Xem lưới ảnh →</a>
+          </h2>
+          <div>
+            {photos33.map(({ it, e, n }, i) => (
+              <div key={i}>
+                <img src={it.src} alt={it.alt || e.title} loading="lazy" />
+                <Zoom title={e.title} photos={[it.src]} />
+                <a href={href({ xem: e.id, trang: Math.floor(n / 10) + 1 })}>{display(e.date)}</a>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </section>
   )
 }

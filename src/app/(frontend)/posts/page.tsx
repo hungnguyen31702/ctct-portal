@@ -1,3 +1,4 @@
+import {Label} from '@/edition32/Label'
 import type { Metadata } from 'next/types'
 
 import { Media } from '@/components/Media'
@@ -121,7 +122,7 @@ export default async function Page({
               </time>
             )}
           </div>
-          <h3>{p.title}</h3>
+          <h3><Label text={p.title}/></h3>
           {type !== 'brief' && intro && !p.title.toLowerCase().includes(intro.toLowerCase()) && (
             <p>{intro}</p>
           )}
