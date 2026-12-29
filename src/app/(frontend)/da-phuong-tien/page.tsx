@@ -127,6 +127,7 @@ export default async function Archive({
   }
   return (
     <section className="wrap7 arc28">
+      <a href="/hanh-trinh-283?tab=kho">← Hành trình 283 · Kho tư liệu</a>
       <div className="rail28">
         <div>
           <small>Lữ đoàn PPK 283　 /　 Tư liệu ảnh và phim</small>

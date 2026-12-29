@@ -1,4 +1,4 @@
-let map33, pins33
+let map33, pins33, line35
 function draw33() {
   const el = $('geo')
   if (map33?.getContainer() !== el) {
@@ -23,9 +23,9 @@ function draw33() {
         { animate: false },
       )
     regional()
-    const density = () => el.classList.toggle("wide33", m.getZoom() < 6.6)
+    const density = () => el.classList.toggle('wide33', m.getZoom() < 6.6)
     density()
-    m.on("zoomend", density)
+    m.on('zoomend', density)
     $('local33').onclick = regional
     $('all33').onclick = () =>
       m.fitBounds([
@@ -83,11 +83,12 @@ function draw33() {
       ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', osm],
       [
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        'Tiles © Esri · Maxar · Earthstar Geographics',
+        '<a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener noreferrer">Powered by Esri</a> · Vantor, Earthstar Geographics, GIS User Community',
       ],
       ['https://tile.opentopomap.org/{z}/{x}/{y}.png', osm + ' · SRTM · © OpenTopoMap (CC BY-SA)'],
     ]
-    let tiles,
+    let overlays = [],
+      tiles,
       allowed = false
     m.attributionControl.addAttribution('Natural Earth')
     const select = $('layer33')
@@ -103,7 +104,11 @@ function draw33() {
         select.selectedIndex = 0
         return
       }
+      for (const layer of overlays) m.removeLayer(layer)
+      overlays = []
       if (tiles) m.removeLayer(tiles)
+      el.classList.toggle('hybrid35', i === 2)
+      line35?.setStyle({ color: i === 2 ? '#ffe294' : '#2f5238' })
       $('msg33').textContent = ''
       if (!i) {
         local.addTo(m)
@@ -116,7 +121,12 @@ function draw33() {
       m.attributionControl.removeAttribution('Natural Earth')
       m.setMaxZoom(17)
       const [url, attribution] = sources[i]
-      const t = (tiles = L.tileLayer(url, { attribution, referrerPolicy: 'origin', maxZoom: 17 }))
+      const t = (tiles = L.tileLayer(url, {
+        attribution,
+        referrerPolicy: i === 1 ? 'origin' : 'no-referrer',
+        maxZoom: 17,
+        zIndex: 1,
+      }))
       let fails = 0
       t.on('tileerror', () => {
         if (m.hasLayer(t) && ++fails >= 3) {
@@ -126,6 +136,29 @@ function draw33() {
         }
       })
       t.addTo(m)
+      if (i === 2) {
+        const credit = 'Esri, HERE, Garmin · ' + osm
+        const base = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/'
+        for (const [index, name] of [
+          'World_Transportation',
+          'World_Boundaries_and_Places',
+        ].entries()) {
+          const layer = L.tileLayer(base + name + '/MapServer/tile/{z}/{y}/{x}', {
+            attribution: credit,
+            referrerPolicy: 'no-referrer',
+            maxZoom: 17,
+            zIndex: 2 + index,
+          })
+          let errors = 0
+          layer.on('tileerror', () => {
+            if (tiles !== t || !m.hasLayer(layer) || ++errors < 3) return
+            m.removeLayer(layer)
+            $('msg33').textContent = 'Một số nhãn hoặc đường chưa tải được. Đang giữ ảnh vệ tinh.'
+          })
+          overlays.push(layer)
+          layer.addTo(m)
+        }
+      }
     }
     pins33 = L.layerGroup().addTo(m)
   }
@@ -140,7 +173,7 @@ function draw33() {
       active = d.id === focusId,
       p = areas[name].slice().reverse()
     route.push(p)
-    if (active && !m.getBounds().pad(-0.08).contains(p)) m.panTo(p)
+
     const pin = L.marker(p, {
       title: name,
       zIndexOffset: active ? 900 : 0,
@@ -159,29 +192,24 @@ function draw33() {
     }).addTo(pins33)
     pin.on('click', () => {
       pick(d.id)
-      const box = document.createElement('div')
-      box.textContent = name + ' · ' + rows.length + ' hồ sơ'
-      for (const item of rows) {
-        const b = document.createElement('button')
-        b.textContent = item.title + (item.demo ? ' (mẫu)' : '')
-        b.onclick = () => pick(item.id)
-        box.append(b)
-      }
-      L.popup({ offset: [0, -10] })
-        .setLatLng(p)
-        .setContent(box)
-        .openOn(m)
+      focus38(name)
     })
   })
+  line35 = null
   if (route.length > 1)
-    L.polyline(route, { color: '#a55b23', dashArray: '5 6', weight: 2, interactive: false }).addTo(
-      pins33,
-    )
-  $('legend33').innerHTML = types
-    .map((v, i) =>
-      group.some((d) => d.type === v)
-        ? '<span><i style="background:' + colors[i] + '"></i>' + v + '</span>'
-        : '',
-    )
-    .join('')
+    line35 = L.polyline(route, {
+      color: el.classList.contains('hybrid35') ? '#ffe294' : '#2f5238',
+      dashArray: '5 6',
+      weight: 2,
+      interactive: false,
+    }).addTo(pins33)
+  $('legend33').innerHTML =
+    '<span><i style="background:#2f5238"></i>Tất cả</span>' +
+    types
+      .map((v, i) =>
+        group.some((d) => d.type === v)
+          ? '<span><i style="background:' + colors[i] + '"></i>' + v + '</span>'
+          : '',
+      )
+      .join('')
 }

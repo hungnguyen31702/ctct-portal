@@ -1,3 +1,4 @@
+import { Inbox } from '@/mail36/Inbox'
 import Import29 from '@/import29/Import29'
 import { files } from '@/app/(frontend)/da-phuong-tien/catalog'
 import { portalLabel } from '@/ctct/portalLabel'
@@ -105,7 +106,7 @@ export async function Nav65() {
   const { user } = await staff()
   if (!user) return null
   return (
-    <nav className="nav7"><a href="/admin/kiem-duyet?ban=url">Nhập từ URL</a><a href="/admin/kiem-duyet?ban=283">Thao trường &amp; dân vận</a>
+    <nav className="nav7">{canReview(user)&&<a href="/admin/kiem-duyet?ban=hop-thu">Hòm thư hỏi – đáp</a>}<a href="/admin/kiem-duyet?ban=url">Nhập từ URL</a><a href="/admin/kiem-duyet?ban=283">Thao trường &amp; dân vận</a>
       <a href="/admin">
         <LayoutDashboard /> Tổng quan
       </a>
@@ -156,6 +157,10 @@ export async function Panel({
   if (!user) redirect('/admin/login')
   const reviewer = canReview(user),
     p = (await searchParams) || {}
+  if(mode==='review'&&p.ban==='hop-thu'){
+    if(!reviewer)redirect('/admin')
+    return <Inbox/>
+  }
   if(mode==='review'&&p.ban==='url') return <Import29/>
   if(mode==='review'&&p.ban==='283') return <iframe style={{width:'100%',height:'90vh',border:0}} title="Điều hành 283" src="/ct27/index.html#admin"/>
   if (mode === 'report' && !reviewer) redirect('/admin')

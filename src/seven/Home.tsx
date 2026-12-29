@@ -1,15 +1,33 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import '@/home39/home.css'
 import { feed, pretty } from './feed8'
-import { News, Topics, Count } from '@/edition32/News'
-import { Label } from '@/edition32/Label'
+import { Front } from '@/new38/Front'
+import { getEpisodes } from '@/ctct/radio/episodes'
+
 import { resources } from '@/edition32'
 import type { ArchiveBlock } from '@/payload-types'
-import { documents, extension } from '@/ctct/docs'
+import { documents } from '@/ctct/docs'
 import { portalLabel } from '@/ctct/portalLabel'
-import { Target, MapPin, PenLine, Film, FileText, Download } from 'lucide-react'
+import { MapPin, Star } from 'lucide-react'
 import Link from 'next/link'
 import './news8.css'
 export async function Home({ selected }: { selected?: ArchiveBlock['selectedDocs'] }) {
-  const [all, docs] = await Promise.all([feed(), documents()])
+  const db = await getPayload({ config })
+  const [all, docs, episodes, exam] = await Promise.all([
+    feed(),
+    documents(),
+    getEpisodes(true),
+    db.find({
+      collection: 'de-thi',
+      where: { active: { equals: true } },
+      sort: '-id',
+      limit: 1,
+      depth: 0,
+      select: { pass: true },
+    }),
+  ])
+  const pass = exam.docs[0]?.pass
   const pins = (selected || []).map((d) =>
     typeof d.value === 'object' && d.value ? d.value.id : d.value,
   )
@@ -35,6 +53,9 @@ export async function Home({ selected }: { selected?: ArchiveBlock['selectedDocs
               ? 'Thi đua'
               : x.tags.find((v) => !/^tin /i.test(v)) || 'Hoạt động'
       return {
+        id: x.id,
+        minutes: x.minutes,
+        summary: x.summary,
         slug,
         tag,
         date: pretty(x.date),
@@ -44,111 +65,124 @@ export async function Home({ selected }: { selected?: ArchiveBlock['selectedDocs
         rank: pins.includes(x.id) ? 100 : (x.image ? 4 : 0) + (x.unit ? 2 : 0),
       }
     })
+  const unique = [...new Map(pool.map((x) => [x.id, x])).values()]
+  const lead = [...unique]
+    .sort(
+      (a, b) => b.rank - a.rank || (a.rank === 100 ? pins.indexOf(a.id) - pins.indexOf(b.id) : 0),
+    )
+    .slice(0, 4)
+  const stories = [...lead, ...unique.filter((x) => !lead.includes(x)).slice(0, 3)]
+  const today = new Date(Date.now() + 25200000).toISOString().slice(0, 10)
   const items = resources().filter((x) => !x.demo)
+  const samples = resources().filter((x) => x.demo && /^m\d+$/.test(x.id))
+  const sims = resources().filter((x) => x.kind === 'sim').length
+  const archive = all.filter((x) => x.album || x.video)
   return (
-    <div className="wrap7 home32">
-      <News pool={[...pool].sort((a, b) => b.rank - a.rank).slice(0, 6)} />
-      <h2>Các phân hệ trọng tâm</h2>
-      <div className="quick32">
-        {(
-          [
-            [
-              '/thao-truong-so',
-              Target,
-              'Thao trường số',
-              'Thực hành xử lý tình huống',
-              'Vào thực hành',
-            ],
-            [
-              '/dan-van',
-              MapPin,
-              'Dấu chân Bộ đội Cụ Hồ',
-              'Hồ sơ dân vận và theo dõi sau bàn giao',
-              'Xem bản đồ',
-            ],
-            [
-              '/kiem-tra',
-              PenLine,
-              'Kiểm tra nhận thức',
-              'Đề kiểm tra và lịch sử làm bài',
-              'Làm bài kiểm tra',
-            ],
-            [
-              '/da-phuong-tien',
-              Film,
-              'Hành trình 283',
-              'Tư liệu ảnh, phim và các dấu mốc',
-              'Xem tư liệu',
-            ],
-          ] as const
-        ).map(([url, Icon, t, p, a]) => (
-          <Link key={url} href={url}>
-            <strong>
-              <Icon />
-              {t}
-            </strong>
-            <p>{p}</p>
-            <b>{a}　→</b>
-          </Link>
-        ))}
-      </div>
-      <div className="bottom32">
-        <Topics
-          data={['giao-duc-chinh-tri', 'phap-luat', 'guong-dien-hinh'].flatMap((slug) =>
-            pool.filter((x) => x.slug === slug).slice(0, 3),
-          )}
+    <div className="home32 cover39">
+      <div className="wrap7">
+        <Front
+          stories={stories}
+          episode={
+            episodes[0] ? { title: episodes[0].title, id: String(episodes[0].id) } : undefined
+          }
+          overdue={items
+            .filter((item) => {
+              const d = item as typeof item & { date?: string; checks?: Record<number, unknown> }
+              if (d.kind !== 'map' || !d.date) return false
+              return [3, 6, 12].some((m) => {
+                const dt = new Date(d.date! + 'T00:00:00Z')
+                if (!isFinite(+dt)) return false
+                const day = dt.getUTCDate()
+                dt.setUTCMonth(dt.getUTCMonth() + m, 1)
+                dt.setUTCDate(
+                  Math.min(
+                    day,
+                    new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate(),
+                  ),
+                )
+                return !d.checks?.[m] && dt.toISOString().slice(0, 10) <= today
+              })
+            })
+            .map((x) => x.place || '')}
         />
-        <section>
-          <h2>
-            Tài liệu & văn bản mới<Link href="/tai-lieu">Kho tài liệu →</Link>
-          </h2>
-          {docs.slice(0, 4).map((d) => {
-            const f = d.files[0]
-            return (
-              <div className="doc32" key={d.href}>
-                <FileText />
-                <Link href={d.href}>
-                  <b>
-                    <Label text={d.title} />
-                  </b>
-                  <small>
-                    {[
-                      extension(f),
-                      d.code,
-                      d.subject,
-                      pretty(d.date),
-                      f.filesize ? Math.ceil(f.filesize / 1024) + ' KB' : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </small>
-                </Link>
-                <a
-                  title="Tải tệp"
-                  aria-label={'Tải ' + d.title}
-                  href={f.url!}
-                  download={f.filename || true}
-                >
-                  <Download />
-                </a>
-              </div>
-            )
-          })}
-          {!docs.length && <p>Chưa có tài liệu được xuất bản.</p>}
-        </section>
       </div>
-      <div className="stats32">
-        {[
-          [pool.length, 'Tin bài'],
-          [docs.length, 'Tài liệu'],
-          [items.filter((x) => x.kind === 'sim').length, 'Tình huống ngoài bộ mẫu'],
-          [items.filter((x) => x.kind === 'map').length, 'Hồ sơ dân vận thực tế'],
-        ].map(([v, t]) => (
-          <div key={t}>
-            <Count n={Number(v)} /> {t}
+      <section className="modules39">
+        <div className="wrap7">
+          <h2>CÁC PHÂN HỆ TRỌNG TÂM</h2>
+          <p>Hệ thống các phần mềm và ứng dụng nghiệp vụ</p>
+          <div className="tiles39">
+            {[
+              [
+                '/thao-truong-so',
+                'Thao trường số',
+                'Xử lý tình huống, điều hành sinh hoạt và thảo luận nhóm.',
+                'Thực hành ngay',
+              ],
+              [
+                '/dan-van',
+                'Dấu chân Bộ đội Cụ Hồ',
+                'Bản đồ hoạt động dân vận, giúp dân và theo dõi sau bàn giao.',
+                'Xem bản đồ',
+              ],
+              [
+                '/kiem-tra',
+                'Kiểm tra nhận thức',
+                pass
+                  ? 'Ôn luyện và làm bài. Mức đạt của đề mới nhất.'
+                  : 'Ôn luyện, kiểm tra và xem lại kết quả.',
+                'Làm bài kiểm tra',
+              ],
+              [
+                '/hanh-trinh-283',
+                'Hành trình 283',
+                'Biên niên lịch sử và truyền thống hơn 60 năm của Lữ đoàn.',
+                'Khám phá tư liệu',
+              ],
+            ].map(([url, t, desc, cta], i) => (
+              <Link href={url} key={url}>
+                <small>{t}</small>
+                <strong>{t}</strong>
+                <p>{desc}</p>
+                <b>{cta}　→</b>
+                {i === 1 && (
+                  <div className="pin39">
+                    <MapPin />
+                  </div>
+                )}
+                {i === 2 && !!pass && (
+                  <span style={{ background: 'conic-gradient(#204662 ' + pass + '%,#d3d5ce 0)' }}>
+                    <em>{pass}%</em>
+                  </span>
+                )}
+                {i === 3 && (
+                  <img src={archive.find((x) => x.image)?.image || '/heritage38/unit.jpg'} alt="" />
+                )}
+              </Link>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </section>
+      <section className="numbers39">
+        <div className="wrap7">
+          <strong>
+            <Star fill="currentColor" /> THỐNG KÊ HOẠT ĐỘNG
+          </strong>
+          {[
+            [unique.length, 'Tin bài'],
+            [docs.length, 'Tài liệu'],
+            [sims, 'Tình huống'],
+            [items.filter((x) => x.kind === 'map').length, 'Hồ sơ dân vận'],
+            [samples.length, 'Hồ sơ dân vận mẫu'],
+            [archive.length, 'Mốc Hành trình 283'],
+          ]
+            .filter(([v]) => Number(v) > 0)
+            .map(([v, t]) => (
+              <span key={t}>
+                <b>{v}</b> {t}
+              </span>
+            ))}
+        </div>
+      </section>
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 import { files } from '@/app/(frontend)/da-phuong-tien/catalog'
 import { extension } from '@/ctct/docs'
 import { isAudio } from '@/ctct/radio/mp3'
-import { portalLabel } from '@/ctct/portalLabel'
+import { portalLabel, words } from '@/ctct/portalLabel'
 export const day8 = (s: string) =>
   new Date(new Date(s).getTime() + 25200000).toISOString().slice(0, 10)
 export const pretty = (s: string) => s.split('-').reverse().join('/')
@@ -67,7 +67,8 @@ export async function feed(start?: string, end?: string) {
           date,
           image,
           tags,
-          summary: p.meta?.description || '',
+          minutes: Math.max(1, Math.ceil(words(p.content?.root).split(/\s+/).length / 220)),
+          summary: (p.meta?.description || words(p.content?.root)).slice(0, 320),
           actions,
           doc,
           audio,

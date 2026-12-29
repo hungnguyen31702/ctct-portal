@@ -135,7 +135,51 @@
     animation: none;
   }
 }
-.wide33 .city33 { display: none }
-.wide33 .pin33 b { font-size: 11px; padding: 3px 5px; top: 0 }
-.wide33 .pin33 i { transform: scale(.65) }
-.wide33 .sea33 { font-size: 11px; transform-origin: center; }
+.wide33 .city33 {
+  display: none;
+}
+.wide33 .pin33 b {
+  font-size: 11px;
+  padding: 3px 5px;
+  top: 0;
+}
+.wide33 .pin33 i {
+  transform: scale(0.65);
+}
+.wide33 .sea33 {
+  font-size: 11px;
+  transform-origin: center;
+}
+
+#geo.hybrid35 {
+  background: #273226;
+}
+#geo.hybrid35 .pin33 i {
+  background: #851b1b !important;
+  border: 3px solid #ffedba;
+  outline: 1px solid #be8f43;
+}
+#geo.hybrid35 .hot33 i {
+  outline: 4px solid #e7b045;
+}
+#geo.hybrid35 .pin33 b {
+  background: #6b1313;
+  color: #fffaec;
+  border: 1px solid #e8c785;
+  box-shadow: 0 2px 7px #1f1009a6;
+}
+#geo.hybrid35 .hot33 b {
+  border-color: #ffe6a3;
+  box-shadow: 0 0 9px #f2b63dba;
+}
+#geo.hybrid35 .sea33 {
+  color: white;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 2px #000;
+}
+#geo.hybrid35 .leaflet-control-attribution {
+  max-width: min(420px, 60vw);
+  white-space: normal;
+  line-height: 1.25;
+}

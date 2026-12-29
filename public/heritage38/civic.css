@@ -1,0 +1,257 @@
+.civic38 {
+  --moss: #2f5238;
+}
+.civic38 :is(h1, h2, h3, small, a) {
+  color: var(--moss);
+}
+.civic38 button:hover,
+.civic38 #reset38,
+.civic38 #layer33,
+.civic38 .hot33 b,
+.civic38 .line button:last-child {
+  background: var(--moss);
+  color: white;
+}
+.civic38 .pin33 i {
+  background: #2f5238 !important;
+}
+.civic38 .geoGrid {
+  grid-template-columns: 1.3fr 1fr;
+  align-items: stretch;
+}
+.civic38 .geoGrid > div:first-child,
+.civic38 .map33,
+.civic38 #info .box {
+  display: flex;
+  flex-direction: column;
+}
+.civic38 .map33,
+.civic38 .map33 #geo {
+  flex: 1;
+  min-height: 385px;
+}
+.civic38 #info .box {
+  height: 100%;
+  padding: 16px;
+  animation: fade38 0.2s;
+}
+.civic38 #info :is(h2, h3, p) {
+  margin: 5px 0 9px;
+}
+.civic38 #info p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.civic38 #info .pair {
+  max-height: 160px;
+}
+.civic38 #info footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #dbd8cd;
+  margin-top: auto;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.civic38 #info .qr {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  width: 125px;
+}
+.civic38 #info .qr img {
+  width: 76px;
+}
+.checks38 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.civic38 #info .checks38 p {
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 9px;
+  background: #e6eee5;
+}
+.civic38 #info .checks38 p.warn {
+  background: #fae7df;
+  color: #90361c;
+}
+.checks38 b {
+  display: block;
+}
+.civic38 #timeline {
+  margin-top: 25px;
+  overflow: auto;
+}
+#timeline table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  background: #fffcf6;
+  font-size: 14px;
+}
+#timeline :is(th, td) {
+  padding: 9px;
+  border-bottom: 1px solid #e7dfd0;
+}
+#timeline th {
+  background: #e9eee5;
+}
+#timeline tbody {
+  animation: fade38 0.2s;
+  cursor: pointer;
+}
+#timeline tr:is(:hover, .picked38) {
+  background: #f9eed5;
+}
+#timeline input {
+  width: auto;
+}
+#timeline h2 {
+  font-size: 19px;
+}
+@keyframes fade38 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .civic38 .geoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .civic38 .geoGrid {
+    display: block;
+  }
+  .civic38 .geoGrid > div:first-child,
+  .civic38 footer button {
+    display: none;
+  }
+}
+dialog.drawer38[open] {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(490px, 95vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 30px 30px 100px;
+  overflow: auto;
+  background: #fffdf6;
+  color: #213625;
+  border: none;
+  animation: right38 0.25s ease-out;
+  line-height: 1.6;
+  box-shadow: -8px 0 35px #22160633;
+}
+.drawer38::backdrop {
+  background: #12281866;
+}
+.drawer38 h2 {
+  font:
+    700 26px Georgia,
+    serif;
+  margin: 20px 0;
+}
+.drawer38 p {
+  margin: 8px 0 20px;
+}
+.drawer38 button {
+  border: 0;
+  color: white;
+  background: #2f5238;
+  border-radius: 7px;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+@keyframes right38 {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.civic38 .geoGrid > div:first-child {
+  position: relative;
+}
+.civic38 .geoGrid > div:first-child .foot {
+  margin: 0;
+  padding: 4px;
+  position: absolute;
+  top: 100%;
+  font-size: 11px;
+}
+.civic38 #timeline {
+  margin-top: 44px;
+}
+.civic38 .geoGrid > .map33,
+.civic38 .geoGrid #info {
+  min-width: 0;
+}
+.civic38 .geoGrid #info .box {
+  box-sizing: border-box;
+}
+@media (min-width: 901px) {
+  .civic38 .geoGrid {
+    min-height: 510px;
+  }
+  .civic38 .geoGrid #info {
+    display: grid;
+  }
+  .civic38 .geoGrid #info > .box {
+    min-height: 100%;
+  }
+}
+.civic38 #timeline label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.civic38 #timeline input {
+  margin: 0;
+}
+.civic38 main > .line h1 {
+  margin: 2px auto 4px 0;
+}
+.civic38 #info .line {
+  margin: 4px 0;
+}
+.civic38 #info .box > p {
+  margin: 2px 0 7px;
+}
+.civic38 #info .checks38 p {
+  margin: 4px 0 10px;
+}
+.civic38 #info .qr img {
+  height: auto;
+  width: 72px;
+}
+.civic38 #info footer {
+  margin-top: auto;
+}
+.civic38 .geoGrid button,
+.civic38 main > .line :is(input, button, select),
+.civic38 #timeline button {
+  padding: 7px 11px;
+  font-size: 14px;
+}
+.civic38 .geoGrid .leaflet-control-zoom a {
+  color: #2f5238;
+}
+.civic38 #timeline h2 {
+  margin: 6px 0 auto;
+  margin-right: auto;
+}
+.civic38 #timeline .line {
+  margin: 8px 0;
+}
+.civic38 #timeline td {
+  padding: 5px 10px;
+}

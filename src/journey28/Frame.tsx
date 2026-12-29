@@ -29,14 +29,22 @@ export function Frame({ tab, id = '' }: { tab: 'map' | 'sim'; id?: string }) {
         )
       }
     }
+    function key(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
+      }
+    }
     function setup() {
       resize()
+      frame.contentDocument?.addEventListener('keydown', key)
       frame.contentDocument?.addEventListener('click', navigate, true)
     }
     frame.addEventListener('load', setup)
     setup()
     return () => {
       observer?.disconnect()
+      frame.contentDocument?.removeEventListener('keydown', key)
       frame.removeEventListener('load', setup)
       frame.contentDocument?.removeEventListener('click', navigate, true)
     }
@@ -47,7 +55,7 @@ export function Frame({ tab, id = '' }: { tab: 'map' | 'sim'; id?: string }) {
         key={tab + id}
         ref={ref}
         title={tab === 'sim' ? 'Thao trường số' : 'Dấu chân Bộ đội Cụ Hồ'}
-        src={'/ct27/index.html#' + tab + (/^[\w-]+$/.test(id) ? '/' + id : '')}
+        src={'/ct27/index.html?v=41#' + tab + (/^[\w-]+$/.test(id) ? '/' + id : '')}
         allowFullScreen
         style={{ width: '100%', height: '80vh', border: 0, display: 'block' }}
       />

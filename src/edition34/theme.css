@@ -1,0 +1,637 @@
+body:has(.museum34) .ct-main {
+  padding: 0;
+}
+body:has(.museum34) .logo32 {
+  height: 74px;
+  min-height: 0;
+}
+body:has(.museum34) .logo32 img {
+  width: 54px;
+  height: 54px;
+}
+body:has(.museum34) .logo32 b {
+  font-size: 23px;
+}
+body:has(.museum34) .logo32 small {
+  display: none;
+}
+.museum34 {
+  background:
+    radial-gradient(ellipse at 44% 42%, #8b471e88, transparent 35%),
+    radial-gradient(ellipse at 90% 0%, #821c19a6, transparent 50%),
+    radial-gradient(ellipse at 10% 95%, #771914aa, transparent 50%),
+    linear-gradient(125deg, #300909, #1c0706);
+  color: #f9eacd;
+  min-height: calc(100svh - 155px);
+  display: grid;
+  align-items: center;
+  padding: clamp(28px, 4vh, 72px) 0 105px;
+}
+.stage34 {
+  width: min(96%, 1570px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 43fr 46fr 11fr;
+  gap: 3.5%;
+  align-items: center;
+  padding-left: 5%;
+}
+.kicker34,
+.date34,
+.browse34,
+.browse34 a,
+.tags34,
+.steps34 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.kicker34,
+.date34 {
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #e8ba60;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.year34 {
+  font: bold clamp(94px, 9.5vw, 152px)/1 inter32;
+  letter-spacing: -0.06em;
+  background: linear-gradient(#dca444, #7b341a44);
+  background-clip: text;
+  color: transparent;
+  margin: 12px 0 -0.35em;
+}
+body .ct-main .museum34 h1 {
+  color: #ffefd5;
+  font-size: clamp(35px, 3.15vw, 52px);
+  line-height: 1.12;
+  margin: 0 0 17px;
+  text-shadow: 0 3px 18px #240500;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.museum34 .date34 {
+  color: #d6ad92;
+  font-weight: 400;
+}
+.museum34 article p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #f1deca;
+  margin: 18px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.museum34 blockquote {
+  font:
+    italic 18px/1.45 lora32,
+    serif;
+  border-left: 3px solid #e4b355;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+.browse34 {
+  margin: 24px 0 16px;
+  gap: 20px;
+}
+.browse34 a:first-child {
+  border: 1px solid #d1a26980;
+  border-radius: 8px;
+  background: #ffffff10;
+  padding: 11px 17px;
+  font-weight: 600;
+}
+.browse34 a:hover,
+.steps34 button:hover,
+.tags34 a:hover {
+  color: #ffd574;
+}
+.tags34,
+.browse34 a + a {
+  font-size: 13px;
+  color: #dfbc89;
+}
+.tags34 span,
+.stage34 figcaption small {
+  background: #d388321d;
+  border: 1px solid #dcaa5033;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #efc27a;
+}
+.stage34 figure {
+  position: relative;
+  margin: 0 0 30px;
+  min-width: 0;
+}
+.print34,
+.inset34 {
+  display: block;
+  border: 1px solid #bf8e4b;
+  border-radius: 13px;
+  padding: 7px;
+  background: #331010b8;
+  box-shadow: 0 16px 45px #0e000648;
+}
+.stage34 img,
+.stage34 video {
+  width: 100%;
+  aspect-ratio: 1.49;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.stage34 img {
+  filter: sepia(0.34) saturate(0.68);
+  transition: filter 0.3s;
+}
+.stage34 a:hover img {
+  filter: none;
+}
+.inset34 {
+  position: absolute;
+  right: -6%;
+  top: 60%;
+  width: 48%;
+  transform: rotate(1deg);
+}
+.stage34 figcaption {
+  font-size: 13px;
+  color: #d8bca9;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.pair34 figcaption {
+  width: 56%;
+}
+.stage34 figcaption small {
+  display: table;
+  margin-top: 9px;
+}
+.stage34 aside {
+  min-width: 0;
+}
+.rail34 {
+  position: relative;
+  max-height: 49vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #845332 transparent;
+}
+.rail34 button {
+  display: block;
+  width: 100%;
+  text-align: right;
+  position: relative;
+  padding: 14px 29px 14px 0;
+  color: #c99b87;
+  cursor: pointer;
+}
+.rail34 button:after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #ae794480;
+}
+.rail34 button:before {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: #92553b;
+  z-index: 1;
+}
+.rail34 button[aria-current],
+.rail34 button:hover {
+  color: #ffe2a8;
+}
+.rail34 button[aria-current]:before {
+  background: #ffde76;
+  box-shadow:
+    0 0 0 5px #f3b23733,
+    0 0 0 8px #f3b23722,
+    0 0 16px #fcae29;
+}
+.rail34 span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11px;
+}
+.steps34 {
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  margin-top: 15px;
+}
+.steps34 button {
+  padding: 4px;
+  cursor: pointer;
+}
+.steps34 button:disabled {
+  opacity: 0.3;
+}
+.empty34 {
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .stage34 {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 3%;
+    gap: 25px;
+  }
+  .stage34 aside {
+    grid-column: 1/-1;
+  }
+  .rail34 {
+    display: flex;
+  }
+  .rail34 button {
+    min-width: 132px;
+  }
+  .stage34 .inset34 {
+    right: -3%;
+  }
+}
+@media (max-width: 700px) {
+  .stage34 {
+    grid-template-columns: 1fr;
+  }
+}
+.quiz34 {
+  padding: 32px 0 85px;
+  color: #28231c;
+}
+.quiz34 :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.intro34,
+.stats34,
+.quiz34 article,
+.quiz34 nav,
+.quiz34 h2,
+.go34,
+.scroll34 > div,
+.quiz34 aside button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.intro34 {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.intro34 small {
+  color: #79541c;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+}
+body .ct-main .quiz34 h1 {
+  font-size: clamp(29px, 2.5vw, 38px);
+  font-weight: 700;
+  color: #221d19;
+}
+.quiz34 p {
+  color: #665848;
+  font-size: 13px;
+}
+.intro34 p {
+  font-size: 15px;
+}
+.stats34 {
+  flex-wrap: wrap;
+}
+.stats34 div,
+.quiz34 aside > small {
+  border: 1px solid #e9dabb;
+  background: linear-gradient(120deg, #fffdf9, #fff7df);
+  color: #775320;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.stats34 div {
+  min-width: 124px;
+}
+.stats34 b {
+  display: block;
+  font-size: 18px;
+  margin-top: 2px;
+}
+.board34 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.86fr) minmax(330px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.quiz34 nav {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quiz34 nav a,
+.quiz34 article,
+.quiz34 aside,
+.take34,
+.emptyq34 {
+  border: 1px solid #e8dbc4;
+  background: #fffdf9;
+  border-radius: 10px;
+}
+.quiz34 nav a {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 22px;
+}
+.quiz34 nav a:hover,
+.quiz34 article:hover {
+  border-color: #ab793e;
+}
+.quiz34 nav [aria-current],
+.quiz34 .go34 {
+  background: linear-gradient(125deg, #ab2922, #871912);
+  color: #fff;
+}
+body .ct-main .quiz34 :is(h2, h3) {
+  font-family: inter32, Arial, sans-serif !important;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.quiz34 h2 {
+  font-size: 15px;
+  color: #805518;
+  margin: 21px 0 12px;
+  flex-wrap: wrap;
+}
+.quiz34 h2 span {
+  font-weight: 400;
+  text-transform: none;
+  font-size: 13px;
+}
+.quiz34 svg {
+  width: 18px;
+  height: 18px;
+  color: #902017;
+}
+.quiz34 article,
+.scroll34 > div {
+  justify-content: space-between;
+  padding: 13px 14px;
+}
+.quiz34 article {
+  margin-bottom: 9px;
+}
+.quiz34 h3 {
+  font-size: 15px;
+}
+.quiz34 article p,
+.scroll34 p {
+  margin-top: 5px;
+}
+.quiz34 article small {
+  color: #875d26;
+}
+.quiz34 .go34 {
+  gap: 6px;
+  border-radius: 7px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.go34 svg {
+  color: white;
+  width: 15px;
+}
+.quiz34 .go34:hover {
+  background: #6a100a;
+}
+.review34 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.review34 article {
+  margin: 0;
+}
+.quiz34 aside,
+.take34,
+.emptyq34 {
+  padding: 18px;
+}
+.quiz34 aside h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #251e17;
+}
+.quiz34 aside > small {
+  display: block;
+  margin-top: 15px;
+  padding: 9px;
+}
+.scroll34 {
+  max-height: 420px;
+  overflow: auto;
+}
+.scroll34 > div {
+  border-bottom: 1px solid #eadfce;
+  padding: 15px 0;
+}
+.quiz34 [data-ok] {
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #ffebe5;
+  color: #931b10;
+  border: 1px solid #ecc2ba;
+}
+.scroll34 b {
+  white-space: nowrap;
+}
+.quiz34 [data-ok='true'] {
+  background: #ecf8ea;
+  color: #21582c;
+  border-color: #bce2bf;
+}
+.quiz34 aside button {
+  color: #98251b;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.quiz34 .emptyq34 {
+  margin-top: 14px;
+}
+.quiz34 .result34,
+.quiz34 [role='alert'] {
+  padding: 15px;
+  margin: 14px 0;
+  font-size: 16px;
+}
+.take34 > a,
+.quiz34 [role='alert'],
+.emptyq34 a {
+  color: #8d2114;
+}
+.quiz34 .take34 h2 {
+  font-size: 22px;
+}
+.take34 fieldset {
+  margin: 20px 0;
+  border-top: 1px solid #e6d5b4;
+  padding-top: 12px;
+}
+.take34 legend {
+  font-weight: 600;
+  padding-right: 12px;
+}
+.take34 label {
+  display: block;
+  cursor: pointer;
+  border: 1px solid #eadfcd;
+  border-radius: 7px;
+  margin: 6px 0;
+  padding: 10px;
+  accent-color: #8d2114;
+}
+.take34 label:has(input:checked) {
+  background: #fff6dc;
+  border-color: #bc8d3c;
+}
+.mini34 {
+  position: fixed;
+  z-index: 55;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(110deg, #511c18, #381513);
+  border: 1px solid #8d5736;
+  color: #ffdfa2;
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 7px 24px #18060335;
+  font:
+    13px inter32,
+    Arial;
+  max-width: 97vw;
+  width: max-content;
+}
+.mini34.light34 {
+  background: #fffbef;
+  color: #4e2819;
+  border-color: #d9b975;
+}
+.mini34 a {
+  max-width: 230px;
+  color: inherit;
+  min-width: 0;
+}
+.mini34 a > span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.mini34 small {
+  font-size: 11px;
+}
+.mini34 svg {
+  width: 17px;
+  height: 17px;
+}
+.mini34 img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.mini34 button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: inherit;
+}
+.mini34 .listen34 {
+  border-radius: 50%;
+  padding: 8px;
+  background: #edc264;
+  color: #491613;
+}
+.mini34 .listen34 svg {
+  fill: currentColor;
+}
+.mini34 input {
+  accent-color: #d5a439;
+  vertical-align: middle;
+}
+.bar34 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  align-items: center;
+}
+.bar34 canvas {
+  width: 220px;
+  height: 24px;
+  grid-column: 1/-1;
+}
+.mini34 label {
+  white-space: nowrap;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .review34 {
+    grid-template-columns: 1fr;
+  }
+  .bar34 {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .board34 {
+    grid-template-columns: 1fr;
+  }
+  .mini34 label,
+  .mini34 img {
+    display: none;
+  }
+}
+body .ct-main .museum34 h1 {
+  font-weight: 700;
+}
+.stage34 button.inset34 {
+  cursor: pointer;
+}
+.inset34 span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #2f130dec;
+  border-radius: 4px;
+  color: #ffe0a2;
+  font-size: 12px;
+  padding: 4px 7px;
+}
+body:has(.quiz34) .ct-main {
+  min-height: calc(100svh - 180px);
+  background: linear-gradient(#fffcf5, #faf9f5);
+}

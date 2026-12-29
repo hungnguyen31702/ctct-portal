@@ -17,8 +17,12 @@ import {
   Clock3,
   UserRound,
   Bell,
+  Mail,
 } from 'lucide-react'
 import '@/edition32/ui.css'
+import '@/mail36/mail.css'
+import '@/new38/style.css'
+import '@/search42/lookup.css'
 const nav = [
   ['/', 'Trang chủ', House],
   ['/posts', 'Tin đơn vị', Newspaper],
@@ -28,7 +32,7 @@ const nav = [
   ['/thao-truong-so', 'Thao trường số', Target],
   ['/dan-van', 'Dấu chân Bộ đội Cụ Hồ', MapPin],
   ['/kiem-tra', 'Kiểm tra nhận thức', PenLine],
-  ['/da-phuong-tien', 'Hành trình 283', Film],
+  ['/hanh-trinh-283', 'Hành trình 283', Film],
 ] as const
 export function HeaderClient({ day }: { day: string }) {
   const router = useRouter(),
@@ -36,6 +40,7 @@ export function HeaderClient({ day }: { day: string }) {
     dialog = useRef<HTMLDialogElement>(null),
     [now, set] = useState<Date>(),
     [user, login] = useState('')
+  const lookup = path.replace(/\/+$/, '') === '/tra-cuu'
   useEffect(() => {
     const tick = () => set(new Date())
     tick()
@@ -48,6 +53,7 @@ export function HeaderClient({ day }: { day: string }) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         dialog.current?.showModal()
+        dialog.current?.querySelector('input')?.select()
       }
     }
     window.addEventListener('keydown', key)
@@ -90,12 +96,17 @@ export function HeaderClient({ day }: { day: string }) {
             <b>SỔ TAY SỐ 283</b>Thông tin và công tác chính trị nội bộ
           </div>
         </Link>
-        <button className="trigger32" onClick={() => dialog.current?.showModal()}>
-          <Search />
-          Tìm văn bản, tin bài, bản thu… <kbd>Ctrl K</kbd>
-          <b>Tìm kiếm</b>
-        </button>
+        {!lookup && (
+          <button className="trigger32" onClick={() => dialog.current?.showModal()}>
+            <Search />
+            Tìm văn bản, tin bài, bản thu… <kbd>Ctrl K</kbd>
+            <b>Tìm kiếm</b>
+          </button>
+        )}
         <div>
+          <Link href="/hom-thu-gop-y" className="mail36link">
+            <Mail /> Hòm thư hỏi – đáp
+          </Link>
           <Link href={user ? '/admin/account' : '/admin/login'}>
             <UserRound />
             {user || 'Đăng nhập'}
@@ -113,9 +124,14 @@ export function HeaderClient({ day }: { day: string }) {
               href={url}
               key={url}
               aria-current={
-                path === url || path.startsWith(url + '/') || (url === '/' && path === '/home')
-                  ? 'page'
-                  : undefined
+                lookup
+                  ? undefined
+                  : (url === '/hanh-trinh-283' && path === '/da-phuong-tien') ||
+                      path === url ||
+                      path.startsWith(url + '/') ||
+                      (url === '/' && path === '/home')
+                    ? 'page'
+                    : undefined
               }
             >
               <Icon />

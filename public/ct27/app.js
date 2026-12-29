@@ -304,13 +304,27 @@ let zoom = 1,
   group = [],
   focusId
 function atlas(id) {
-  const data = items.filter((x) => x.kind === 'map')
+  document.body.classList.add('civic38')
+  only38 = false
+  province38 = ''
+  const copies = new Map()
+  const data = items.filter((x) => {
+    if (x.kind !== 'map') return false
+    if (!x.demo) return true
+    const key = JSON.stringify([x.date, x.place, x.title, x.type])
+    if (examples.includes(x) && copies.has(key)) {
+      if (id === x.id) id = copies.get(key)
+      return false
+    }
+    copies.set(key, x.id)
+    return true
+  })
   app.innerHTML =
-    '<small>HÀNH TRÌNH DÂN VẬN　/　283</small><div class="line"><h1>Dấu chân Bộ đội Cụ Hồ</h1>' +
+    '<small>HÀNH TRÌNH DÂN VẬN　/　BẢN ĐỒ TÁC NGHIỆP</small><div class="line"><h1>Dấu chân Bộ đội Cụ Hồ <small>Bản đồ tác nghiệp hiện hành</small></h1>' +
     btn('Trình chiếu', 'play()') +
     btn('Toàn màn hình', 'full()') +
     btn('In hồ sơ / PDF', 'print()') +
-    '</div><div class="line hideprint"><input id="q" placeholder="Tìm địa phương, hoạt động"><select id="yr">' +
+    '</div><details class="filter41 hideprint"><summary>Bộ lọc</summary><div class="line"><input id="q" placeholder="Tìm địa phương, hoạt động"><select id="yr">' +
     opts([
       'Mọi năm',
       ...new Set(
@@ -326,22 +340,28 @@ function atlas(id) {
     opts(['Mọi địa bàn', ...Object.keys(areas)]) +
     '</select><select id="status">' +
     opts(['Tất cả hồ sơ', 'Cần theo dõi', 'Chỉ thực tế', 'Chỉ giả lập']) +
-    '</select></div><div class="grid geoGrid"><div><div class="map33"><div class="tools33 hideprint"><select aria-label="Lớp bản đồ" id="layer33"><option>Nội bộ</option><option>Bản đồ đường</option><option>Vệ tinh</option><option>Địa hình</option></select><button id="all33">Toàn quốc</button><button id="local33">Khu vực</button><button id="expand33">Phóng rộng</button></div><div id="geo" aria-label="Bản đồ hoạt động dân vận"></div><div class="legend33" id="legend33"></div><small id="coords33"></small></div><div role="status" id="msg33"></div><p class="foot">Ghim đại diện theo tỉnh. Nét đứt nối các địa bàn, không biểu thị lộ trình. Nền khái quát, không dùng để xác định địa giới hoặc chủ quyền.</p><div class="list" id="timeline"></div></div><div id="info"></div></div>'
+    '</select></div></details><div class="grid geoGrid"><div><div class="map33"><div class="tools33 hideprint"><select aria-label="Lớp bản đồ" id="layer33"><option>Nội bộ</option><option>Bản đồ đường</option><option>Vệ tinh</option><option>Địa hình</option></select><button id="all33">Toàn quốc</button><button id="local33">Khu vực</button><button id="expand33">Phóng rộng</button></div><div id="geo" aria-label="Bản đồ hoạt động dân vận"></div><div class="legend33" id="legend33"></div><small id="coords33"></small></div><div role="status" id="msg33"></div><p class="foot">Ghim đại diện theo tỉnh. Nét đứt nối các địa bàn, không biểu thị lộ trình. Nền khái quát, không dùng để xác định địa giới hoặc chủ quyền.</p></div><div id="info"></div></div><section id="timeline" class="hideprint"></section>'
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
-  function filter() {
+  function filter(ev) {
+    if (ev?.target === $('region')) province38 = $('region').selectedIndex ? $('region').value : ''
     group = data
       .filter(
         (d) =>
           norm(d.place + ' ' + d.title).includes(norm($('q').value)) &&
           (!$('yr').selectedIndex || d.date.startsWith($('yr').value)) &&
           (!$('kind').selectedIndex || d.type === $('kind').value) &&
-          (!$('region').selectedIndex || d.place === $('region').value) &&
+          (!only38 || follow(d).some((x) => x.label === 'Quá hạn')) &&
           [true, needs(d), !d.demo, !!d.demo][$('status').selectedIndex],
       )
       .sort((a, b) => b.date.localeCompare(a.date))
-    pick(group.find((d) => d.id === id)?.id || group[0]?.id)
+    const matches = group.filter((d) => !province38 || d.place === province38)
+    const first = matches.find((d) => d.id === (id || focusId)) || matches[0]
+    const all = !!ev && !province38
+    pick(first?.id, all)
+    if (ev && province38) focus38(province38)
     id = ''
   }
+  refresh41 = filter
   for (const k of ['q', 'yr', 'kind', 'region', 'status']) $(k).oninput = filter
   filter()
 }
@@ -355,11 +375,15 @@ function play() {
   if (!group.length) return
   $('app').querySelector('button').textContent = 'Tạm dừng'
   auto = setInterval(() => {
-    if (group.length) pick(group[(group.findIndex((x) => x.id === focusId) + 1) % group.length].id)
+    if (group.length) {
+      const d = group[(group.findIndex((x) => x.id === focusId) + 1) % group.length]
+      pick(d.id)
+      focus38(d.place)
+    }
   }, 9000)
 }
 function draw() {
-  if(window.L && window.draw33) return draw33()
+  if (window.L && window.draw33) return draw33()
   const point = (p) => [(areas[p][0] - 101) * 30, (24 - areas[p][1]) * 32]
   const [x, y] = point(get(focusId)?.place || 'Hà Tĩnh'),
     v =
@@ -424,21 +448,21 @@ function illustration(n) {
     '<text x="15" y="216" font-size="12">MINH HỌA GIẢ LẬP</text></svg>'
   )
 }
-function pick(id) {
+let refresh41
+function pick(id, all = false) {
   focusId = id
+  if (get(id) && !all) province38 = get(id).place
+  $('region').selectedIndex = province38 ? Object.keys(areas).indexOf(province38) + 1 : 0
   draw()
-  $('timeline').innerHTML = group
-    .map((d) =>
-      btn(
-        date(d.date) + ' · ' + d.place + ' · ' + d.title + (d.demo ? ' (mẫu)' : ''),
-        "pick('" + d.id + "')",
-        id === d.id ? 'active' : '',
-      ),
-    )
-    .join('')
+  table38()
   const d = get(id)
   if (!d) {
-    $('info').textContent = 'Không có hoạt động phù hợp.'
+    $('info').innerHTML =
+      '<div class="box"><h2>' +
+      esc(province38 || 'Hồ sơ dân vận') +
+      '</h2><p>' +
+      (only38 ? 'Không có hồ sơ quá hạn phù hợp.' : 'Không có hồ sơ phù hợp.') +
+      '</p></div>'
     return
   }
   const im = (u, n) => (u ? '<img src="' + esc(u) + '">' : illustration(n))
@@ -447,15 +471,51 @@ function pick(id) {
   qr.addData(link)
   qr.make()
   $('info').innerHTML =
-    '<div class="box">' +
-    mark(d) +
-    '<div class="line"><small>' +
+    '<div class="box"><div class="body41"><div class="line">' +
+    (d.demo
+      ? '<span class="sample41" title="Giả lập, không phải thành tích đơn vị">MẪU</span>'
+      : '') +
+    '<small>' +
     esc(d.place + ' · ' + d.type) +
-    '</small>' +
+    '</small><time>' +
     date(d.date) +
+    '</time>' +
     '</div><h2>' +
     esc(d.title) +
     '</h2>' +
+    '<h3>Kiểm chứng sau bàn giao</h3><div class="checks38">' +
+    follow(d)
+      .map(
+        (x) =>
+          '<p class="' +
+          (['Cần hỗ trợ', 'Quá hạn', 'Đến hạn'].includes(x.label) ? 'warn' : 'ok') +
+          '">' +
+          x.m +
+          ' tháng · ' +
+          date(x.when) +
+          '　<b>' +
+          x.label +
+          '</b>' +
+          (x.c ? '\n' + date(x.c.date) + ' · ' + esc(x.c.note) : '') +
+          '</p>',
+      )
+      .join('') +
+    '</div>' +
+    (d.related || [])
+      .map(
+        (x) =>
+          '<p><a href="#sim/' +
+          x.id +
+          '">Thực hành từ kinh nghiệm này · ' +
+          esc(x.title) +
+          ' →</a></p>',
+      )
+      .join('') +
+    '<b>Phản hồi địa phương</b><p>' +
+    esc(d.feedback || 'Chưa có') +
+    '</p><b>Kinh nghiệm rút ra</b><p>' +
+    esc(d.lesson) +
+    '</p><details class="more41"><summary>Nội dung, kết quả và minh chứng</summary>' +
     ((d.before && d.after) || (d.demo && id === 'm0')
       ? '<div class="pair">' +
         im(d.after, 1) +
@@ -487,44 +547,141 @@ function pick(id) {
     '</p>' +
     (d.video ? '<video controls src="' + esc(d.video) + '"></video>' : '') +
     (d.voice ? '<audio controls src="' + esc(d.voice) + '"></audio>' : '') +
-    '<h3>Kiểm chứng sau bàn giao</h3>' +
-    follow(d)
-      .map(
-        (x) =>
-          '<p class="' +
-          (['Cần hỗ trợ', 'Quá hạn', 'Đến hạn'].includes(x.label) ? 'warn' : 'ok') +
-          '">' +
-          x.m +
-          ' tháng · ' +
-          date(x.when) +
-          '　<b>' +
-          x.label +
-          '</b>' +
-          (x.c ? '\n' + date(x.c.date) + ' · ' + esc(x.c.note) : '') +
-          '</p>',
-      )
-      .join('') +
-    (d.related || [])
-      .map(
-        (x) =>
-          '<p><a href="#sim/' +
-          x.id +
-          '">Thực hành từ kinh nghiệm này · ' +
-          esc(x.title) +
-          ' →</a></p>',
-      )
-      .join('') +
-    '<div class="qr">' +
-    qr.createImgTag(3, 12) +
-    '<span>Quét để mở hồ sơ trên mạng nội bộ</span></div><b>Phản hồi địa phương</b><p>' +
-    esc(d.feedback || 'Chưa có') +
-    '</p><b>Kinh nghiệm</b><p>' +
-    esc(d.lesson) +
-    '</p><a href="' +
+    '</details></div><footer><a target="_top" href="' +
     esc(link) +
-    '">Liên kết hồ sơ ↗</a>　' +
+    '">Liên kết hồ sơ ↗</a>' +
     (d.post ? '<a href="' + esc(d.post) + '">Bài liên quan ↗</a>' : '') +
-    '<div style="clear:both"></div></div>'
+    '<button id="copy38">Sao chép</button><button onclick="print()">In hồ sơ</button><div class="qr">Quét mở hồ sơ' +
+    qr.createImgTag(3, 12) +
+    '</div></footer></div>'
+  $('copy38').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link)
+      $('copy38').textContent = 'Đã chép'
+    } catch {
+      prompt('Sao chép liên kết', link)
+    }
+  }
+}
+let province38 = '',
+  only38 = false
+function focus38(name) {
+  if (window.L && areas[name] && map33)
+    map33.stop().flyTo([...areas[name]].reverse(), 7, { duration: 0.8 })
+}
+function quick38(d) {
+  const doc =
+    document.fullscreenElement || !document.body.classList.contains('embed')
+      ? document
+      : parent.document
+  const dialog = doc.createElement('dialog')
+  dialog.className = 'drawer38'
+  dialog.setAttribute('aria-label', 'Xem nhanh · ' + d.title)
+  const page = doc.defaultView,
+    pos = page.scrollY
+  let move = false
+  dialog.style.overscrollBehavior = 'contain'
+  dialog.style.animationDuration = '250ms'
+  if (auto) play()
+  function put(tag, text) {
+    const n = doc.createElement(tag)
+    n.textContent = text
+    dialog.append(n)
+    return n
+  }
+  put('button', 'Đóng ×').onclick = () => dialog.close()
+  put('p', (d.demo ? 'MẪU　·　' : '') + d.place + '　/　' + date(d.date))
+  put('h2', d.title)
+  put('p', d.body)
+  put('b', 'Kết quả')
+  put('p', d.result)
+  put('b', 'Kiểm chứng sau bàn giao')
+  for (const x of follow(d))
+    put('p', x.m + ' tháng · ' + date(x.when) + ' — ' + x.label + (x.c ? ' · ' + x.c.note : ''))
+  put('b', 'Phản hồi địa phương')
+  put('p', d.feedback || 'Chưa có')
+  put('b', 'Kinh nghiệm')
+  put('p', d.lesson)
+  put('button', 'Xem hồ sơ trên bản đồ →').onclick = () => {
+    move = true
+    dialog.close()
+    pick(d.id)
+    focus38(d.place)
+    $('info').scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
+  const clean = () => dialog.remove()
+  dialog.onclose = () => {
+    window.removeEventListener('pagehide', clean)
+    clean()
+    if (!move) page.scrollTo({ top: pos, behavior: 'instant' })
+  }
+  dialog.onclick = (e) => {
+    if (e.clientX < dialog.getBoundingClientRect().left && e.detail) dialog.close()
+  }
+  doc.body.append(dialog)
+  dialog.showModal()
+  window.addEventListener('pagehide', clean, { once: true })
+}
+function table38() {
+  const rows = group.filter(
+    (d) =>
+      (!province38 || d.place === province38) &&
+      (!only38 || follow(d).some((x) => x.label === 'Quá hạn')),
+  )
+  $('timeline').innerHTML =
+    '<div class="line"><h2>Danh sách hồ sơ dân vận <span>(Đang lọc · ' +
+    esc(province38 || 'Tất cả') +
+    ' · ' +
+    rows.length +
+    ')</span></h2>' +
+    (province38 ? '<button id="reset38">Đang lọc · ' + esc(province38) + ' ×</button>' : '') +
+    '<label><input type="checkbox" id="late38" ' +
+    (only38 ? 'checked' : '') +
+    '> Chỉ hiện quá hạn</label></div><table><thead><tr><th>Ngày hoàn thành</th><th>Địa bàn</th><th>Tên hồ sơ / Công trình</th><th>Chuyên mục</th><th>Kiểm chứng</th><th>Thao tác</th></tr></thead><tbody>' +
+    rows
+      .map((d) => {
+        const checks = follow(d),
+          n = checks.filter((x) => x.label === 'Quá hạn').length
+        const status = n
+          ? n + ' quá hạn'
+          : checks.find((x) => ['Đến hạn', 'Cần hỗ trợ', 'Chưa đến hạn'].includes(x.label))
+              ?.label || 'Đã kiểm chứng'
+        return (
+          '<tr class="' +
+          (focusId === d.id ? 'picked38' : '') +
+          '"><td>' +
+          date(d.date) +
+          '</td><td>' +
+          esc(d.place) +
+          '</td><td>' +
+          esc(d.title) +
+          (d.demo ? ' · Mẫu' : '') +
+          '</td><td>' +
+          esc(d.type) +
+          '</td><td style="color:' +
+          (n ? '#9b2d16' : '#2f5238') +
+          '">' +
+          status +
+          '</td><td><button>Xem chi tiết ↗</button></td></tr>'
+        )
+      })
+      .join('') +
+    '</tbody></table>' +
+    (rows.length ? '' : '<p>Không có hồ sơ phù hợp bộ lọc.</p>')
+  $('late38').onchange = (e) => {
+    only38 = e.target.checked
+    refresh41(e)
+    $('late38').focus({ preventScroll: true })
+  }
+  if ($('reset38'))
+    $('reset38').onclick = () => {
+      $('region').selectedIndex = 0
+      refresh41({ target: $('region') })
+      $('local33').click()
+    }
+  $('timeline')
+    .querySelectorAll('tbody tr')
+    .forEach((row, i) => (row.onclick = () => quick38(rows[i])))
 }
 function compare(v) {
   $('old').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'
@@ -1183,3 +1340,17 @@ async function act(id, op) {
   await commitChange({ op, id, rev: row(id).rev, note, checked: true })
 }
 load()
+
+let restoreDetails41 = false
+window.addEventListener('beforeprint', () => {
+  const more = document.querySelector('.civic38 .more41')
+  if (more) {
+    restoreDetails41 = !more.open
+    more.open = true
+  }
+})
+window.addEventListener('afterprint', () => {
+  const more = document.querySelector('.civic38 .more41')
+  if (more && restoreDetails41) more.open = false
+  restoreDetails41 = false
+})

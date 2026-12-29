@@ -1,0 +1,54 @@
+.inbox36 {
+  max-width: 1060px;
+  margin: 30px auto;
+  padding: 28px;
+  background: var(--theme-elevation-50);
+  overflow-wrap: anywhere;
+}
+.inbox36 button,
+.inbox36 summary {
+  padding: 12px;
+  cursor: pointer;
+}
+.inbox36 button {
+  border: 1px solid #b88e54;
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  margin: 5px;
+}
+.inbox36 button[aria-pressed='true'],
+.inbox36 form button {
+  background: #801910;
+  color: white;
+}
+.inbox36 details {
+  border: 1px solid var(--theme-elevation-250);
+  margin: 12px 0;
+  background: var(--theme-bg);
+  padding: 10px;
+}
+.inbox36 details > div,
+.inbox36 form {
+  padding: 14px;
+}
+.inbox36 details p {
+  white-space: pre-wrap;
+}
+.inbox36 label {
+  display: block;
+  margin: 12px 0;
+}
+.inbox36 :is(select, textarea, input:not([type='checkbox'])) {
+  display: block;
+  width: 100%;
+  min-height: 35px;
+  margin-top: 5px;
+  border: 1px solid var(--theme-elevation-300);
+  padding: 9px;
+  background: var(--theme-bg);
+  color: inherit;
+}
+.inbox36 textarea {
+  min-height: 88px;
+}
