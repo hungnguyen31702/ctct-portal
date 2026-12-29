@@ -1,0 +1,333 @@
+.digest45 article {
+  cursor: pointer;
+  position: relative;
+}
+.digest45 article[data-peek='true'] {
+  background: #fffaf0;
+  box-shadow:
+    -18px 0 #fffaf0,
+    -23px 0 #c59444;
+}
+.peekline46 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.peekline46 button {
+  background: #f7ecd8;
+  color: #70451c;
+  border: 1px solid #ebd9b8;
+  font-size: 14px;
+  white-space: nowrap;
+  border-radius: 7px;
+  padding: 5px 9px;
+  flex: none;
+}
+.peekline46 button:hover,
+.digest45 article[data-peek='true'] button {
+  background: #ecd8b5;
+}
+.peek46 {
+  --red: #821d1e;
+  --gold: #85612c;
+  --edge: #e7dac3;
+  --scale: var(--s43, 1);
+  position: fixed;
+  inset: var(--top46) 0 var(--bt46);
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #231c15;
+  overflow: hidden;
+}
+.peek46::backdrop {
+  background: transparent;
+}
+.peek46[open] {
+  display: flex;
+  justify-content: flex-end;
+  background: #281b0b1c;
+  animation: dim46 0.2s ease;
+}
+.peek46 > section {
+  zoom: var(--scale);
+  width: max(42%, calc(50% - 107px));
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(110deg, #fffdf9, #faf7ef);
+  box-shadow: -9px 0 29px #41260020;
+  border-left: 2px solid #c4984c;
+  animation: slide46 0.25s ease-out;
+  font:
+    9px/1.5 inter32,
+    Arial,
+    sans-serif;
+  --pad: max(16px, calc(100% - 356px));
+}
+.peek46 > section > * {
+  padding: 0 var(--pad) 0 16px;
+}
+.peek46 .tools46,
+.peek46 .foot46 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--edge);
+}
+.peek46 strong {
+  font:
+    650 7.5px inter32,
+    Arial;
+  color: var(--gold);
+}
+.peek46 button,
+.peek46 a {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  border-radius: 5px;
+  padding: 5px 8px;
+  color: #714d1d;
+  text-decoration: none;
+  font-weight: 550;
+}
+.peek46 button:hover,
+.peek46 a:hover {
+  filter: brightness(0.94);
+  text-decoration: underline;
+}
+.peek46 svg {
+  height: 10px;
+  width: 10px;
+  flex: none;
+}
+.tools46 strong {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tools46 > div {
+  margin-left: auto;
+  padding: 2px;
+  background: #f0e9db;
+  display: flex;
+  border-radius: 5px;
+}
+.tools46 > div button {
+  padding: 3px 6px;
+  font-size: 7.5px;
+}
+.tools46 button[aria-pressed='true'] {
+  background: #fffcf5;
+  box-shadow: 0 1px 3px #4b331423;
+}
+.tools46 > div svg {
+  fill: #b1833e;
+  stroke: none;
+}
+.tools46 > button {
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  padding: 4px;
+}
+.peek46 .inside46 {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-block: 16px;
+}
+.inside46 figure {
+  margin: 0 0 14px;
+}
+.inside46 img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.81;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.inside46 figcaption {
+  font-size: 8px;
+  font-style: italic;
+  margin-top: 5px;
+  color: #594e45;
+}
+.inside46 h2 {
+  font:
+    700 16px/1.25 lora32,
+    Georgia,
+    serif;
+  color: #1e1712;
+  margin: 5px 0;
+}
+.meta46 {
+  font-size: 8px;
+  color: #695e51;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.inside46 h3 {
+  font:
+    650 10px inter32,
+    Arial;
+  margin: 14px 0 7px;
+}
+.inside46 ul {
+  padding: 0 0 0 15px;
+  list-style: disc;
+}
+.inside46 li {
+  margin: 0 0 6px;
+}
+.inside46 li::marker {
+  color: #bd914b;
+}
+.inside46 {
+  overflow-wrap: anywhere;
+}
+.inside46 .listen46 {
+  display: flex;
+  color: #312214;
+  gap: 9px;
+  border: 1px dashed #e2cfad;
+  background: #fbf3e3;
+  margin: 11px 0 0;
+  padding: 8px;
+}
+.listen46 small {
+  display: block;
+  font-weight: 400;
+  font-size: 7px;
+}
+.listen46 svg {
+  background: #f2dfb9;
+  color: #976621;
+  width: 19px;
+  height: 19px;
+  padding: 4px;
+  border-radius: 4px;
+}
+.peek46 .foot46 {
+  justify-content: space-between;
+  min-height: 43px;
+  border-top: 1px solid var(--edge);
+  border-bottom: none;
+}
+.foot46 button {
+  border: 1px solid var(--edge);
+}
+.foot46 a {
+  background: var(--red);
+  color: white;
+}
+@keyframes dim46 {
+  from {
+    background: transparent;
+  }
+}
+@keyframes slide46 {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 1049px) {
+  .peek46 > section {
+    width: min(100%, 480px);
+    --pad: 16px;
+    font-size: 14px;
+  }
+  .peek46 strong,
+  .peek46 button,
+  .peek46 a,
+  .peek46 .tools46 button,
+  .inside46 figcaption,
+  .meta46,
+  .listen46 small {
+    font-size: 12px;
+  }
+  .tools46 span {
+    display: none;
+  }
+  .inside46 h2 {
+    font-size: 21px;
+  }
+  .inside46 h3 {
+    font-size: 16px;
+  }
+  .peek46 .tools46,
+  .peek46 .foot46 {
+    min-height: 54px;
+  }
+  .tools46 > button {
+    padding: 9px;
+  }
+  .peekline46 {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .peekline46 button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek46[open],
+  .peek46 > section {
+    animation: none;
+  }
+}
+@media print {
+  body:has(.peek46[open]) > :not(.peek46),
+  .peek46 .tools46,
+  .peek46 .foot46,
+  .peek46 .listen46,
+  .peek46 .extra46 {
+    display: none !important;
+  }
+  html:has(.peek46[open]),
+  body:has(.peek46[open]),
+  .peek46[open],
+  .peek46 > section,
+  .peek46 .inside46 {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    animation: none !important;
+    zoom: 1 !important;
+    font-size: 11pt;
+  }
+  .peek46 .inside46 h2 {
+    font-size: 18pt;
+  }
+  .peek46 .inside46 h3 {
+    font-size: 12pt;
+  }
+  .peek46 figure img {
+    max-height: 85mm;
+  }
+  .peek46 .inside46 :is(strong, figcaption, .meta46) {
+    font-size: 10pt;
+  }
+}

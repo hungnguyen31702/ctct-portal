@@ -1,0 +1,252 @@
+.civic38 #geo {
+  background: #b9d5de;
+}
+.civic38 #coords33 {
+  bottom: 48px;
+  font: 12px inter32;
+  padding: 5px;
+}
+.civic38 #geo .leaflet-control-scale {
+  margin: 0 0 46px 10px;
+}
+.civic38 #info .checks38 .warn b {
+  background: #cb5944;
+}
+.civic38 #info .checks38 .warn b:after {
+  content: ' ⚠';
+}
+.civic38 #info .checks38 .ok b {
+  background: #658967;
+}
+.civic38 .geoGrid #info > .box {
+  background: linear-gradient(120deg, #fffcf6, #fbfaf5);
+}
+.civic38 #info .box footer .qr img {
+  width: 68px;
+  height: 68px;
+}
+.civic38 .geoGrid .foot {
+  font-size: 12px;
+  color: #534f43;
+  margin: 9px 0 0;
+}
+.civic38 #timeline table th {
+  background: #eef0e7;
+}
+.civic38 #timeline button#reset38 {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 10px;
+}
+.civic38 #timeline .line {
+  margin: 0 0 13px;
+}
+.civic38 #timeline .picked38 {
+  background: linear-gradient(90deg, #f6efd9, #f6f4e9);
+}
+.civic38 #info footer .qr {
+  width: 135px;
+}
+.civic38 #info .body41 {
+  scrollbar-width: thin;
+}
+@media screen and (min-width: 1450px) {
+  .civic38.embed main {
+    padding: 106px 2px 0;
+    max-width: none;
+  }
+  .civic38 main > small {
+    font: 500 13px/17px inter32;
+    letter-spacing: 0;
+    color: #414439;
+  }
+  .civic38 main > .line {
+    padding: 0;
+    margin: 6px 0 20px;
+    min-height: 46px;
+  }
+  .civic38 main > .line h1 {
+    margin: 0 auto 0 0;
+    font-size: 32px;
+  }
+  .civic38 main > .line button {
+    font-weight: 500;
+    padding: 7px 12px;
+  }
+  .civic38 .filter41 summary {
+    position: absolute;
+    top: 106px;
+    right: 2px;
+    float: none;
+    list-style: none;
+    margin: 0;
+    background: none;
+    border: none;
+    font-size: 12px;
+    padding: 0;
+    color: #536344;
+  }
+  .civic38 .filter41 summary:before {
+    content: '☷ ';
+  }
+  .civic38 .geoGrid {
+    grid-template-columns: 1.29fr 1fr;
+    gap: 22px;
+  }
+  .civic38 .geoGrid .map33:not(:fullscreen),
+  .civic38 .geoGrid #info > .box {
+    height: 528px;
+  }
+  .civic38 #info .box {
+    padding: 20px 21px 8px;
+  }
+  .civic38 #info .box h2 {
+    margin: 15px 0 26px;
+  }
+  .civic38 #info .body41 > p {
+    margin: 6px 0 16px;
+    line-height: 1.5;
+  }
+  .civic38 #info .checks38 {
+    margin: 10px 0 25px;
+  }
+  .civic38 #info .checks38 p {
+    font-size: 13px;
+  }
+  .civic38 #info footer {
+    min-height: 75px;
+  }
+  .civic38 #legend33 {
+    height: 38px;
+    justify-content: space-around;
+    gap: 3px;
+  }
+  .civic38 #legend33 span {
+    font-size: 12px;
+  }
+  .civic38 #timeline {
+    margin-top: 36px;
+  }
+  .civic38 #timeline h2 {
+    margin: 0 auto 0 0;
+  }
+  .civic38 #timeline :is(th, td) {
+    height: 36px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .civic38 #timeline .line {
+    min-height: 30px;
+  }
+  .civic38 #timeline table {
+    table-layout: fixed;
+  }
+  .civic38 #timeline th:nth-child(1) {
+    width: 13.5%;
+  }
+  .civic38 #timeline th:nth-child(2) {
+    width: 9.5%;
+  }
+  .civic38 #timeline th:nth-child(3) {
+    width: 26%;
+  }
+  .civic38 #timeline th:nth-child(4) {
+    width: 24%;
+  }
+  .civic38 #timeline th:nth-child(5) {
+    width: 16%;
+  }
+  .civic38 #timeline td {
+    overflow-wrap: anywhere;
+  }
+}
+
+.civic38 #info footer .qr {
+  width: 160px;
+}
+.civic38 #info footer .qr img {
+  margin-left: 6px;
+}
+.civic38 #geo .hot33 i {
+  background: #856a2f !important;
+  box-shadow:
+    0 0 0 5px #dfc784,
+    0 0 0 11px #a17e3970;
+}
+.civic38 #info .checks38 .warn b:after {
+  content: ' ⚠︎';
+}
+.civic38 #timeline td:nth-child(5) {
+  font-variant-emoji: text;
+}
+@media (min-width: 1450px) {
+  .civic38 main > .line button {
+    padding: 7px 14px;
+  }
+}
+.civic38 main > .line button:nth-of-type(1)::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3h20v14H2z M12 17v4 M8 21h8' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.civic38 main > .line button:nth-of-type(2)::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.civic38 main > .line button:nth-of-type(3)::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 8V2h12v6 M6 17H2V8h20v9h-4 M6 13h12v9H6z' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.civic38 #info footer a:first-child::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 13l4-4 M8 8l3-3a5 5 0 0 1 7 7l-3 3 M16 16l-3 3a5 5 0 0 1-7-7l3-3' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.civic38 #info footer #copy38::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8h13v13H8z M4 16H2V2h14v2' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.civic38 #info footer button:last-of-type::before {
+  content: '';
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 8V2h12v6 M6 17H2V8h20v9h-4 M6 13h12v9H6z' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}

@@ -22,6 +22,8 @@ import {
 import '@/edition32/ui.css'
 import '@/mail36/mail.css'
 import '@/new38/style.css'
+import '@/home39/home.css'
+import '@/gallery48/size.css'
 import '@/search42/lookup.css'
 const nav = [
   ['/', 'Trang chủ', House],
@@ -64,6 +66,27 @@ export function HeaderClient({ day }: { day: string }) {
   }, [])
   useEffect(() => {
     dialog.current?.close()
+  }, [path])
+  useEffect(() => {
+    if (!['/', '/home', '/trang-chu'].includes(path)) return
+    function onLink(e: MouseEvent) {
+      const a = (e.target as Element).closest('a')
+      if (
+        a?.pathname === '/hanh-trinh-283' &&
+        !a.search &&
+        !a.hash &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.shiftKey &&
+        a.origin === location.origin
+      ) {
+        try {
+          sessionStorage.setItem('fromHome48', String(Date.now()))
+        } catch {}
+      }
+    }
+    document.addEventListener('click', onLink, true)
+    return () => document.removeEventListener('click', onLink, true)
   }, [path])
   const opt = { timeZone: 'Asia/Ho_Chi_Minh' }
   return (

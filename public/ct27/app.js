@@ -340,7 +340,7 @@ function atlas(id) {
     opts(['Mọi địa bàn', ...Object.keys(areas)]) +
     '</select><select id="status">' +
     opts(['Tất cả hồ sơ', 'Cần theo dõi', 'Chỉ thực tế', 'Chỉ giả lập']) +
-    '</select></div></details><div class="grid geoGrid"><div><div class="map33"><div class="tools33 hideprint"><select aria-label="Lớp bản đồ" id="layer33"><option>Nội bộ</option><option>Bản đồ đường</option><option>Vệ tinh</option><option>Địa hình</option></select><button id="all33">Toàn quốc</button><button id="local33">Khu vực</button><button id="expand33">Phóng rộng</button></div><div id="geo" aria-label="Bản đồ hoạt động dân vận"></div><div class="legend33" id="legend33"></div><small id="coords33"></small></div><div role="status" id="msg33"></div><p class="foot">Ghim đại diện theo tỉnh. Nét đứt nối các địa bàn, không biểu thị lộ trình. Nền khái quát, không dùng để xác định địa giới hoặc chủ quyền.</p></div><div id="info"></div></div><section id="timeline" class="hideprint"></section>'
+    '</select></div></details><div class="grid geoGrid"><div><div class="map33"><div class="tools33 hideprint"><select aria-label="Lớp bản đồ" id="layer33"><option value="Nội bộ">Nền: Nội bộ</option><option>Bản đồ đường</option><option>Vệ tinh</option><option>Địa hình</option></select><button id="all33">Toàn quốc</button><button id="local33">Khu vực</button><button id="expand33">Phóng rộng</button></div><div id="geo" aria-label="Bản đồ hoạt động dân vận"></div><div class="legend33" id="legend33"></div><small id="coords33"></small></div><div role="status" id="msg33"></div><p class="foot">Ghi chú: Nét đứt nối các địa bàn, không biểu thị lộ trình. Ghim đại diện theo tỉnh. Bản đồ khái quát.</p></div><div id="info"></div></div><section id="timeline" class="hideprint"></section>'
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
   function filter(ev) {
     if (ev?.target === $('region')) province38 = $('region').selectedIndex ? $('region').value : ''
@@ -511,9 +511,9 @@ function pick(id, all = false) {
           ' →</a></p>',
       )
       .join('') +
-    '<b>Phản hồi địa phương</b><p>' +
+    '<b>Phản hồi địa phương:</b><p>' +
     esc(d.feedback || 'Chưa có') +
-    '</p><b>Kinh nghiệm rút ra</b><p>' +
+    '</p><b>Kinh nghiệm rút ra:</b><p>' +
     esc(d.lesson) +
     '</p><details class="more41"><summary>Nội dung, kết quả và minh chứng</summary>' +
     ((d.before && d.after) || (d.demo && id === 'm0')
@@ -551,7 +551,7 @@ function pick(id, all = false) {
     esc(link) +
     '">Liên kết hồ sơ ↗</a>' +
     (d.post ? '<a href="' + esc(d.post) + '">Bài liên quan ↗</a>' : '') +
-    '<button id="copy38">Sao chép</button><button onclick="print()">In hồ sơ</button><div class="qr">Quét mở hồ sơ' +
+    '<button id="copy38">Sao chép</button><button onclick="print()">In hồ sơ</button><div class="qr">Quét mở<br>mạng nội bộ' +
     qr.createImgTag(3, 12) +
     '</div></footer></div>'
   $('copy38').onclick = async () => {
@@ -629,21 +629,21 @@ function table38() {
       (!only38 || follow(d).some((x) => x.label === 'Quá hạn')),
   )
   $('timeline').innerHTML =
-    '<div class="line"><h2>Danh sách hồ sơ dân vận <span>(Đang lọc · ' +
+    '<div class="line"><h2>Danh sách hồ sơ dân vận <span>(Đang lọc: ' +
     esc(province38 || 'Tất cả') +
     ' · ' +
     rows.length +
     ')</span></h2>' +
-    (province38 ? '<button id="reset38">Đang lọc · ' + esc(province38) + ' ×</button>' : '') +
+    (province38 ? '<button id="reset38">Đang lọc: ' + esc(province38) + ' ×</button>' : '') +
     '<label><input type="checkbox" id="late38" ' +
     (only38 ? 'checked' : '') +
-    '> Chỉ hiện quá hạn</label></div><table><thead><tr><th>Ngày hoàn thành</th><th>Địa bàn</th><th>Tên hồ sơ / Công trình</th><th>Chuyên mục</th><th>Kiểm chứng</th><th>Thao tác</th></tr></thead><tbody>' +
+    '> Chỉ hiện quá hạn</label></div><table><thead><tr><th>Ngày hoàn thành</th><th>Địa bàn</th><th>Tên hồ sơ / Công trình</th><th>Chuyên mục</th><th>Tình trạng kiểm chứng</th><th>Thao tác</th></tr></thead><tbody>' +
     rows
       .map((d) => {
         const checks = follow(d),
           n = checks.filter((x) => x.label === 'Quá hạn').length
         const status = n
-          ? n + ' quá hạn'
+          ? '⚠ ' + n + ' quá hạn'
           : checks.find((x) => ['Đến hạn', 'Cần hỗ trợ', 'Chưa đến hạn'].includes(x.label))
               ?.label || 'Đã kiểm chứng'
         return (
@@ -661,7 +661,7 @@ function table38() {
           '</td><td style="color:' +
           (n ? '#9b2d16' : '#2f5238') +
           '">' +
-          status +
+          (n?'':'✓ ') + status +
           '</td><td><button>Xem chi tiết ↗</button></td></tr>'
         )
       })

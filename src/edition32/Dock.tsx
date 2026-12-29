@@ -10,7 +10,22 @@ export function Dock({ tracks }: { tracks: Track[] }) {
     path = usePathname(),
     t = p.track
   if (path === '/truyen-thanh' || !tracks.length) return null
-  if (['/', '/home', '/trang-chu'].includes(path)) return <HomeBar tracks={tracks} />
+  if (
+    [
+      '/',
+      '/home',
+      '/trang-chu',
+      '/hanh-trinh-283',
+      '/da-phuong-tien',
+      '/dan-van',
+      '/tai-lieu',
+      '/thao-truong-so',
+      '/diem-tin',
+      '/posts',
+    ].includes(path) ||
+    path.startsWith('/posts/')
+  )
+    return <HomeBar tracks={tracks} />
   if (path === '/hanh-trinh-283' || path === '/kiem-tra') {
     const song = t || tracks[0]
     return (

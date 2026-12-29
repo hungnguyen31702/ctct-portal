@@ -7,7 +7,7 @@ import type { Media } from '@/payload-types'
 const run = promisify(execFile)
 const cache = new Map<string, Promise<string>>()
 let queue = Promise.resolve()
-async function read(file: Media) {
+export async function read(file: Media) {
   const name = file.filename
   if (!name || name !== path.basename(name) || !/[.](pdf|docx)$/i.test(name)) return ''
   const dir = await realpath(path.resolve('public/media'))

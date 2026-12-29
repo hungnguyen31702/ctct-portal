@@ -17,12 +17,17 @@ function draw33() {
     const regional = () =>
       m.fitBounds(
         [
-          [16, 103.8],
-          [20.4, 109],
+          [15.6, 103.8],
+          [20.85, 109],
         ],
         { animate: false },
       )
     regional()
+    if(window.ResizeObserver){
+      const observer=new ResizeObserver(()=>m.invalidateSize({pan:true,animate:false}))
+      observer.observe(el)
+      m.once('unload',()=>observer.disconnect())
+    }
     const density = () => el.classList.toggle('wide33', m.getZoom() < 6.6)
     density()
     m.on('zoomend', density)
@@ -55,9 +60,9 @@ function draw33() {
     function lines(items, style) {
       L.geoJSON(items, { interactive: false, style }).addTo(local)
     }
-    lines(base33.land, { color: '#8fa695', weight: 1, fillColor: '#eeebd6', fillOpacity: 1 })
+    lines(base33.land, { color: '#8fa695', weight: 1, fillColor: '#f7f2e1', fillOpacity: 1 })
     lines(base33.rivers_lake_centerlines, { color: '#8ec0d0', weight: 1 })
-    lines(base33.roads, { color: '#ce9567', weight: 1, opacity: 0.63 })
+    lines(base33.roads, { color: '#b99f72', weight: 1, opacity: 0.75 })
     const label = (p, name, layer, cls) =>
       L.marker(p, {
         keyboard: false,

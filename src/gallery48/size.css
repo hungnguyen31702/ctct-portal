@@ -1,0 +1,131 @@
+body:has(:is(.press45, .tour48, .civic44)) {
+  --bar32: linear-gradient(110deg, #81181b, #931d20 50%, #81181b);
+  background: #faf7f1 !important;
+}
+body:has(:is(.press45, .tour48, .civic44)) .wrap7,
+body .bar39 .wrap7 {
+  width: min(94%, 1350px);
+  max-width: 1350px;
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 {
+  background: linear-gradient(100deg, #fbf2e0, #fffaf1, #fbf4e8);
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 :is(nav a, nav a:after, .logo32 a, .trigger32) {
+  transition: none;
+  animation: none;
+  transform: none;
+}
+body:has(:is(.press45, .tour48, .civic44)) .unit32 .wrap7 {
+  height: 34px;
+}
+body:has(:is(.press45, .tour48, .civic44)) .logo32 {
+  height: 116px;
+}
+body:has(:is(.press45, .tour48, .civic44)) .logo32 b {
+  font: 700 30px inter32;
+}
+body:has(:is(.press45, .tour48, .civic44)) .logo32 a small,
+body:has(:is(.press45, .tour48, .civic44)) .mast32 nav a:not(:first-child) svg {
+  display: none;
+}
+body:has(:is(.press45, .tour48, .civic44)) .logo32 .trigger32 {
+  max-width: 480px;
+  background: #fffdf8;
+}
+body:has(:is(.press45, .tour48, .civic44)) .trigger32 b {
+  font: 600 14px inter32;
+  background: #f9f3e8;
+  border: 1px solid #dfcaad;
+  color: #784714;
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 nav a {
+  height: 53px;
+  font-size: clamp(12px, 1.06vw, 15px);
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 nav a:not([aria-current]):after {
+  display: none;
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 nav a:not([aria-current]):hover {
+  background: none;
+}
+body:has(:is(.press45, .tour48, .civic44)) .mast32 nav [aria-current]:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #e8b45c;
+}
+body:has(:is(.press45, .tour48, .civic44)) .foot32 {
+  display: none;
+}
+body:has(:is(.press45, .tour48, .civic44)) .ct-main {
+  padding: 0 0 102px;
+}
+body .mast32 nav .wrap7 {
+  overflow-y: hidden;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body .mast32 nav .wrap7::-webkit-scrollbar {
+  display: none;
+}
+body .mast32 nav .wrap7 a {
+  flex: 1 0 auto;
+  padding-inline: clamp(4px, 0.55vw, 9px);
+}
+body .mast32 nav .wrap7 a:after {
+  bottom: 0;
+}
+body .mast32 nav .wrap7 a[aria-current]:before {
+  bottom: 2px;
+}
+body .ct-main :is(.paper47, .tour48, .press45) :is(button, a):hover {
+  filter: none;
+  text-decoration: none;
+}
+body .ct-main .cards47 button:hover {
+  border-color: #b78a46;
+  box-shadow: 0 4px 15px #7c4f2216;
+}
+body .ct-main .sim47 > small {
+  border: none;
+  padding: 0;
+}
+body .ct-main .sim47 .cards47 button > div i {
+  background: #edf4fd;
+  color: #285786;
+}
+body .ct-main .sim47 .cards47 button[aria-pressed='true'] > div i {
+  background: #fff2d3;
+  color: #8c571c;
+}
+body .ct-main .sim47 .cards47 button[data-done='true'] > div i {
+  background: #e5f4e6;
+  color: #2f5238;
+}
+body .ct-main .sim47 #play47 label:hover {
+  border-color: #c59951;
+}
+body .ct-main .sim47 #play47 button:disabled {
+  opacity: 0.77;
+}
+@media (min-width: 1050px) and (max-width: 1250px) {
+  .mast32 nav .wrap7 a {
+    font-size: 12px !important;
+  }
+  body .ct-main .reader45 {
+    grid-template-columns: 135px minmax(0, 1fr) 265px;
+    gap: 18px;
+  }
+}
+@media (max-width: 850px) {
+  body:has(:is(.press45, .tour48, .civic44)) .logo32 {
+    height: auto;
+    min-height: 76px;
+  }
+  body:has(:is(.press45, .tour48, .civic44)) .logo32 b {
+    font-size: 19px;
+  }
+}

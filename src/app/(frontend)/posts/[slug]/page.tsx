@@ -1,4 +1,4 @@
-import {Label} from '@/edition32/Label'
+import { Label } from '@/edition32/Label'
 import type { Metadata } from 'next'
 
 import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
@@ -11,7 +11,11 @@ import RichText from '@/components/RichText'
 
 import type { Post } from '@/payload-types'
 
-import { Reader } from './Reader'
+import { Read45 } from '@/pages45/Read'
+import { words } from '@/ctct/portalLabel'
+import { files } from '../../da-phuong-tien/catalog'
+import { extension } from '@/ctct/docs'
+import { getEpisodes } from '@/ctct/radio/episodes'
 import Link from 'next/link'
 import { Media } from '@/components/Media'
 import { sections } from '@/ctct/sections'
@@ -69,26 +73,51 @@ export default async function Post({ params: paramsPromise }: Args) {
     ?.map((a) => a.name)
     .filter(Boolean)
     .join(', ')
-  const related = post.relatedPosts?.filter((p): p is Post => typeof p === 'object' && p.id !== post.id)
+  const related = post.relatedPosts?.filter(
+    (p): p is Post => typeof p === 'object' && p.id !== post.id,
+  )
   const preview = draft || post._status === 'draft'
+  const text = words(post.content?.root) || post.meta?.description || post.title
+  const doc = files(post.content?.root).find((x) => x.url && extension(x))
+  const broadcasts = preview ? [] : await getEpisodes()
+  const track =
+    broadcasts.find(
+      (t) => t.id.startsWith(post.id + '-') || related?.some((r) => t.id.startsWith(r.id + '-')),
+    ) || broadcasts[0]
   return (
-    <article className="edition283">
+    <article className="article45">
       <PageClient />
       <PayloadRedirects disableNotFound url={url} />
       {draft && <LivePreviewListener />}
-      <nav aria-label="Đường dẫn">
-        <Link href="/">Trang chủ</Link>
-        <ChevronRight size={15} />
-        <Link href={href}>
-          {radio
-            ? 'Truyền thanh nội bộ'
-            : cats.find((c) => group && byKey[group].includes(c.id))?.title || 'Tin và bài'}
-        </Link>
-      </nav>
-      <Reader key={post.id} preview={preview}>
+      <Read45
+        key={post.id}
+        slug={post.slug || ''}
+        preview={preview}
+        title={post.title}
+        text={text}
+        href={href}
+        name={radio ? 'Truyền thanh' : cats[0]?.title || 'Tin đơn vị'}
+        file={
+          doc?.url
+            ? { title: doc.alt || doc.filename || 'Tài liệu', url: doc.url, ext: extension(doc) }
+            : undefined
+        }
+        track={
+          track
+            ? { title: track.title, id: track.id, src: track.src, topics: track.topics }
+            : undefined
+        }
+        related={
+          !!track &&
+          (track.id.startsWith(post.id + '-') ||
+            !!related?.some((r) => track.id.startsWith(r.id + '-')))
+        }
+      >
         <div className="print283">LỮ ĐOÀN PPK 283 · CÔNG TÁC CHÍNH TRỊ</div>
         {preview && <strong>BẢN XEM TRƯỚC</strong>}
-        <h1><Label text={post.title}/></h1>
+        <h1>
+          <Label text={post.title} />
+        </h1>
         <div className="byline283">
           {post.publishedAt && (
             <time dateTime={post.publishedAt}>
@@ -104,6 +133,7 @@ export default async function Post({ params: paramsPromise }: Args) {
               })}
             </time>
           )}
+          <span>{Math.max(1, Math.ceil(text.split(/\s+/).length / 220))} phút đọc</span>
           {authors && (
             <span>
               <UserRound size={16} />
@@ -128,7 +158,7 @@ export default async function Post({ params: paramsPromise }: Args) {
             </figure>
           )}
         <RichText className="body283" data={post.content} enableGutter={false} />
-      </Reader>
+      </Read45>
       {!!related?.length && (
         <aside>
           <h2>Bài viết liên quan</h2>

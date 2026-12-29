@@ -1,8 +1,33 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import '@/civic44/frame.css'
+import { useLayoutEffect, useEffect, useRef } from 'react'
 export function Frame({ tab, id = '' }: { tab: 'map' | 'sim'; id?: string }) {
   const ref = useRef<HTMLIFrameElement>(null)
+  useLayoutEffect(() => {
+    if (tab !== 'map') return
+    const size = () => {
+      const r = Math.min(1.35, window.innerWidth * .94 / 1000)
+      document.documentElement.style.setProperty('--ratio44', String(r))
+      const frame = ref.current
+      if (frame)
+        frame.parentElement!.style.height =
+          window.innerWidth >= 1050 ? Math.ceil(frame.offsetHeight * r * 0.625) + 'px' : ''
+    }
+    size()
+    window.addEventListener('resize', size)
+    return () => {
+      window.removeEventListener('resize', size)
+      document.documentElement.style.removeProperty('--ratio44')
+    }
+  }, [tab])
   useEffect(() => {
+    const outer = new ResizeObserver(() => {
+      if (tab === 'map' && window.innerWidth >= 1050) {
+        const el = ref.current!
+        el.parentElement!.style.height = Math.ceil(el.getBoundingClientRect().height) + 'px'
+      }
+    })
+    outer.observe(ref.current!)
     const frame = ref.current!
     let observer: ResizeObserver | undefined
     function resize() {
@@ -43,6 +68,7 @@ export function Frame({ tab, id = '' }: { tab: 'map' | 'sim'; id?: string }) {
     frame.addEventListener('load', setup)
     setup()
     return () => {
+      outer.disconnect()
       observer?.disconnect()
       frame.contentDocument?.removeEventListener('keydown', key)
       frame.removeEventListener('load', setup)
@@ -50,12 +76,12 @@ export function Frame({ tab, id = '' }: { tab: 'map' | 'sim'; id?: string }) {
     }
   }, [tab, id])
   return (
-    <div className="wrap7">
+    <div className={tab === 'map' ? 'wrap7 civic44' : 'wrap7'}>
       <iframe
         key={tab + id}
         ref={ref}
         title={tab === 'sim' ? 'Thao trường số' : 'Dấu chân Bộ đội Cụ Hồ'}
-        src={'/ct27/index.html?v=41#' + tab + (/^[\w-]+$/.test(id) ? '/' + id : '')}
+        src={'/ct27/index.html?v=44#' + tab + (/^[\w-]+$/.test(id) ? '/' + id : '')}
         allowFullScreen
         style={{ width: '100%', height: '80vh', border: 0, display: 'block' }}
       />
